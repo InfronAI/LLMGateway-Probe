@@ -1,0 +1,108 @@
+{
+  "anthropic-1p": {
+    "id": "anthropic-1p",
+    "limits": {
+      "images": 600,
+      "image_bytes": 7864320,
+      "tools": 4096,
+      "tool_name_len": 128,
+      "temperature_x10": 10,
+      "max_tokens": 128000
+    },
+    "headers": {
+      "request-id": "req_{req}",
+      "anthropic-organization-id": "{uuid}",
+      "anthropic-ratelimit-requests-limit": "4000",
+      "anthropic-ratelimit-requests-remaining": "3999"
+    },
+    "ids": {
+      "message": "msg_01",
+      "tool": "toolu_01"
+    },
+    "error_style": "anthropic"
+  },
+  "bedrock-claude": {
+    "id": "bedrock-claude",
+    "limits": {
+      "images": 20,
+      "image_bytes": 3932160,
+      "tools": 4096,
+      "tool_name_len": 64,
+      "temperature_x10": 10,
+      "max_tokens": 64000
+    },
+    "headers": {
+      "x-amzn-requestid": "{uuid}",
+      "x-amzn-bedrock-invocation-latency": "412",
+      "x-amzn-bedrock-input-token-count": "12"
+    },
+    "ids": {
+      "message": "msg_bdrk_01",
+      "tool": "toolu_bdrk_01"
+    },
+    "error_style": "bedrock"
+  },
+  "azure-foundry-claude": {
+    "id": "azure-foundry-claude",
+    "limits": {
+      "images": 600,
+      "image_bytes": 7864320,
+      "tools": 4096,
+      "tool_name_len": 128,
+      "temperature_x10": 10,
+      "max_tokens": 64000
+    },
+    "headers": {
+      "request-id": "{uuid}",
+      "apim-request-id": "{uuid}",
+      "x-ms-region": "East US 2"
+    },
+    "ids": {
+      "message": "msg_01",
+      "tool": "toolu_01"
+    },
+    "error_style": "azure"
+  },
+  "openai": {
+    "id": "openai",
+    "limits": {
+      "images": 1500,
+      "tools": 128,
+      "tool_name_len": 64,
+      "stop": 4,
+      "enum_size": 1000,
+      "properties": 5000,
+      "depth": 10,
+      "temperature_x10": 20
+    },
+    "headers": {
+      "openai-organization": "org-mock",
+      "openai-processing-ms": "120",
+      "x-request-id": "req_{hex}",
+      "x-ratelimit-limit-requests": "5000",
+      "x-ratelimit-remaining-requests": "4999"
+    },
+    "error_style": "openai"
+  },
+  "azure-openai": {
+    "id": "azure-openai",
+    "limits": {
+      "images": 50,
+      "tools": 128,
+      "tool_name_len": 64,
+      "stop": 4,
+      "enum_size": 1000,
+      "properties": 100,
+      "depth": 5,
+      "messages": 2048,
+      "temperature_x10": 20
+    },
+    "headers": {
+      "apim-request-id": "{uuid}",
+      "x-ms-region": "East US",
+      "azureml-model-session": "d{hex}",
+      "x-request-id": "{uuid}"
+    },
+    "error_style": "azure"
+  }
+}

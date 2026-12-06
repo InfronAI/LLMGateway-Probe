@@ -1,0 +1,71 @@
+# pi 的内置工具（read / write / edit / bash / grep / find / ls）。edit 是"多处编辑"的数组形式，不是 Claude Code 的单个 old/new 对。
+tools:
+  - name: read
+    description: Read the contents of a file. Supports text files and images.
+    parameters:
+      type: object
+      properties:
+        path: { type: string, description: Path to the file to read (relative or absolute) }
+        offset: { type: number, description: Line number to start reading from (1-indexed) }
+        limit: { type: number, description: Maximum number of lines to read }
+      required: [path]
+  - name: write
+    description: Write content to a file. Creates the file if it does not exist, overwrites if it does.
+    parameters:
+      type: object
+      properties:
+        path: { type: string }
+        content: { type: string }
+      required: [path, content]
+  - name: edit
+    description: Edit a file using exact text replacement. Every edits[].oldText must match a unique region of the file.
+    parameters:
+      type: object
+      properties:
+        path: { type: string }
+        edits:
+          type: array
+          items:
+            type: object
+            properties:
+              oldText: { type: string }
+              newText: { type: string }
+            required: [oldText, newText]
+      required: [path, edits]
+  - name: bash
+    description: Execute a bash command in the current working directory. Returns stdout and stderr.
+    parameters:
+      type: object
+      properties:
+        command: { type: string }
+        timeout: { type: number, description: Timeout in seconds }
+      required: [command]
+  - name: grep
+    description: Search file contents for a pattern.
+    parameters:
+      type: object
+      properties:
+        pattern: { type: string }
+        path: { type: string }
+        glob: { type: string }
+        ignoreCase: { type: boolean }
+        literal: { type: boolean }
+        context: { type: number }
+        limit: { type: number }
+      required: [pattern]
+  - name: find
+    description: Search for files by glob pattern.
+    parameters:
+      type: object
+      properties:
+        pattern: { type: string }
+        path: { type: string }
+        limit: { type: number }
+      required: [pattern]
+  - name: ls
+    description: List directory contents.
+    parameters:
+      type: object
+      properties:
+        path: { type: string }
+        limit: { type: number }

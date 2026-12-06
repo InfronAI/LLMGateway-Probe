@@ -1,0 +1,38 @@
+id: gateway-cpa
+title: gateway-cpa
+family: gateway-cpa
+verified: true
+layer: gateway
+notes: learned from target "cpa-oai,cpa-anth" at 2026-11-27T04:08:05.928Z, minus
+  the baseline "deepseek"
+rules:
+  - id: hdr.access-control-allow-headers
+    signal: "*.hdr.access-control-allow-headers"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.access-control-allow-methods
+    signal: "*.hdr.access-control-allow-methods"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.access-control-allow-origin
+    signal: "*.hdr.access-control-allow-origin"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.access-control-expose-headers
+    signal: "*.hdr.access-control-expose-headers"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-cpa-trace-id
+    signal: "*.hdr.x-cpa-trace-id"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source

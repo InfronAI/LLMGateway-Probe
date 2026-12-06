@@ -1,0 +1,17 @@
+id: A5-response-fields
+group: A 形状
+title: 成功响应与 Usage 字段的配对检查
+description: 在同一协议下比较网关与直连 JSON 的字段存在性和类型，区分缺失和显式 null。
+protocols: [openai_chat, openai_responses, anthropic_messages, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  messages: [{role: user, content: "Reply with OK."}]
+  max_tokens: 32
+expect: {ok: true}
+compare_fields:
+  openai_chat: [id, object, model, choices, usage, usage.prompt_tokens, usage.completion_tokens, usage.total_tokens]
+  openai_responses: [id, object, model, output, status, usage, usage.input_tokens, usage.output_tokens, usage.total_tokens]
+  anthropic_messages: [id, type, role, model, content, stop_reason, usage, usage.input_tokens, usage.output_tokens]
+  gemini_generate: [candidates, modelVersion, responseId, usageMetadata, usageMetadata.promptTokenCount, usageMetadata.candidatesTokenCount, usageMetadata.totalTokenCount]

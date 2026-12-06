@@ -1,0 +1,16 @@
+id: EP-gem-files
+group: EP
+title: GET /v1beta/files 是否存在
+capability: gemini.files_api
+cost: zero
+scope: platform
+oracle: [shape]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1beta/files?pageSize=1
+signals:
+  - { id: ep.gem-files.status, from: status }

@@ -1,0 +1,16 @@
+id: CAP-ant-inference-geo
+group: CAP
+title: inference_geo：响应 usage.inference_geo 回显
+capability: anthropic.data_residency
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  anthropic_messages: { inference_geo: us }
+expect: { ok: true, body_matches: { usage.inference_geo: "^us$" } }

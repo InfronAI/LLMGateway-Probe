@@ -1,0 +1,16 @@
+id: EP-oai-batches
+group: EP
+title: GET /v1/batches 是否存在
+capability: openai.batch
+cost: zero
+scope: platform
+oracle: [shape]
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1/batches?limit=1
+signals:
+  - { id: ep.oai-batches.status, from: status }

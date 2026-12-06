@@ -1,0 +1,25 @@
+id: F2-malformed-request
+group: F 错误
+title: 畸形请求应 400
+description: >
+  Chat 发空 messages；Anthropic 不带必填的 max_tokens。网关自动补默认值（如 max_tokens 32000）会让它变成 200，
+  这属于"本该失败却成功"，但对多数客户端无害，因此严重级下调为 S3。
+protocols: [openai_chat, anthropic_messages, gemini_generate]
+oracle: [should_fail, baseline_diff]
+cost: zero
+severity: S3
+mock_script: text_only
+request:
+  max_tokens: 16
+  messages:
+    - role: user
+      content: "hi"
+extra:
+  openai_chat:
+    messages: []
+  gemini_generate:
+    contents: []
+omit: { anthropic_messages: [max_tokens] }
+expect:
+  ok: false
+  status: [400]

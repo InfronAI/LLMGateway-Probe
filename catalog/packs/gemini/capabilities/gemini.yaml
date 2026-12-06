@@ -1,0 +1,458 @@
+# 能力清单：来自 research_notes/评测完整性与边界调研/gemini_vertex_and_catalog.md（2026-11 的官方文档/SDK 调研）。
+# 这些是"文档声称"，不是实测：status/availability/since 都可能过时。
+# 补充或修正 = 直接改本文件；新增一项只需要一个条目，不需要碰任何代码。
+capabilities:
+  - id: gemini.generate_content
+    title: generateContent / streamGenerateContent core request
+    vendor: gemini
+    surface: generate
+    since: gemini-1.0
+    status: ga
+    request_fields:
+      - contents
+      - systemInstruction
+      - tools
+      - toolConfig
+      - safetySettings
+      - generationConfig
+      - cachedContent
+    source: https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta
+  - id: gemini.thinking_budget
+    title: thinkingConfig.thinkingBudget (Gemini 2.5)
+    vendor: gemini
+    surface: generate
+    since: gemini-2.5 (2025-04)
+    status: deprecated
+    request_fields:
+      - generationConfig.thinkingConfig.thinkingBudget
+    source: https://aistudio.google.com/docs/thinking.md?generate-content=true
+  - id: gemini.thinking_level
+    title: thinkingConfig.thinkingLevel
+    vendor: gemini
+    surface: generate
+    since: gemini-3-pro-preview (2025-11-18)
+    status: ga
+    request_fields:
+      - generationConfig.thinkingConfig.thinkingLevel
+    source: https://aistudio.google.com/docs/thinking.md?generate-content=true
+  - id: gemini.include_thoughts
+    title: thought summaries
+    vendor: gemini
+    surface: generate
+    since: gemini-2.5 (2025-05)
+    status: ga
+    request_fields:
+      - generationConfig.thinkingConfig.includeThoughts
+    source: https://aistudio.google.com/docs/thinking.md?generate-content=true
+  - id: gemini.thought_signature
+    title: thoughtSignature round-trip
+    vendor: gemini
+    surface: generate
+    since: gemini-2.5 optional; gemini-3-pro-preview (2025-11-18) mandatory for function calls
+    status: ga
+    request_fields:
+      - contents[
+    source: https://aistudio.google.com/docs/thought-signatures.md?generate-content=true
+  - id: gemini.response_format
+    title: generationConfig.responseFormat (new unified output config)
+    vendor: gemini
+    surface: generate
+    since: 2026 (discovery rev 20261126); exact date unknown
+    status: ga
+    request_fields:
+      - generationConfig.responseFormat.text.mimeType
+      - generationConfig.responseFormat.text.schema
+      - generationConfig.responseFormat.image.aspectRatio
+      - generationConfig.responseFormat.image.imageSize
+      - generationConfig.responseFormat.audio.mimeType
+      - generationConfig.responseFormat.audio.sampleRate
+    source: https://aistudio.google.com/docs/structured-output.md?generate-content=true
+  - id: gemini.response_schema
+    title: responseMimeType + responseSchema (OpenAPI subset)
+    vendor: gemini
+    surface: generate
+    since: gemini-1.5 (2024)
+    status: deprecated
+    request_fields:
+      - generationConfig.responseMimeType
+      - generationConfig.responseSchema
+      - generationConfig.responseSchema.propertyOrdering
+      - generationConfig.responseSchema.anyOf
+      - generationConfig.responseSchema.enum
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output
+  - id: gemini.response_json_schema
+    title: responseJsonSchema (JSON Schema subset)
+    vendor: gemini
+    surface: generate
+    since: 2025 (SDK 'response_json_schema'
+    status: deprecated
+    request_fields:
+      - generationConfig.responseJsonSchema
+      - generationConfig.responseMimeType
+    source: https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta
+  - id: gemini.structured_output_with_tools
+    title: structured output combined with built-in tools / function calling
+    vendor: gemini
+    surface: generate
+    since: gemini-3 series (preview)
+    status: preview
+    request_fields:
+      - generationConfig.responseFormat.text.schema
+      - tools
+      - toolConfig.functionCallingConfig.mode
+    source: https://aistudio.google.com/docs/structured-output.md?generate-content=true
+  - id: gemini.function_calling
+    title: functionDeclarations + toolConfig.functionCallingConfig
+    vendor: gemini
+    surface: generate
+    since: gemini-1.0
+    status: ga
+    request_fields:
+      - tools[
+    source: https://aistudio.google.com/docs/function-calling.md?generate-content=true
+  - id: gemini.function_calling_mode_validated
+    title: FunctionCallingConfig.mode=VALIDATED
+    vendor: gemini
+    surface: generate
+    since: gemini-3 (2025-11/12)
+    status: ga
+    request_fields:
+      - toolConfig.functionCallingConfig.mode
+    source: https://aistudio.google.com/docs/function-calling.md?generate-content=true
+  - id: gemini.multimodal_function_response
+    title: FunctionResponse.parts (multimodal tool results)
+    vendor: gemini
+    surface: generate
+    since: gemini-3 (2025-12-17)
+    status: preview
+    request_fields:
+      - contents[
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/function-calling
+  - id: gemini.stream_function_call_arguments
+    title: streaming function call arguments
+    vendor: gemini
+    surface: generate
+    since: gemini-3 (Vertex preview)
+    status: preview
+    request_fields:
+      - toolConfig.functionCallingConfig.streamFunctionCallArguments
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/function-calling
+    not_testable: Vertex-only preview field (streamFunctionCallArguments is absent from the AI Studio discovery document); cannot be exercised without Vertex
+  - id: gemini.tool_combination
+    title: built-in tools + function calling (tool context circulation)
+    vendor: gemini
+    surface: generate
+    since: gemini-3 (2026-03-18)
+    status: preview
+    request_fields:
+      - toolConfig.includeServerSideToolInvocations
+      - contents[
+    source: https://aistudio.google.com/docs/tool-combination.md?generate-content=true
+  - id: gemini.google_search
+    title: Grounding with Google Search (googleSearch)
+    vendor: gemini
+    surface: generate
+    since: gemini-2.0 (googleSearch); googleSearchRetrieval for 1.5
+    status: ga
+    request_fields:
+      - tools[
+    source: https://aistudio.google.com/docs/google-search.md?generate-content=true
+  - id: gemini.url_context
+    title: urlContext tool
+    vendor: gemini
+    surface: generate
+    since: gemini-2.5 (GA 2025-08-18)
+    status: ga
+    request_fields:
+      - tools[
+    source: https://aistudio.google.com/docs/url-context.md?generate-content=true
+  - id: gemini.code_execution
+    title: codeExecution tool
+    vendor: gemini
+    surface: generate
+    since: gemini-1.5/2.0
+    status: ga
+    request_fields:
+      - tools[
+    source: https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta
+  - id: gemini.file_search
+    title: fileSearch tool + fileSearchStores
+    vendor: gemini
+    surface: other
+    since: 2025-11-06 (public preview)
+    status: ga
+    request_fields:
+      - tools[
+    source: https://aistudio.google.com/docs/file-search.md?generate-content=true
+    semantic_blocked: needs a pre-created fileSearchStore with documents
+  - id: gemini.computer_use
+    title: computerUse tool
+    vendor: gemini
+    surface: generate
+    since: gemini-2.5-computer-use-preview-10-2025 (2025-10-07); GA 2026-10-30
+    status: ga
+    request_fields:
+      - tools[
+    source: https://aistudio.google.com/docs/changelog.md
+    semantic_blocked: needs a live browser environment loop (screenshots in, actions out)
+  - id: gemini.google_maps
+    title: googleMaps grounding
+    vendor: gemini
+    surface: generate
+    since: 2025-10-17 GA; Gemini 3 2026-03-18
+    status: ga
+    request_fields:
+      - tools[
+    source: https://aistudio.google.com/docs/maps-grounding.md
+  - id: gemini.mcp_servers
+    title: Tool.mcpServers (remote MCP over streamable HTTP)
+    vendor: gemini
+    surface: generate
+    since: unknown (present in discovery rev 20261126)
+    request_fields:
+      - tools[
+    source: https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta
+    semantic_blocked: needs a reachable remote MCP server to exercise
+  - id: gemini.cached_content
+    title: explicit context caching (cachedContents)
+    vendor: gemini
+    surface: cache
+    since: gemini-1.5 (2024); 2.0 Flash 2025-04-16
+    status: beta
+    request_fields:
+      - cachedContent
+      - cachedContents.ttl
+      - cachedContents.expireTime
+      - cachedContents.contents
+      - cachedContents.systemInstruction
+      - cachedContents.tools
+      - cachedContents.toolConfig
+    source: https://aistudio.google.com/docs/caching.md?generate-content=true
+  - id: gemini.implicit_caching
+    title: implicit caching
+    vendor: gemini
+    surface: cache
+    since: gemini-2.5 (2025-05)
+    status: ga
+    request_fields:
+      - usageMetadata.cachedContentTokenCount
+      - usageMetadata.cacheTokensDetails
+    source: https://aistudio.google.com/docs/caching.md?generate-content=true
+  - id: gemini.files_api
+    title: Files API (resumable upload) + register
+    vendor: gemini
+    surface: files
+    since: "2024"
+    status: ga
+    request_fields:
+      - fileData.fileUri
+      - fileData.mimeType
+      - files.register
+      - '"POST /upload/v1beta/files (X-Goog-Upload-Protocol'
+      - X-Goog-Upload-Command
+      - X-Goog-Upload-Header-Content-Length
+      - X-Goog-Upload-Header-Content-Type)"
+    source: https://aistudio.google.com/docs/files.md
+  - id: gemini.batch
+    title: Batch API (batchGenerateContent / asyncBatchEmbedContent)
+    vendor: gemini
+    surface: batch
+    since: 2025-07-07
+    status: ga
+    request_fields:
+      - batch.inputConfig.fileName
+      - batch.inputConfig.requests
+      - batch.displayName
+      - batch.priority
+    source: https://aistudio.google.com/docs/batch-api.md?generate-content=true
+  - id: gemini.count_tokens
+    title: countTokens
+    vendor: gemini
+    surface: count
+    since: "1.0"
+    status: ga
+    request_fields:
+      - contents
+      - generateContentRequest
+    source: https://aistudio.google.com/docs/tokens.md?generate-content=true
+  - id: gemini.embed_content
+    title: embedContent / batchEmbedContents
+    vendor: gemini
+    surface: embed
+    since: gemini-embedding-001 (2025-07-14 GA); gemini-embedding-2 (GA 2026-04-22)
+    status: ga
+    request_fields:
+      - content
+      - taskType
+      - outputDimensionality
+      - title
+      - embedContentConfig.autoTruncate
+      - embedContentConfig.documentOcr
+      - embedContentConfig.audioTrackExtraction
+      - requests
+    source: https://aistudio.google.com/docs/embeddings.md
+  - id: gemini.safety_settings
+    title: safetySettings / safetyRatings
+    vendor: gemini
+    surface: generate
+    since: "1.0"
+    status: ga
+    request_fields:
+      - safetySettings[
+    source: https://aistudio.google.com/docs/safety-settings.md?generate-content=true
+  - id: gemini.sampling_params
+    title: temperature/topP/topK/seed/penalties/logprobs/candidateCount
+    vendor: gemini
+    surface: generate
+    since: "1.0"
+    status: deprecated
+    request_fields:
+      - generationConfig.temperature
+      - generationConfig.topP
+      - generationConfig.topK
+      - generationConfig.seed
+      - generationConfig.presencePenalty
+      - generationConfig.frequencyPenalty
+      - generationConfig.responseLogprobs
+      - generationConfig.logprobs
+      - generationConfig.candidateCount
+      - generationConfig.stopSequences
+    source: https://aistudio.google.com/docs/whats-new-gemini-3.6.md
+  - id: gemini.media_resolution
+    title: mediaResolution (global and per-part)
+    vendor: gemini
+    surface: generate
+    since: gemini-3-pro-preview (2025-11-18)
+    status: beta
+    request_fields:
+      - generationConfig.mediaResolution
+      - contents[
+    source: https://aistudio.google.com/docs/media-resolution.md?generate-content=true
+  - id: gemini.video_metadata
+    title: videoMetadata fps/clipping + mediaProcessing
+    vendor: gemini
+    surface: generate
+    since: 2025-05-20 (clipping/fps); agentic 2026-09-01
+    status: ga
+    request_fields:
+      - contents[
+    source: https://aistudio.google.com/docs/video-understanding.md?generate-content=true
+    not_testable: Needs a real video fixture (mp4 / YouTube URL) that cannot be synthesized here; videoMetadata acceptance is covered by the generated acceptance probes
+  - id: gemini.document_metadata
+    title: documentMetadata / spreadsheetMetadata slicing
+    vendor: gemini
+    surface: generate
+    since: 2026-11-18 (document/video/audio slicing)
+    status: ga
+    request_fields:
+      - contents[
+    source: https://aistudio.google.com/docs/document-processing.md?generate-content=true
+  - id: gemini.image_generation
+    title: native image generation via responseModalities
+    vendor: gemini
+    surface: generate
+    since: gemini-2.0-flash-preview-image-generation (2025-05); gemini-2.5-flash-image GA 2025-10-02
+    status: ga
+    request_fields:
+      - generationConfig.responseModalities
+      - generationConfig.imageConfig.aspectRatio
+      - generationConfig.imageConfig.imageSize
+    source: https://aistudio.google.com/docs/image-generation.md?generate-content=true
+  - id: gemini.tts
+    title: TTS via generateContent
+    vendor: gemini
+    surface: generate
+    since: 2025-05-20
+    status: ga
+    request_fields:
+      - generationConfig.responseModalities
+      - generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName
+      - generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs
+      - contents[
+    source: https://aistudio.google.com/docs/speech-generation.md?generate-content=true
+  - id: gemini.live_api
+    title: Live API (BidiGenerateContent WebSocket)
+    vendor: gemini
+    surface: live
+    since: 2024-12 / gemini-2.0-flash-live-001 (2025-04-09)
+    status: ga
+    request_fields:
+      - setup.model
+      - setup.generationConfig.responseModalities
+      - setup.sessionResumption
+      - setup.contextWindowCompression
+      - setup.inputAudioTranscription
+      - setup.outputAudioTranscription
+      - setup.proactivity
+      - setup.historyConfig
+      - setup.realtimeInputConfig.automaticActivityDetection
+    source: https://aistudio.google.com/docs/live-api/capabilities.md
+    not_testable: "WebSocket (BidiGenerateContent) transport: gwprobe speaks HTTP + SSE only"
+  - id: gemini.service_tier
+    title: serviceTier flex/priority
+    vendor: gemini
+    surface: generate
+    since: 2026-04-01
+    status: beta
+    request_fields:
+      - serviceTier
+      - usageMetadata.serviceTier
+    source: https://aistudio.google.com/docs/flex-inference.md
+  - id: gemini.store_labels
+    title: store (logging) and labels
+    vendor: gemini
+    surface: generate
+    since: "2026 (changelog 2026-10-26: store=true default for new paid projects)"
+    status: ga
+    request_fields:
+      - store
+      - labels
+    source: https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta
+    semantic_blocked: store/labels affect server-side logging only; nothing observable in the response
+  - id: gemini.continuation
+    title: continuationToken / CONTINUATION finish (long decode)
+    vendor: gemini
+    surface: generate
+    since: gemini-4 (2026-10/11)
+    status: beta
+    request_fields:
+      - continuationToken
+      - candidates[
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference
+    semantic_blocked: needs a request long enough to hit a CONTINUATION finish; only Gemini 4 documents it
+  - id: gemini.openai_compat
+    title: OpenAI-compatible endpoint
+    vendor: gemini
+    surface: other
+    since: 2024-11 (beta)
+    status: beta
+    request_fields:
+      - model
+      - messages
+      - reasoning_effort
+      - service_tier
+      - tools
+      - tool_choice
+      - response_format
+      - stream_options.include_usage
+      - extra_body.google.thinking_config
+      - extra_body.google.cached_content
+    source: https://aistudio.google.com/docs/openai.md
+  - id: gemini.interactions_api
+    title: Interactions API (POST /v1beta/interactions)
+    vendor: gemini
+    surface: other
+    since: 2025-12-11
+    status: beta
+    request_fields:
+      - model
+      - input
+      - tools
+      - store
+      - previous_interaction_id
+      - generation_config.thinking_level
+      - generation_config.tool_choice
+      - response_format
+      - background
+      - service_tier
+    source: https://aistudio.google.com/docs/interactions-overview.md

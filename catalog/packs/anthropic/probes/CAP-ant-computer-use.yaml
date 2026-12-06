@@ -1,0 +1,18 @@
+id: CAP-ant-computer-use
+group: CAP
+title: computer_20251124：模型发出 computer 工具调用
+capability: anthropic.tool.computer_use
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Take a screenshot of the screen." }
+  max_tokens: 1024
+  raw_tools:
+    anthropic_messages: [{ type: computer_20251124, name: computer, display_width_px: 1024, display_height_px: 768 }]
+headers:
+  anthropic_messages: { anthropic-beta: computer-use-2025-11-24 }
+expect: { ok: true, tool_calls_min: 1 }

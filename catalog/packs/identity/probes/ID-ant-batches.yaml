@@ -1,0 +1,15 @@
+id: ID-ant-batches
+group: ID
+title: GET /v1/messages/batches 是否存在
+capability: identity.endpoints
+cost: zero
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1/messages/batches?limit=1
+signals:
+  - { id: ep.ant-batches.status, from: status }

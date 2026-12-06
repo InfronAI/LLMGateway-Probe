@@ -1,0 +1,35 @@
+id: G4-memory-followup
+group: G 多轮 Agent
+title: 工具调用之后的追问应凭记忆回答
+description: >
+  第 1 轮调用工具，第 2 轮回答，第 3 轮用户追问"刚才查的是哪个城市"。第 3 轮不应再调用工具，
+  且回答必须来自前面的工具调用历史。网关若在回放历史时丢了工具调用或结果，这里会答错。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: memory_followup
+request:
+  max_tokens: 1500
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+agent:
+  max_turns: 6
+  sim:
+    get_weather: { builtin: weather }
+  then:
+    - user: "Which city did you just check? Answer from memory and do not call any tool."
+expect:
+  ok: true
+  turns_min: 3
+  tool_calls_max: 0
+  text_matches: ["Paris"]

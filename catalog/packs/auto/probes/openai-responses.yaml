@@ -1,0 +1,812 @@
+# 自动生成（gwprobe spec-gen）。不要手改：重新运行会覆盖。字段来自 specs/openai.yaml /responses。
+id: AUTO-oai-resp-${key}
+group: AUTO
+title: auto
+description: 由 gwprobe spec-gen 从 specs/openai.yaml /responses 自动生成：只检查目标是否接受/转发这个字段（与直连基线对照即可看出被拒、被丢、被改写）。不证明字段生效。
+cost: low
+oracle:
+  - baseline_diff
+protocols:
+  - openai_responses
+request:
+  messages:
+    - role: user
+      content: Reply with the single word OK.
+  max_tokens: 16
+expand:
+  - key: CreateResponse-metadata
+    override:
+      title: openai_responses 字段探测 CreateResponse.metadata
+      covers:
+        - openai|CreateResponse.metadata
+      extra:
+        openai_responses:
+          metadata: {}
+  - key: CreateResponse-temperature
+    override:
+      title: openai_responses 字段探测 CreateResponse.temperature
+      covers:
+        - openai|CreateResponse.temperature
+      extra:
+        openai_responses:
+          temperature: 0.5
+  - key: CreateResponse-top-p
+    override:
+      title: openai_responses 字段探测 CreateResponse.top_p
+      covers:
+        - openai|CreateResponse.top_p
+      extra:
+        openai_responses:
+          top_p: 0.5
+  - key: CreateResponse-user
+    override:
+      title: openai_responses 字段探测 CreateResponse.user
+      covers:
+        - openai|CreateResponse.user
+      extra:
+        openai_responses:
+          user: user-1234
+  - key: CreateResponse-service-tier
+    override:
+      title: openai_responses 字段探测 CreateResponse.service_tier
+      covers:
+        - openai|CreateResponse.service_tier
+      extra:
+        openai_responses:
+          service_tier: auto
+  - key: CreateResponse-service-tier-auto
+    override:
+      title: openai_responses 字段探测 CreateResponse.service_tier=auto
+      covers:
+        - openai|CreateResponse.service_tier=auto
+      extra:
+        openai_responses:
+          service_tier: auto
+  - key: CreateResponse-service-tier-default
+    override:
+      title: openai_responses 字段探测 CreateResponse.service_tier=default
+      covers:
+        - openai|CreateResponse.service_tier=default
+      extra:
+        openai_responses:
+          service_tier: default
+  - key: CreateResponse-service-tier-flex
+    override:
+      title: openai_responses 字段探测 CreateResponse.service_tier=flex
+      covers:
+        - openai|CreateResponse.service_tier=flex
+      extra:
+        openai_responses:
+          service_tier: flex
+  - key: CreateResponse-previous-response-id
+    override:
+      title: openai_responses 字段探测 CreateResponse.previous_response_id
+      covers:
+        - openai|CreateResponse.previous_response_id
+      extra:
+        openai_responses:
+          previous_response_id: gwprobe
+  - key: Reasoning-effort
+    override:
+      title: openai_responses 字段探测 Reasoning.effort
+      covers:
+        - openai|Reasoning.effort
+      extra:
+        openai_responses:
+          reasoning:
+            effort: low
+  - key: Reasoning-effort-low
+    override:
+      title: openai_responses 字段探测 Reasoning.effort=low
+      covers:
+        - openai|Reasoning.effort=low
+      extra:
+        openai_responses:
+          reasoning:
+            effort: low
+  - key: Reasoning-effort-medium
+    override:
+      title: openai_responses 字段探测 Reasoning.effort=medium
+      covers:
+        - openai|Reasoning.effort=medium
+      extra:
+        openai_responses:
+          reasoning:
+            effort: medium
+  - key: Reasoning-effort-high
+    override:
+      title: openai_responses 字段探测 Reasoning.effort=high
+      covers:
+        - openai|Reasoning.effort=high
+      extra:
+        openai_responses:
+          reasoning:
+            effort: high
+  - key: Reasoning-summary
+    override:
+      title: openai_responses 字段探测 Reasoning.summary
+      covers:
+        - openai|Reasoning.summary
+      extra:
+        openai_responses:
+          reasoning:
+            summary: auto
+  - key: Reasoning-summary-auto
+    override:
+      title: openai_responses 字段探测 Reasoning.summary=auto
+      covers:
+        - openai|Reasoning.summary=auto
+      extra:
+        openai_responses:
+          reasoning:
+            summary: auto
+  - key: Reasoning-summary-concise
+    override:
+      title: openai_responses 字段探测 Reasoning.summary=concise
+      covers:
+        - openai|Reasoning.summary=concise
+      extra:
+        openai_responses:
+          reasoning:
+            summary: concise
+  - key: Reasoning-summary-detailed
+    override:
+      title: openai_responses 字段探测 Reasoning.summary=detailed
+      covers:
+        - openai|Reasoning.summary=detailed
+      extra:
+        openai_responses:
+          reasoning:
+            summary: detailed
+  - key: Reasoning-generate-summary
+    override:
+      title: openai_responses 字段探测 Reasoning.generate_summary
+      covers:
+        - openai|Reasoning.generate_summary
+      extra:
+        openai_responses:
+          reasoning:
+            generate_summary: auto
+  - key: Reasoning-generate-summary-auto
+    override:
+      title: openai_responses 字段探测 Reasoning.generate_summary=auto
+      covers:
+        - openai|Reasoning.generate_summary=auto
+      extra:
+        openai_responses:
+          reasoning:
+            generate_summary: auto
+  - key: Reasoning-generate-summary-concise
+    override:
+      title: openai_responses 字段探测 Reasoning.generate_summary=concise
+      covers:
+        - openai|Reasoning.generate_summary=concise
+      extra:
+        openai_responses:
+          reasoning:
+            generate_summary: concise
+  - key: Reasoning-generate-summary-detailed
+    override:
+      title: openai_responses 字段探测 Reasoning.generate_summary=detailed
+      covers:
+        - openai|Reasoning.generate_summary=detailed
+      extra:
+        openai_responses:
+          reasoning:
+            generate_summary: detailed
+  - key: CreateResponse-max-output-tokens
+    override:
+      title: openai_responses 字段探测 CreateResponse.max_output_tokens
+      covers:
+        - openai|CreateResponse.max_output_tokens
+      extra:
+        openai_responses:
+          max_output_tokens: 16
+  - key: FileSearchTool-type
+    override:
+      title: openai_responses 字段探测 FileSearchTool.type
+      covers:
+        - openai|FileSearchTool.type
+      extra:
+        openai_responses:
+          tools:
+            - vector_store_ids:
+                - gwprobe
+              type: file_search
+  - key: FileSearchTool-type-file-search
+    override:
+      title: openai_responses 字段探测 FileSearchTool.type=file_search
+      covers:
+        - openai|FileSearchTool.type=file_search
+      extra:
+        openai_responses:
+          tools:
+            - vector_store_ids:
+                - gwprobe
+              type: file_search
+  - key: FileSearchTool-vector-store-ids
+    override:
+      title: openai_responses 字段探测 FileSearchTool.vector_store_ids
+      covers:
+        - openai|FileSearchTool.vector_store_ids
+      extra:
+        openai_responses:
+          tools:
+            - type: file_search
+              vector_store_ids:
+                - gwprobe
+  - key: FileSearchTool-max-num-results
+    override:
+      title: openai_responses 字段探测 FileSearchTool.max_num_results
+      covers:
+        - openai|FileSearchTool.max_num_results
+      extra:
+        openai_responses:
+          tools:
+            - type: file_search
+              vector_store_ids:
+                - gwprobe
+              max_num_results: 1
+  - key: RankingOptions-ranker
+    override:
+      title: openai_responses 字段探测 RankingOptions.ranker
+      covers:
+        - openai|RankingOptions.ranker
+      extra:
+        openai_responses:
+          tools:
+            - type: file_search
+              vector_store_ids:
+                - gwprobe
+              ranking_options:
+                ranker: auto
+  - key: RankingOptions-ranker-auto
+    override:
+      title: openai_responses 字段探测 RankingOptions.ranker=auto
+      covers:
+        - openai|RankingOptions.ranker=auto
+      extra:
+        openai_responses:
+          tools:
+            - type: file_search
+              vector_store_ids:
+                - gwprobe
+              ranking_options:
+                ranker: auto
+  - key: RankingOptions-ranker-default-2024-11-15
+    override:
+      title: openai_responses 字段探测 RankingOptions.ranker=default-2024-11-15
+      covers:
+        - openai|RankingOptions.ranker=default-2024-11-15
+      extra:
+        openai_responses:
+          tools:
+            - type: file_search
+              vector_store_ids:
+                - gwprobe
+              ranking_options:
+                ranker: default-2024-11-15
+  - key: RankingOptions-score-threshold
+    override:
+      title: openai_responses 字段探测 RankingOptions.score_threshold
+      covers:
+        - openai|RankingOptions.score_threshold
+      extra:
+        openai_responses:
+          tools:
+            - type: file_search
+              vector_store_ids:
+                - gwprobe
+              ranking_options:
+                score_threshold: 0.5
+  - key: FileSearchTool-filters
+    override:
+      title: openai_responses 字段探测 FileSearchTool.filters
+      covers:
+        - openai|FileSearchTool.filters
+      extra:
+        openai_responses:
+          tools:
+            - type: file_search
+              vector_store_ids:
+                - gwprobe
+              filters:
+                type: eq
+                key: gwprobe
+  - key: FunctionTool-type
+    override:
+      title: openai_responses 字段探测 FunctionTool.type
+      covers:
+        - openai|FunctionTool.type
+      extra:
+        openai_responses:
+          tools:
+            - name: gwprobe
+              parameters: &a1
+                type: object
+                properties: {}
+                additionalProperties: false
+              strict: true
+              type: function
+  - key: FunctionTool-type-function
+    override:
+      title: openai_responses 字段探测 FunctionTool.type=function
+      covers:
+        - openai|FunctionTool.type=function
+      extra:
+        openai_responses:
+          tools:
+            - name: gwprobe
+              parameters: *a1
+              strict: true
+              type: function
+  - key: FunctionTool-name
+    override:
+      title: openai_responses 字段探测 FunctionTool.name
+      covers:
+        - openai|FunctionTool.name
+      extra:
+        openai_responses:
+          tools:
+            - type: function
+              parameters: *a1
+              strict: true
+              name: gwprobe
+  - key: FunctionTool-description
+    override:
+      title: openai_responses 字段探测 FunctionTool.description
+      covers:
+        - openai|FunctionTool.description
+      extra:
+        openai_responses:
+          tools:
+            - type: function
+              name: gwprobe
+              parameters: *a1
+              strict: true
+              description: gwprobe
+  - key: FunctionTool-parameters
+    override:
+      title: openai_responses 字段探测 FunctionTool.parameters
+      covers:
+        - openai|FunctionTool.parameters
+      extra:
+        openai_responses:
+          tools:
+            - type: function
+              name: gwprobe
+              strict: true
+              parameters: *a1
+  - key: FunctionTool-strict
+    override:
+      title: openai_responses 字段探测 FunctionTool.strict
+      covers:
+        - openai|FunctionTool.strict
+      extra:
+        openai_responses:
+          tools:
+            - type: function
+              name: gwprobe
+              parameters: *a1
+              strict: true
+  - key: WebSearchPreviewTool-type
+    override:
+      title: openai_responses 字段探测 WebSearchPreviewTool.type
+      covers:
+        - openai|WebSearchPreviewTool.type
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+  - key: WebSearchPreviewTool-type-web-search-preview
+    override:
+      title: openai_responses 字段探测 WebSearchPreviewTool.type=web_search_preview
+      covers:
+        - openai|WebSearchPreviewTool.type=web_search_preview
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+  - key: WebSearchPreviewTool-type-web-search-preview-2025-03-11
+    override:
+      title: openai_responses 字段探测 WebSearchPreviewTool.type=web_search_preview_2025_03_11
+      covers:
+        - openai|WebSearchPreviewTool.type=web_search_preview_2025_03_11
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview_2025_03_11
+  - key: ApproximateLocation-type
+    override:
+      title: openai_responses 字段探测 ApproximateLocation.type
+      covers:
+        - openai|ApproximateLocation.type
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              user_location:
+                type: approximate
+  - key: ApproximateLocation-type-approximate
+    override:
+      title: openai_responses 字段探测 ApproximateLocation.type=approximate
+      covers:
+        - openai|ApproximateLocation.type=approximate
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              user_location:
+                type: approximate
+  - key: ApproximateLocation-country
+    override:
+      title: openai_responses 字段探测 ApproximateLocation.country
+      covers:
+        - openai|ApproximateLocation.country
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              user_location:
+                type: approximate
+                country: gwprobe
+  - key: ApproximateLocation-region
+    override:
+      title: openai_responses 字段探测 ApproximateLocation.region
+      covers:
+        - openai|ApproximateLocation.region
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              user_location:
+                type: approximate
+                region: gwprobe
+  - key: ApproximateLocation-city
+    override:
+      title: openai_responses 字段探测 ApproximateLocation.city
+      covers:
+        - openai|ApproximateLocation.city
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              user_location:
+                type: approximate
+                city: gwprobe
+  - key: ApproximateLocation-timezone
+    override:
+      title: openai_responses 字段探测 ApproximateLocation.timezone
+      covers:
+        - openai|ApproximateLocation.timezone
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              user_location:
+                type: approximate
+                timezone: gwprobe
+  - key: WebSearchPreviewTool-search-context-size
+    override:
+      title: openai_responses 字段探测 WebSearchPreviewTool.search_context_size
+      covers:
+        - openai|WebSearchPreviewTool.search_context_size
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              search_context_size: low
+  - key: WebSearchPreviewTool-search-context-size-low
+    override:
+      title: openai_responses 字段探测 WebSearchPreviewTool.search_context_size=low
+      covers:
+        - openai|WebSearchPreviewTool.search_context_size=low
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              search_context_size: low
+  - key: WebSearchPreviewTool-search-context-size-medium
+    override:
+      title: openai_responses 字段探测 WebSearchPreviewTool.search_context_size=medium
+      covers:
+        - openai|WebSearchPreviewTool.search_context_size=medium
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              search_context_size: medium
+  - key: WebSearchPreviewTool-search-context-size-high
+    override:
+      title: openai_responses 字段探测 WebSearchPreviewTool.search_context_size=high
+      covers:
+        - openai|WebSearchPreviewTool.search_context_size=high
+      extra:
+        openai_responses:
+          tools:
+            - type: web_search_preview
+              search_context_size: high
+  - key: ComputerUsePreviewTool-type
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.type
+      covers:
+        - openai|ComputerUsePreviewTool.type
+      extra:
+        openai_responses:
+          tools:
+            - environment: windows
+              display_width: 1
+              display_height: 1
+              type: computer_use_preview
+  - key: ComputerUsePreviewTool-type-computer-use-preview
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.type=computer_use_preview
+      covers:
+        - openai|ComputerUsePreviewTool.type=computer_use_preview
+      extra:
+        openai_responses:
+          tools:
+            - environment: windows
+              display_width: 1
+              display_height: 1
+              type: computer_use_preview
+  - key: ComputerUsePreviewTool-environment
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.environment
+      covers:
+        - openai|ComputerUsePreviewTool.environment
+      extra:
+        openai_responses:
+          tools:
+            - type: computer_use_preview
+              display_width: 1
+              display_height: 1
+              environment: windows
+  - key: ComputerUsePreviewTool-environment-windows
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.environment=windows
+      covers:
+        - openai|ComputerUsePreviewTool.environment=windows
+      extra:
+        openai_responses:
+          tools:
+            - type: computer_use_preview
+              display_width: 1
+              display_height: 1
+              environment: windows
+  - key: ComputerUsePreviewTool-environment-mac
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.environment=mac
+      covers:
+        - openai|ComputerUsePreviewTool.environment=mac
+      extra:
+        openai_responses:
+          tools:
+            - type: computer_use_preview
+              display_width: 1
+              display_height: 1
+              environment: mac
+  - key: ComputerUsePreviewTool-environment-linux
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.environment=linux
+      covers:
+        - openai|ComputerUsePreviewTool.environment=linux
+      extra:
+        openai_responses:
+          tools:
+            - type: computer_use_preview
+              display_width: 1
+              display_height: 1
+              environment: linux
+  - key: ComputerUsePreviewTool-environment-ubuntu
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.environment=ubuntu
+      covers:
+        - openai|ComputerUsePreviewTool.environment=ubuntu
+      extra:
+        openai_responses:
+          tools:
+            - type: computer_use_preview
+              display_width: 1
+              display_height: 1
+              environment: ubuntu
+  - key: ComputerUsePreviewTool-environment-browser
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.environment=browser
+      covers:
+        - openai|ComputerUsePreviewTool.environment=browser
+      extra:
+        openai_responses:
+          tools:
+            - type: computer_use_preview
+              display_width: 1
+              display_height: 1
+              environment: browser
+  - key: ComputerUsePreviewTool-display-width
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.display_width
+      covers:
+        - openai|ComputerUsePreviewTool.display_width
+      extra:
+        openai_responses:
+          tools:
+            - type: computer_use_preview
+              environment: windows
+              display_height: 1
+              display_width: 1
+  - key: ComputerUsePreviewTool-display-height
+    override:
+      title: openai_responses 字段探测 ComputerUsePreviewTool.display_height
+      covers:
+        - openai|ComputerUsePreviewTool.display_height
+      extra:
+        openai_responses:
+          tools:
+            - type: computer_use_preview
+              environment: windows
+              display_width: 1
+              display_height: 1
+  - key: ToolChoiceTypes-type
+    override:
+      title: openai_responses 字段探测 ToolChoiceTypes.type
+      covers:
+        - openai|ToolChoiceTypes.type
+      extra:
+        openai_responses:
+          tool_choice:
+            type: file_search
+          tools:
+            - type: file_search
+              vector_store_ids:
+                - vs_gwprobe
+  - key: ToolChoiceTypes-type-file-search
+    override:
+      title: openai_responses 字段探测 ToolChoiceTypes.type=file_search
+      covers:
+        - openai|ToolChoiceTypes.type=file_search
+      extra:
+        openai_responses:
+          tool_choice:
+            type: file_search
+          tools:
+            - type: file_search
+              vector_store_ids:
+                - vs_gwprobe
+  - key: ToolChoiceTypes-type-web-search-preview
+    override:
+      title: openai_responses 字段探测 ToolChoiceTypes.type=web_search_preview
+      covers:
+        - openai|ToolChoiceTypes.type=web_search_preview
+      extra:
+        openai_responses:
+          tool_choice:
+            type: web_search_preview
+          tools:
+            - type: web_search_preview
+  - key: ToolChoiceTypes-type-computer-use-preview
+    override:
+      title: openai_responses 字段探测 ToolChoiceTypes.type=computer_use_preview
+      covers:
+        - openai|ToolChoiceTypes.type=computer_use_preview
+      extra:
+        openai_responses:
+          tool_choice:
+            type: computer_use_preview
+          tools:
+            - type: computer_use_preview
+              display_width: 800
+              display_height: 600
+              environment: browser
+  - key: ToolChoiceTypes-type-web-search-preview-2025-03-11
+    override:
+      title: openai_responses 字段探测 ToolChoiceTypes.type=web_search_preview_2025_03_11
+      covers:
+        - openai|ToolChoiceTypes.type=web_search_preview_2025_03_11
+      extra:
+        openai_responses:
+          tool_choice:
+            type: web_search_preview_2025_03_11
+          tools:
+            - type: web_search_preview_2025_03_11
+  - key: ToolChoiceFunction-type
+    override:
+      title: openai_responses 字段探测 ToolChoiceFunction.type
+      covers:
+        - openai|ToolChoiceFunction.type
+      extra:
+        openai_responses:
+          tool_choice:
+            name: gwprobe
+            type: function
+          tools:
+            - type: function
+              name: gwprobe
+              parameters: *a1
+              strict: false
+  - key: ToolChoiceFunction-type-function
+    override:
+      title: openai_responses 字段探测 ToolChoiceFunction.type=function
+      covers:
+        - openai|ToolChoiceFunction.type=function
+      extra:
+        openai_responses:
+          tool_choice:
+            name: gwprobe
+            type: function
+          tools:
+            - type: function
+              name: gwprobe
+              parameters: *a1
+              strict: false
+  - key: ToolChoiceFunction-name
+    override:
+      title: openai_responses 字段探测 ToolChoiceFunction.name
+      covers:
+        - openai|ToolChoiceFunction.name
+      extra:
+        openai_responses:
+          tool_choice:
+            type: function
+            name: gwprobe
+          tools:
+            - type: function
+              name: gwprobe
+              parameters: *a1
+              strict: false
+  - key: CreateResponse-truncation
+    override:
+      title: openai_responses 字段探测 CreateResponse.truncation
+      covers:
+        - openai|CreateResponse.truncation
+      extra:
+        openai_responses:
+          truncation: auto
+  - key: CreateResponse-truncation-auto
+    override:
+      title: openai_responses 字段探测 CreateResponse.truncation=auto
+      covers:
+        - openai|CreateResponse.truncation=auto
+      extra:
+        openai_responses:
+          truncation: auto
+  - key: CreateResponse-truncation-disabled
+    override:
+      title: openai_responses 字段探测 CreateResponse.truncation=disabled
+      covers:
+        - openai|CreateResponse.truncation=disabled
+      extra:
+        openai_responses:
+          truncation: disabled
+  - key: CreateResponse-input
+    override:
+      title: openai_responses 字段探测 CreateResponse.input
+      covers:
+        - openai|CreateResponse.input
+      extra:
+        openai_responses:
+          input: gwprobe
+  - key: CreateResponse-include
+    override:
+      title: openai_responses 字段探测 CreateResponse.include
+      covers:
+        - openai|CreateResponse.include
+      extra:
+        openai_responses:
+          include:
+            - file_search_call.results
+  - key: CreateResponse-parallel-tool-calls
+    override:
+      title: openai_responses 字段探测 CreateResponse.parallel_tool_calls
+      covers:
+        - openai|CreateResponse.parallel_tool_calls
+      extra:
+        openai_responses:
+          parallel_tool_calls: true
+  - key: CreateResponse-store
+    override:
+      title: openai_responses 字段探测 CreateResponse.store
+      covers:
+        - openai|CreateResponse.store
+      extra:
+        openai_responses:
+          store: true

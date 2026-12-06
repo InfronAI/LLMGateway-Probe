@@ -1,0 +1,43 @@
+id: K-OC7-multiturn-session
+group: K Agent 接入
+title: opencode：多轮会话续接与跨轮记忆（流式 + include_usage）
+description: >
+  模拟 opencode 在 Chat Completions（stream + include_usage + reasoning_effort）下的跨用户轮次记忆延续，
+  检验工具往返与多轮追问后历史上下文完整性和流末尾 usage 帧。
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: memory_followup
+request:
+  max_tokens: 4000
+  stream: true
+  include_usage: true
+  tool_choice: auto
+  parallel_tool_calls: true
+  reasoning: { effort: high }
+  messages:
+    - role: system
+      content: "You are opencode, an interactive CLI tool."
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+agent:
+  max_turns: 6
+  sim:
+    get_weather: { builtin: weather }
+  then:
+    - user: "Which city did you just check? Answer from memory and do not call any tool."
+expect:
+  ok: true
+  turns_min: 3
+  tool_calls_max: 0
+  text_matches: ["Paris"]
+  usage_chunk: true

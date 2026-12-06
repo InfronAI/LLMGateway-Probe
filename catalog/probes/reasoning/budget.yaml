@@ -1,0 +1,22 @@
+# 显式推理预算（Anthropic budget_tokens / Gemini thinkingBudget）是否生效：预算大的推理量应更大。
+id: R8-reasoning-budget-${key}
+group: R 推理控制
+title: 推理预算 ${budget} tokens
+protocols: [anthropic_messages, gemini_generate]
+oracle: [shape, stat]
+cost: low
+samples: 3
+mock_script: reasoning_aware
+request:
+  max_tokens: 12000
+  reasoning: { budget: "${budget}" }
+  messages:
+    - role: user
+      content: "Three boxes are labelled Apples, Oranges and Mixed, but every label is wrong. You may draw one fruit from one box. Which box do you draw from, and how do you deduce the contents of all three? Explain fully."
+expect: { ok: true }
+expand:
+  - { key: small, vars: { budget: 1024 } }
+  - key: large
+    vars: { budget: 8192 }
+    override:
+      compare: { against: R8-reasoning-budget-small, metric: reasoning, expect: greater, min_ratio: 1.25 }

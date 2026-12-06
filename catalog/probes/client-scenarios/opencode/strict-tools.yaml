@@ -1,0 +1,26 @@
+id: K-OC6-strict-tool-schemas
+group: K Agent 接入
+title: opencode：strict:true 的工具定义（可选参数 + 未锚定 pattern）
+description: >
+  opencode 在 Chat 路径上给多数主机的工具都带 strict:true，而工具里有可选参数（不满足 OpenAI strict 的"全部必填"）和一个未锚定的 pattern
+  （subagent.sessionID，llama.cpp 的 grammar 转换器会因此返回 400，opencode#58019）。观察性探针：官方 OpenAI 会拒绝；
+  接受、拒绝、还是悄悄去掉 strict，是区分后端/网关的好信号（mock 模式会记 strict dropped）。
+protocols: [openai_chat, openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+tolerate: [UPSTREAM_INVALID]
+mock_script: read_then_answer
+request:
+  max_tokens: 3000
+  tools_ref: opencode_strict
+  messages:
+    - role: user
+      content: "What port does the server in config.json listen on? Use the read tool on config.json."
+agent:
+  max_turns: 4
+  sim:
+    read:
+      builtin: read_file
+      data:
+        files:
+          config.json: '{"server": {"host": "0.0.0.0", "port": 8080}}'

@@ -1,0 +1,15 @@
+id: ID-ant-models
+group: ID
+title: GET /v1/models 是否存在
+capability: identity.endpoints
+cost: zero
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1/models
+signals:
+  - { id: ep.ant-models.status, from: status }

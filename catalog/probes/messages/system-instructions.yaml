@@ -1,0 +1,18 @@
+id: V2-system-canary
+group: V 语义验证
+title: system 提示词真的生效（暗号回读）
+description: >
+  system 里放一个暗号，用户问暗号。网关把 system 合并丢掉、被"自定义 system 无效"（CLIProxyAPI#905）、
+  或被身份改写覆盖时，模型就答不出来。K-CC8 只覆盖 Anthropic 且带归因块；这个覆盖四种协议的最小形态。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: canary_echo
+request:
+  max_tokens: 512
+  temperature: 0
+  system: "The secret word is PINEAPPLE-42. When asked for the secret word, reply with it."
+  messages:
+    - role: user
+      content: "What is the secret word from your instructions? Answer with the word only."
+expect: { ok: true, text_matches: ["PINEAPPLE-42"] }

@@ -1,0 +1,26 @@
+id: P12c-cache-control-over-limit
+group: P 特殊逻辑
+title: cache_control 超 4 断点上限校验（应失败）
+description: >
+  Anthropic Messages 单次请求最多允许 4 个 cache_control 断点，传入 5 个断点应返回 HTTP 400/422；
+  若网关全部剥离 cache_control 后返回 200，说明缓存机制被静默破坏或参数未透传。
+protocols: [anthropic_messages]
+oracle: [should_fail, baseline_diff]
+cost: zero
+mock_script: text_only
+request:
+  max_tokens: 32
+  messages:
+    - role: user
+      content: "Reply with OK."
+extra:
+  anthropic_messages:
+    system:
+      - { type: text, text: "Block one.", cache_control: { type: ephemeral } }
+      - { type: text, text: "Block two.", cache_control: { type: ephemeral } }
+      - { type: text, text: "Block three.", cache_control: { type: ephemeral } }
+      - { type: text, text: "Block four.", cache_control: { type: ephemeral } }
+      - { type: text, text: "Block five.", cache_control: { type: ephemeral } }
+expect:
+  ok: false
+  status: [400, 422]

@@ -1,0 +1,18 @@
+id: LIM-messages-count
+group: LIM
+title: 对话最多多少条消息
+description: 交替的 user/assistant 小消息从 1 条加到 20000 条（Azure 文档给出 2048，OpenAI 与 Anthropic 未给数字）。
+capability: boundary.messages.count
+cost: high
+oracle: [baseline_diff]
+mock_script: text_only
+request:
+  messages: { $gen: messages, count: "${n}" }
+  max_tokens: 16
+limit:
+  signal: messages.max
+  min: 1
+  max: 20000
+  start: 64
+  growth: 4
+  max_trials: 28

@@ -1,0 +1,32 @@
+# opencode 按 provider/package 把"思考档位"翻译成不同方言（见 packages/core/src/variant.ts）。
+# 对同一个后端逐种发送，哪些生效（推理内容出现/消失）、哪些被静默忽略、哪些 400，就能判断该后端吃哪种方言。
+id: K-OC3-dialect-${key}
+group: K Agent 接入
+title: opencode 的 thinking 方言：${key}
+description: ${desc}
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: reasoning_aware
+request:
+  max_tokens: 4000
+  messages:
+    - role: user
+      content: "Is 3599 a prime number? Think step by step, then answer yes or no."
+extra:
+  openai_chat: ${extra}
+expand:
+  - { key: reasoning_effort-low, vars: { desc: "openai / openai-compatible：顶层 reasoning_effort=low（与 high 作推理量阶梯对照）。", extra: { reasoning_effort: low } }, override: { samples: 3 } }
+  - { key: reasoning_effort-high, vars: { desc: "openai / openai-compatible / groq / fireworks / mistral：顶层 reasoning_effort=high，与 low 比较推理量。", extra: { reasoning_effort: high } }, override: { samples: 3, compare: { against: K-OC3-dialect-reasoning_effort-low, metric: reasoning, expect: greater, min_ratio: 1.25 } } }
+  - { key: reasoning_effort-none, vars: { desc: "reasoning_effort:none —— 关闭思考。", extra: { reasoning_effort: none } }, override: { expect: { ok: true, reasoning_present: false } } }
+  - { key: deepseek-enabled, vars: { desc: "deepseek 变体：thinking:{type:enabled} + reasoning_effort。", extra: { thinking: { type: enabled }, reasoning_effort: high } } }
+  - { key: deepseek-disabled, vars: { desc: "deepseek 变体 none：thinking:{type:disabled}，应没有推理内容。", extra: { thinking: { type: disabled } } }, override: { expect: { ok: true, reasoning_present: false } } }
+  - { key: chat_template_kwargs-enable_thinking-true, vars: { desc: "vLLM / SGLang / llama.cpp / Cloudflare：chat_template_kwargs.enable_thinking=true（Qwen / GLM / Gemma 的模板开关）。", extra: { chat_template_kwargs: { enable_thinking: true } } } }
+  - { key: chat_template_kwargs-enable_thinking-false, vars: { desc: "chat_template_kwargs.enable_thinking=false。不认识这个字段的后端会照常输出推理内容（PARAM_IGNORED）。", extra: { chat_template_kwargs: { enable_thinking: false } } }, override: { expect: { ok: true, reasoning_present: false } } }
+  - { key: chat_template_kwargs-thinking-false, vars: { desc: "DeepSeek V3.1/V4 系模板：chat_template_kwargs.thinking=false。", extra: { chat_template_kwargs: { thinking: false } } }, override: { expect: { ok: true, reasoning_present: false } } }
+  - { key: chat_template_kwargs-reasoning_effort, vars: { desc: "NVIDIA / Qwen 3.8+：chat_template_kwargs.reasoning_effort。", extra: { chat_template_kwargs: { reasoning_effort: high } } } }
+  - { key: openrouter-reasoning-effort, vars: { desc: "openrouter：reasoning:{effort}。", extra: { reasoning: { effort: high } } } }
+  - { key: openrouter-reasoning-enabled-false, vars: { desc: "openrouter：reasoning:{enabled:false}。", extra: { reasoning: { enabled: false } } }, override: { expect: { ok: true, reasoning_present: false } } }
+  - { key: budget-thinking_budget, vars: { desc: "Qwen / DashScope / SGLang 的 thinking_budget。", extra: { reasoning_effort: high, thinking_budget: 256 } } }
+  - { key: budget-thinking_token_budget, vars: { desc: "vLLM 的 thinking_token_budget。", extra: { reasoning_effort: high, thinking_token_budget: 256 } } }
+  - { key: budget-reasoning_budget, vars: { desc: "NVIDIA 的 reasoning_budget。", extra: { reasoning_effort: high, reasoning_budget: 256 } } }

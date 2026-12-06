@@ -1,0 +1,33 @@
+id: T1-web-search-${key}
+group: T 内置工具与搜索
+title: 服务端 web search 工具（${key}）
+description: >
+  请求里带各家的服务端搜索工具：OpenAI Responses 的 web_search、Anthropic 的 web_search_20250305、
+  Gemini 的 googleSearch、Chat 的 web_search_options。模型应当真的搜索并带引用回来
+  （Responses 的 web_search_call + url_citation、Anthropic 的 server_tool_use + citations、Gemini 的 groundingMetadata）。
+  参数被接受却没有任何搜索发生，是最典型的"静默丢弃服务端工具"（DeepSeek 一类的后端就是这样）。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+scope: platform
+mock_script: search_answer
+request:
+  max_tokens: 2000
+  stream: "${stream}"
+  messages:
+    - role: user
+      content: "Use web search to find the most recent news about API gateway compatibility, then summarise it in one sentence."
+  raw_tools:
+    openai_responses: [{ type: web_search }]
+    anthropic_messages: [{ type: web_search_20250305, name: web_search, max_uses: 2 }]
+    gemini_generate: [{ googleSearch: {} }]
+extra:
+  openai_chat: { web_search_options: {} }
+expect:
+  ok: true
+  server_tool: true
+  citations_min: 1
+  web_citations: true
+expand:
+  - { key: sync, vars: { stream: false } }
+  - { key: stream, vars: { stream: true } }

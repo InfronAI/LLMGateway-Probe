@@ -1,0 +1,41 @@
+id: K-PI6-multiturn-session
+group: K Agent 接入
+title: pi：多轮会话续接与跨轮记忆（双协议工具循环 + 追问）
+description: >
+  模拟 pi 在 OpenAI Chat 与 Anthropic Messages 双协议下的多轮会话续接：工具调用后追加用户追问，
+  检查推理块/对话历史经网关多轮回放时是否出现字段截断或丢失。
+protocols: [openai_chat, anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: memory_followup
+request:
+  max_tokens: 4000
+  stream: true
+  include_usage: true
+  reasoning: { effort: medium }
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+agent:
+  max_turns: 6
+  sim:
+    get_weather: { builtin: weather }
+  then:
+    - user: "Which city did you just check? Answer from memory and do not call any tool."
+expect:
+  ok: true
+  turns_min: 3
+  tool_calls_max: 0
+  text_matches: ["Paris"]
+expect_by_protocol:
+  openai_chat:
+    usage_chunk: true

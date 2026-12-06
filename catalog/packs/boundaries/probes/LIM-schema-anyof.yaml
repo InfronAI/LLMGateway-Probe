@@ -1,0 +1,28 @@
+id: LIM-schema-anyof
+group: LIM
+title: json_schema 的 anyOf 分支数上限
+description: anyOf 的分支数从 1 加到 300。
+capability: boundary.schema.anyof_branches
+cost: high
+oracle: [baseline_diff]
+mock_script: json_output
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  response_format:
+    name: pick
+    strict: true
+    schema:
+      type: object
+      properties:
+        v: { $gen: anyof_branches, count: "${n}" }
+      required: [v]
+      additionalProperties: false
+limit:
+  verify: schema_valid
+  signal: schema.anyof
+  min: 1
+  max: 300
+  start: 8

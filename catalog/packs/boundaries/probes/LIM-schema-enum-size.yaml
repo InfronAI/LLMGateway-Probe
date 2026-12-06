@@ -1,0 +1,29 @@
+id: LIM-schema-enum-size
+group: LIM
+title: json_schema 里 enum 的取值个数上限
+description: 一个字符串字段的 enum 从 2 项加到 5000 项，每项 6 个字符（固定长度，才能把项数和总长度两个限制分开）。OpenAI 文档 1000，Gemini 可能更小。
+capability: boundary.schema.enum_size
+cost: high
+oracle: [baseline_diff]
+mock_script: json_output
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  response_format:
+    name: pick
+    strict: true
+    schema:
+      type: object
+      properties:
+        v: { type: string, enum: { $gen: enum_values, count: "${n}", len: 6 } }
+      required: [v]
+      additionalProperties: false
+limit:
+  verify: schema_valid
+  signal: schema.enum_size
+  min: 2
+  max: 5000
+  start: 50
+  max_trials: 26

@@ -1,0 +1,276 @@
+# 能力清单：来自 research_notes/评测完整性与边界调研/gemini_vertex_and_catalog.md 第 4 节（2026-11 的官方文档/SDK 调研）。
+# 这些是"文档声称"，不是实测：status/availability/since 都可能过时。
+# 补充或修正 = 直接改本文件；新增一项只需要一个条目，不需要碰任何代码。
+capabilities:
+  - id: catalog.01.gemini.thought_signature
+    title: Gemini thoughtSignature round-trip (mandatory for function calls on Gemini 3+)
+    vendor: gemini
+    surface: generate
+    since: gemini-3-pro-preview 2025-11-18
+    status: ga
+    request_fields:
+      - contents[
+    source: https://aistudio.google.com/docs/thought-signatures.md?generate-content=true
+  - id: catalog.02.openai.encrypted_reasoning_items
+    title: OpenAI encrypted reasoning items for stateless (store:false) multi-turn
+    vendor: openai
+    surface: generate
+    since: o-series 2025-03 (Responses); documented include value in 2026 reference
+    status: ga
+    request_fields:
+      - include[
+    source: https://developers.openai.com/api/reference/resources/responses/methods/create
+  - id: catalog.03.anthropic.thinking_blocks_signature_adaptive
+    title: Anthropic signed thinking blocks
+    vendor: anthropic
+    surface: generate
+    since: adaptive thinking Opus 4.6 (2026-02-05); display/between_tools 2026-06..09
+    status: ga
+    request_fields:
+      - thinking.type="adaptive"|"enabled"|"disabled"|"between_tools"
+      - thinking.budget_tokens
+      - thinking.display="omitted"|"updates"
+      - content[
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.04.reasoning_effort_controls
+    title: Reasoning effort/level controls (OpenAI reasoning.effort
+    vendor: openai
+    surface: generate
+    since: GPT-5 2025-08-07 (minimal); none 2025-11-13; xhigh 2025-12-11; max 2026-07-09
+    status: ga
+    request_fields:
+      - reasoning.effort(none|minimal|low|medium|high|xhigh|max)
+      - reasoning.summary
+      - output_config.effort (Anthropic; verify location)
+      - generationConfig.thinkingConfig.thinkingLevel (Gemini)
+      - reasoning_effort (Chat Completions / Gemini OpenAI-compat)
+    source: https://developers.openai.com/api/docs/changelog
+  - id: catalog.05.structured_outputs
+    title: Schema-constrained outputs on all three vendors
+    vendor: openai
+    surface: generate
+    since: OpenAI 2024-08; Anthropic beta 2025-11-14 (structured-outputs-2025-11-13)
+    status: ga
+    request_fields:
+      - text.format{type:"json_schema"
+      - strict:true
+      - schema} (OpenAI Responses)
+      - response_format{type:"json_schema"
+      - json_schema{strict
+      - schema}} (Chat)
+      - output_config.format (Anthropic; moved from output_format)
+      - generationConfig.responseFormat.text.schema + mimeType APPLICATION_JSON (Gemini)
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.06.strict_tool_use
+    title: Strict / validated function-call schemas
+    vendor: anthropic
+    surface: generate
+    since: Anthropic 2025-11-14 (strict tool use); OpenAI strict 2025-05-20 parallel; Gemini VALIDATED mode (Gemini 3)
+    status: ga
+    request_fields:
+      - tools[
+    source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool
+  - id: catalog.07.openai.custom_tools_grammar
+    title: OpenAI custom (freeform) tools with lark/regex grammar
+    vendor: openai
+    surface: generate
+    since: GPT-5 2025-08-07
+    status: ga
+    request_fields:
+      - tools[
+    source: https://developers.openai.com/api/reference/resources/responses/methods/create
+  - id: catalog.08.mcp_connectors
+    title: Remote MCP tool / connector in the model API
+    vendor: openai
+    surface: generate
+    since: OpenAI 2025-05-20; Anthropic beta 2025-05-22; Gemini Tool.mcpServers (2026)
+    status: ga
+    request_fields:
+      - tools[
+    source: https://developers.openai.com/api/reference/resources/responses/methods/create
+  - id: catalog.09.server_side_tool_blocks
+    title: Server-executed built-in tool call/result blocks
+    vendor: anthropic
+    surface: generate
+    since: Anthropic web_search 2025; code_execution 2025-05-22; Gemini toolCall/toolResponse 2026-03-18
+    status: ga
+    request_fields:
+      - content[
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.10.tool_search_deferred_loading
+    title: Tool search / deferred tool loading
+    vendor: anthropic
+    surface: generate
+    since: Anthropic beta 2025-11-24
+    status: ga
+    request_fields:
+      - tools[
+    source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool
+  - id: catalog.11.programmatic_tool_calling
+    title: Programmatic tool calling (model calls tools from code execution)
+    vendor: anthropic
+    surface: generate
+    since: Anthropic beta 2025-11-24
+    status: ga
+    request_fields:
+      - tools[
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.12.server_side_compaction
+    title: Server-side context compaction
+    vendor: openai
+    surface: generate
+    since: OpenAI client compaction 2025-12-11 (/responses/compact); server-side 2026-02-10; Anthropic beta 2026-02-05
+    status: ga
+    request_fields:
+      - context_management[
+    source: https://developers.openai.com/api/reference/resources/responses/methods/create
+  - id: catalog.13.anthropic.context_editing
+    title: Context editing / clearing tool results and thinking blocks
+    vendor: anthropic
+    surface: generate
+    since: 2025-09-29 (beta); clear_thinking_20251015
+    status: beta
+    request_fields:
+      - context_management.edits[
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.14.long_context_1m
+    title: 1M-token context as a standard capability
+    vendor: anthropic
+    surface: generate
+    since: Anthropic beta 2025-08-12 (context-1m-2025-08-07)
+    status: ga
+    request_fields:
+      - "anthropic-beta: context-1m-2025-08-07 (retired for Sonnet 4/4.5 on 2026-04-30)"
+      - messages (>200k tokens)
+      - media limit 600 images/PDF pages with 1M
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.15.background_long_decode
+    title: Background / asynchronous generation and long decode
+    vendor: openai
+    surface: generate
+    since: OpenAI background mode 2025; completion windows 2026-11-17; Gemini Interactions background + long decode 2026-10/11; Anthropic Batches output-300k-2026-03-24
+    status: ga
+    request_fields:
+      - background=true
+      - background_options.completion_window="soonest"|"2h"|"8h"
+      - background_options.continuation_id
+      - GET /v1/responses/{id}
+      - "Gemini: background=true / continuationToken+finishReason CONTINUATION"
+      - "Anthropic: anthropic-beta output-300k-2026-03-24 (Batches max_tokens 300k)"
+    source: https://developers.openai.com/api/reference/resources/responses/methods/create
+  - id: catalog.16.prompt_cache_controls
+    title: Explicit prompt-cache controls
+    vendor: openai
+    surface: cache
+    since: OpenAI 24h retention 2025-11-13; default 24h 2026-05-29; 12h 2026-10-20; Anthropic automatic top-level cache_control 2026-02-19
+    status: ga
+    request_fields:
+      - prompt_cache_key
+      - prompt_cache_retention (verify enum)
+      - cache_control{type:"ephemeral"
+      - ttl:"5m"|"1h"} incl. top-level cache_control (Anthropic automatic)
+      - usage.cache_creation_input_tokens
+      - usage.cache_read_input_tokens
+      - usage.input_tokens_details.cached_tokens (OpenAI)
+      - usageMetadata.cachedContentTokenCount (Gemini)
+    source: https://developers.openai.com/api/docs/changelog
+  - id: catalog.17.cache_diagnostics
+    title: Cache miss diagnostics
+    vendor: anthropic
+    surface: cache
+    since: Anthropic beta 2026-04-07 (cache-diagnosis-2026-04-07)
+    status: ga
+    request_fields:
+      - diagnostics.previous_message_id
+      - response.diagnostics.cache_miss_reason (Anthropic)
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.18.sampling_prefill_hard_errors
+    title: Sampling parameters / prefill / forced tool_choice removed on new models
+    vendor: anthropic
+    surface: generate
+    since: Anthropic Opus 4.7 (2026)
+    status: ga
+    request_fields:
+      - temperature
+      - top_p
+      - top_k (Anthropic non-default => 400; Gemini ignored now
+      - 400 planned)
+      - messages[-1
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.19.service_tiers
+    title: Flex / priority / ultrafast service tiers and fast mode
+    vendor: openai
+    surface: generate
+    since: OpenAI priority 2025-06-27; Gemini flex/priority 2026-04-01; OpenAI ultrafast 2026-10-08; Anthropic fast mode (research preview 2026-02)
+    status: ga
+    request_fields:
+      - service_tier="auto"|"default"|"flex"|"priority"|"ultrafast" (OpenAI)
+      - serviceTier="standard"|"flex"|"priority" + usageMetadata.serviceTier (Gemini)
+      - speed="fast" (Anthropic; header fast-mode-2026-02-01 until 2026-11-09)
+      - usage.service_tier
+    source: https://developers.openai.com/api/docs/changelog
+  - id: catalog.20.multimodal_tool_results
+    title: Images/files/documents inside tool results
+    vendor: gemini
+    surface: generate
+    since: Gemini 3 2025-12-17; OpenAI 2025-09-26; Anthropic tool_result content blocks
+    status: ga
+    request_fields:
+      - functionResponse.parts[
+    source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/function-calling
+  - id: catalog.21.file_references_by_uri
+    title: Files by reference (Files API GA
+    vendor: gemini
+    surface: files
+    since: Gemini 2026-01-08; Anthropic Files API GA 2026-08-19; OpenAI input_file
+    status: ga
+    request_fields:
+      - fileData.fileUri (Gemini)
+      - files.register (Gemini)
+      - source.type="file"{file_id} (Anthropic)
+      - input[
+    source: https://aistudio.google.com/docs/changelog.md
+  - id: catalog.22.stateful_conversations
+    title: Server-side conversation state
+    vendor: openai
+    surface: generate
+    since: OpenAI previous_response_id 2025-03; Conversations API 2025-08-20; Gemini Interactions previous_interaction_id 2025-12-11
+    status: ga
+    request_fields:
+      - previous_response_id
+      - conversation
+      - store
+      - POST /v1/conversations (OpenAI)
+      - previous_interaction_id + store (Gemini Interactions)
+      - session_id (Anthropic Managed Agents)
+    source: https://developers.openai.com/api/docs/changelog
+  - id: catalog.23.citations_grounding_blocks
+    title: Citation / grounding structures
+    vendor: anthropic
+    surface: generate
+    since: Anthropic citations 2025-01-23
+    status: ga
+    request_fields:
+      - content[
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.24.thinking_token_usage
+    title: Reasoning/thinking token accounting in usage
+    vendor: gemini
+    surface: generate
+    since: Gemini 2.5 (thoughtsTokenCount); OpenAI reasoning_tokens; Anthropic usage.output_tokens_details.thinking_tokens 2026-05
+    status: ga
+    request_fields:
+      - usageMetadata.thoughtsTokenCount (Gemini)
+      - usage.output_tokens_details.reasoning_tokens (OpenAI; verify)
+      - usage.output_tokens_details.thinking_tokens (Anthropic; streaming only on final message_delta)
+      - toolUsePromptTokenCount
+    source: https://platform.claude.com/docs/en/release-notes/overview
+  - id: catalog.25.computer_browser_toolsets
+    title: Computer use / browser toolsets
+    vendor: anthropic
+    surface: generate
+    since: Anthropic computer_20250124 2025-02; computer_toolset_20260801 GA 2026-08-19; OpenAI computer tool GPT-5.4 2026-03-05; Gemini computerUse GA 2026-10-30
+    status: ga
+    request_fields:
+      - tools[
+    source: https://platform.claude.com/docs/en/release-notes/overview

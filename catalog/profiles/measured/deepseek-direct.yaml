@@ -1,0 +1,510 @@
+id: deepseek-direct
+title: deepseek-direct
+family: deepseek
+model_family: deepseek
+verified: true
+notes: learned from target "deepseek" at 2026-11-27T03:57:21.314Z
+rules:
+  - id: anchor.fox.input_tokens
+    signal: anchor.fox.input_tokens
+    op: eq
+    value: 46
+    weight: 4
+    verified: true
+    why: measured on 1 probe(s)
+  - id: anchor.fox.input_tokens.chat
+    signal: anchor.fox.input_tokens.chat
+    op: eq
+    value: 46
+    weight: 4
+    verified: true
+    why: measured on 1 probe(s)
+  - id: anchor.fox.input_tokens.responses
+    signal: anchor.fox.input_tokens.responses
+    op: eq
+    value: 46
+    weight: 4
+    verified: true
+    why: measured on 1 probe(s)
+  - id: anthropic_messages.err.code
+    signal: anthropic_messages.err.code
+    op: eq
+    value: invalid_request_error
+    weight: 2
+    verified: true
+    why: measured on 2 probe(s)
+  - id: anthropic_messages.err.message.ID-ant-err-bad-image
+    signal: anthropic_messages.err.message.ID-ant-err-bad-image
+    op: contains
+    value: You have uploaded an unsupported image. Please make sure your image is
+      valid and in a supported image format.
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.ID-ant-err-bad-model
+    signal: anthropic_messages.err.message.ID-ant-err-bad-model
+    op: contains
+    value: The supported API model names are deepseek-flash, deepseek-v4-pro, but
+      you passed gwprobe-no-such-model.
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.ID-ant-err-bad-role
+    signal: anthropic_messages.err.message.ID-ant-err-bad-role
+    op: contains
+    value: "Failed to deserialize the JSON body into the target type:
+      messages[0].role: unknown variant `wizard`, expected one of"
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.ID-ant-err-bad-tool-name
+    signal: anthropic_messages.err.message.ID-ant-err-bad-tool-name
+    op: contains
+    value: "Invalid 'tools[0].name': string does not match pattern. Expected a
+      string that matches the pattern '^[a-zA-Z0-9_-]+$'."
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.ID-ant-err-no-messages
+    signal: anthropic_messages.err.message.ID-ant-err-no-messages
+    op: contains
+    value: at least one message is required
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.LIM-image-edge
+    signal: anthropic_messages.err.message.LIM-image-edge
+    op: contains
+    value: "The image is too large to process: its width and height must each be at
+      most 8192 pixels."
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.LIM-images-count
+    signal: anthropic_messages.err.message.LIM-images-count
+    op: contains
+    value: "Too many images: max 600 images per request, got 601"
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.LIM-pdf-pages
+    signal: anthropic_messages.err.message.LIM-pdf-pages
+    op: contains
+    value: only `file` and `text` document sources are supported; upload the
+      document through the Files API (purpose 'user_data'
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.LIM-stop-seqs
+    signal: anthropic_messages.err.message.LIM-stop-seqs
+    op: contains
+    value: "Stop string array too long: 17"
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.LIM-temperature
+    signal: anthropic_messages.err.message.LIM-temperature
+    op: contains
+    value: Invalid temperature value, the valid range of temperature is [0, 2]
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.err.message.LIM-tool-name-len
+    signal: anthropic_messages.err.message.LIM-tool-name-len
+    op: contains
+    value: "Invalid 'tools[0].name': string too long. Expected a string with maximum
+      length 128, but got a string with length 129"
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: anthropic_messages.hdr.server
+    signal: anthropic_messages.hdr.server
+    op: eq
+    value: elb
+    weight: 3
+    verified: true
+    why: measured on 140 probe(s) (header value shape)
+  - id: anthropic_messages.resp.keys
+    signal: anthropic_messages.resp.keys
+    op: eq
+    value:
+      - content
+      - id
+      - model
+      - role
+      - stop_reason
+      - stop_sequence
+      - type
+      - usage
+    weight: 1
+    verified: true
+    why: measured on 99 probe(s)
+  - id: anthropic_messages.resp.reasoning_field
+    signal: anthropic_messages.resp.reasoning_field
+    op: eq
+    value: thinking
+    weight: 2
+    verified: true
+    why: measured on 98 probe(s)
+  - id: anthropic_messages.resp.tool_id_head
+    signal: anthropic_messages.resp.tool_id_head
+    op: eq
+    value: call_00
+    weight: 3
+    verified: true
+    why: measured on 3 probe(s)
+  - id: limit.images.max
+    signal: limit.images.max
+    op: eq
+    value: 600
+    weight: 5
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.images.max_bytes
+    signal: limit.images.max_bytes
+    op: eq
+    value: 14000000
+    weight: 5
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.images.max_bytes.bounded
+    signal: limit.images.max_bytes.bounded
+    op: eq
+    value: at_least_max
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.images.max_edge
+    signal: limit.images.max_edge
+    op: eq
+    value: 8192
+    weight: 5
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.images.max_edge.bounded
+    signal: limit.images.max_edge.bounded
+    op: eq
+    value: exact
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.images.max.bounded
+    signal: limit.images.max.bounded
+    op: eq
+    value: exact
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.max_tokens.max.reject_message
+    signal: limit.max_tokens.max.reject_message
+    op: contains
+    value: Invalid max_tokens value, the valid range of max_tokens is [1, 393216]
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: limit.messages.max
+    signal: limit.messages.max
+    op: eq
+    value: 20000
+    weight: 5
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.messages.max.bounded
+    signal: limit.messages.max.bounded
+    op: eq
+    value: at_least_max
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.pdf.max_pages.bounded
+    signal: limit.pdf.max_pages.bounded
+    op: eq
+    value: below_min
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.schema.anyof.reject_message
+    signal: limit.schema.anyof.reject_message
+    op: contains
+    value: This response_format type is unavailable now
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: limit.temperature.max_x10
+    signal: limit.temperature.max_x10
+    op: eq
+    value: 20
+    weight: 5
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.temperature.max_x10.bounded
+    signal: limit.temperature.max_x10.bounded
+    op: eq
+    value: exact
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.tools.description_max_len
+    signal: limit.tools.description_max_len
+    op: eq
+    value: 400000
+    weight: 5
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.tools.description_max_len.bounded
+    signal: limit.tools.description_max_len.bounded
+    op: eq
+    value: at_least_max
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.tools.max
+    signal: limit.tools.max
+    op: eq
+    value: 2048
+    weight: 5
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.tools.max.bounded
+    signal: limit.tools.max.bounded
+    op: eq
+    value: at_least_max
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.tools.name_max_len
+    signal: limit.tools.name_max_len
+    op: eq
+    value: 128
+    weight: 5
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.tools.schema_enum_size
+    signal: limit.tools.schema_enum_size
+    op: eq
+    value: 5000
+    weight: 5
+    verified: true
+    why: measured on 1 probe(s)
+  - id: limit.tools.schema_enum_size.bounded
+    signal: limit.tools.schema_enum_size.bounded
+    op: eq
+    value: at_least_max
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s)
+  - id: openai_chat.err.code
+    signal: openai_chat.err.code
+    op: eq
+    value: invalid_request_error
+    weight: 2
+    verified: true
+    why: measured on 18 probe(s)
+  - id: openai_chat.err.envelope
+    signal: openai_chat.err.envelope
+    op: eq
+    value: openai
+    weight: 2
+    verified: true
+    why: measured on 18 probe(s)
+  - id: openai_chat.err.message.ID-oai-err-bad-image-url
+    signal: openai_chat.err.message.ID-oai-err-bad-image-url
+    op: contains
+    value: Unsupported image_url format
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: openai_chat.err.message.ID-oai-err-bad-tool-name
+    signal: openai_chat.err.message.ID-oai-err-bad-tool-name
+    op: contains
+    value: "Invalid 'tools[0].function.name': string does not match pattern.
+      Expected a string that matches the pattern"
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: openai_chat.err.message.ID-oai-err-n-huge
+    signal: openai_chat.err.message.ID-oai-err-n-huge
+    op: contains
+    value: "Failed to deserialize the JSON body into the target type: n: invalid
+      value: integer `1000`, expected u8 at line <n>"
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: openai_chat.err.message.LIM-pdf-pages
+    signal: openai_chat.err.message.LIM-pdf-pages
+    op: contains
+    value: file must have a file_id or file_data
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: openai_chat.err.message.LIM-tool-name-len
+    signal: openai_chat.err.message.LIM-tool-name-len
+    op: contains
+    value: "Invalid 'tools[0].function.name': string too long. Expected a string
+      with maximum length 128, but got a string with"
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: openai_chat.err.type
+    signal: openai_chat.err.type
+    op: eq
+    value: invalid_request_error
+    weight: 2
+    verified: true
+    why: measured on 18 probe(s)
+  - id: openai_chat.hdr.server
+    signal: openai_chat.hdr.server
+    op: eq
+    value: elb
+    weight: 3
+    verified: true
+    why: measured on 64 probe(s) (header value shape)
+  - id: openai_chat.resp.keys
+    signal: openai_chat.resp.keys
+    op: eq
+    value:
+      - choices
+      - created
+      - id
+      - model
+      - object
+      - system_fingerprint
+      - usage
+    weight: 1
+    verified: true
+    why: measured on 45 probe(s)
+  - id: openai_chat.resp.reasoning_field
+    signal: openai_chat.resp.reasoning_field
+    op: eq
+    value: reasoning_content
+    weight: 2
+    verified: true
+    why: measured on 44 probe(s)
+  - id: openai_chat.resp.tool_id_head
+    signal: openai_chat.resp.tool_id_head
+    op: eq
+    value: call_00
+    weight: 3
+    verified: true
+    why: measured on 3 probe(s)
+  - id: openai_responses.err.code
+    signal: openai_responses.err.code
+    op: eq
+    value: invalid_request_error
+    weight: 2
+    verified: true
+    why: measured on 7 probe(s)
+  - id: openai_responses.err.envelope
+    signal: openai_responses.err.envelope
+    op: eq
+    value: openai
+    weight: 2
+    verified: true
+    why: measured on 7 probe(s)
+  - id: openai_responses.err.message.LIM-pdf-pages
+    signal: openai_responses.err.message.LIM-pdf-pages
+    op: contains
+    value: file_data only accepts images; upload documents and text files through
+      the Files API (purpose 'user_data' for plain
+    weight: 1
+    verified: true
+    why: measured on 1 probe(s) (normalized error phrase)
+  - id: openai_responses.hdr.server
+    signal: openai_responses.hdr.server
+    op: eq
+    value: elb
+    weight: 3
+    verified: true
+    why: measured on 57 probe(s) (header value shape)
+  - id: openai_responses.resp.keys
+    signal: openai_responses.resp.keys
+    op: eq
+    value:
+      - background
+      - completed_at
+      - content_filters
+      - created_at
+      - error
+      - frequency_penalty
+      - id
+      - incomplete_details
+      - instructions
+      - max_output_tokens
+      - max_tool_calls
+      - metadata
+      - model
+      - moderation
+      - object
+      - output
+      - parallel_tool_calls
+      - presence_penalty
+      - previous_response_id
+      - prompt_cache_key
+      - prompt_cache_retention
+      - reasoning
+      - safety_identifier
+      - service_tier
+      - status
+      - store
+      - temperature
+      - text
+      - tool_choice
+      - tools
+      - top_logprobs
+      - top_p
+      - truncation
+      - usage
+      - user
+    weight: 1
+    verified: true
+    why: measured on 50 probe(s)
+  - id: openai_responses.resp.reasoning_field
+    signal: openai_responses.resp.reasoning_field
+    op: eq
+    value: reasoning_item
+    weight: 2
+    verified: true
+    why: measured on 48 probe(s)
+  - id: openai_responses.resp.tool_id_head
+    signal: openai_responses.resp.tool_id_head
+    op: eq
+    value: call_00
+    weight: 3
+    verified: true
+    why: measured on 4 probe(s)
+  - id: openai_responses.resp.usage_keys
+    signal: openai_responses.resp.usage_keys
+    op: eq
+    value:
+      - input_tokens
+      - input_tokens_details
+      - output_tokens
+      - output_tokens_details
+      - total_tokens
+    weight: 2
+    verified: true
+    why: measured on 50 probe(s)
+  - id: hdr.x-amz-cf-id
+    signal: "*.hdr.x-amz-cf-id"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-amz-cf-pop
+    signal: "*.hdr.x-amz-cf-pop"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-cache
+    signal: "*.hdr.x-cache"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-ds-trace-id
+    signal: "*.hdr.x-ds-trace-id"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source

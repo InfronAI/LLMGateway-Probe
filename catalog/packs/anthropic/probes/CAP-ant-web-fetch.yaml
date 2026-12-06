@@ -1,0 +1,21 @@
+id: CAP-ant-web-fetch
+group: CAP
+title: web_fetch 服务端工具：真的去取了页面
+capability: anthropic.tool.web_fetch
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+mock_script: search_answer
+request:
+  messages:
+    - { role: user, content: "Fetch https://example.com and tell me the page title." }
+  max_tokens: 1024
+  raw_tools:
+    anthropic_messages: [{ type: web_fetch_20250910, name: web_fetch, max_uses: 2 }]
+headers:
+  anthropic_messages: { anthropic-beta: web-fetch-2025-09-10 }
+expect:
+  ok: true
+  server_tool: true
+  body_matches: { content.*.type: '^web_fetch_tool_result$', content.*.content.type: '^web_fetch_result$' }

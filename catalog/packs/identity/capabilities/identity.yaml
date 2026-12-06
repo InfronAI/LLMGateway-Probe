@@ -1,0 +1,4 @@
+capabilities:
+  - { id: identity.error_wording, vendor: generic, title: 同一个坏请求在各来源的错误措辞, surface: errors }
+  - { id: identity.endpoints, vendor: generic, title: 非生成端点是否存在（models / count_tokens / batches / files）, surface: endpoints }
+  - { id: identity.response_shape, vendor: generic, title: 成功响应的 id 形状 / usage 字段集 / token 计数锚点, surface: response }

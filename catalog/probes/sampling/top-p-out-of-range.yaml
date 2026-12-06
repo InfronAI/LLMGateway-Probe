@@ -1,0 +1,19 @@
+id: P14b-top-p-out-of-range
+group: P 特殊逻辑
+title: top_p 超出 [0, 1] 边界校验（应失败）
+description: >
+  发送越界值 top_p=1.5（各原生协议均规定核采样概率处于 [0, 1]），期望返回 HTTP 400/422；
+  若被 200 放行，说明网关静默忽略或修改了 top_p。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [should_fail]
+cost: zero
+mock_script: text_only
+request:
+  max_tokens: 32
+  top_p: 1.5
+  messages:
+    - role: user
+      content: "Reply with OK."
+expect:
+  ok: false
+  status: [400, 422]

@@ -1,0 +1,15 @@
+id: CAP-oai-json-mode
+group: CAP
+title: JSON mode（response_format=json_object）
+capability: openai.json_mode
+cost: low
+oracle: [shape, baseline_diff]
+mock_script: json_ok
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: 'Return a JSON object with a single key "ok" set to true. Output JSON only.' }
+  max_tokens: 64
+extra:
+  openai_chat: { response_format: { type: json_object } }
+expect: { json_text: true }

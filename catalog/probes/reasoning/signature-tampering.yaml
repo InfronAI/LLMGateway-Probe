@@ -1,0 +1,32 @@
+id: C2-reasoning-signature-tamper
+group: C 往返
+title: 篡改推理签名应被拒（应失败探针）
+description: >
+  第二轮故意改掉签名的最后一个字符。官方上游应返回 400；网关返回 200 说明它剥离或替换了签名
+  （例如注入 skip_thought_signature_validator），即 ACCEPT_FLIP。第一轮没有签名时记为待定。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [should_fail]
+cost: low
+mock_script: thinking_tool
+request:
+  max_tokens: 2048
+  reasoning: { mode: on, effort: medium }
+  messages:
+    - role: user
+      content: "Think briefly, then call get_weather for Paris."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+followup:
+  tool_results:
+    get_weather: { condition: sunny }
+  mutate: tamper_signature
+expect:
+  ok: false
+  status: [400]

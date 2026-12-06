@@ -1,0 +1,6 @@
+capabilities:
+  - id: compatibility.response_field_types
+    title: 成功响应字段存在性和 JSON 类型与直连的差异
+    vendor: generic
+    surface: response
+    probes: [A5-response-fields]

@@ -1,0 +1,129 @@
+# Claude Code 的工具集（名称与参数取自 v2.1.331 的工具定义）。注意：首字母大写的名字、snake_case 参数、
+# Grep 里带前导短横线的键（-A / -B / -C / -i / -n）、MCP 工具名 mcp__server__tool，都是网关转换时的雷区。
+tools:
+  - name: Bash
+    description: Executes a given bash command in a persistent shell session with optional timeout.
+    parameters:
+      type: object
+      properties:
+        command: { type: string, description: The command to execute }
+        description: { type: string, description: Clear, concise description of what this command does }
+        timeout: { type: number, description: Optional timeout in milliseconds }
+        run_in_background: { type: boolean }
+        dangerouslyDisableSandbox: { type: boolean }
+      required: [command]
+      additionalProperties: false
+  - name: Read
+    description: Reads a file from the local filesystem. The file_path parameter must be an absolute path.
+    parameters:
+      type: object
+      properties:
+        file_path: { type: string, description: The absolute path to the file to read }
+        offset: { type: integer, minimum: 0 }
+        limit: { type: integer, exclusiveMinimum: 0 }
+        pages: { type: string, description: Page range for PDF files }
+      required: [file_path]
+      additionalProperties: false
+  - name: Edit
+    description: Performs exact string replacements in files.
+    parameters:
+      type: object
+      properties:
+        file_path: { type: string }
+        old_string: { type: string }
+        new_string: { type: string, description: The text to replace it with (must be different from old_string) }
+        replace_all: { type: boolean, default: false }
+      required: [file_path, old_string, new_string]
+      additionalProperties: false
+  - name: Write
+    description: Writes a file to the local filesystem.
+    parameters:
+      type: object
+      properties:
+        file_path: { type: string }
+        content: { type: string }
+      required: [file_path, content]
+      additionalProperties: false
+  - name: Glob
+    description: Fast file pattern matching tool that works with any codebase size.
+    parameters:
+      type: object
+      properties:
+        pattern: { type: string }
+        path: { type: string }
+      required: [pattern]
+      additionalProperties: false
+  - name: Grep
+    description: A powerful search tool built on ripgrep.
+    parameters:
+      type: object
+      properties:
+        pattern: { type: string }
+        path: { type: string }
+        glob: { type: string }
+        output_mode: { type: string, enum: [content, files_with_matches, count] }
+        "-B": { type: number }
+        "-A": { type: number }
+        "-C": { type: number }
+        context: { type: number }
+        "-n": { type: boolean }
+        "-i": { type: boolean }
+        type: { type: string }
+        head_limit: { type: number }
+        offset: { type: number }
+        multiline: { type: boolean }
+      required: [pattern]
+      additionalProperties: false
+  - name: WebFetch
+    description: Fetches content from a specified URL and processes it with an AI model.
+    parameters:
+      type: object
+      properties:
+        url: { type: string, format: uri }
+        prompt: { type: string }
+      required: [url, prompt]
+      additionalProperties: false
+  - name: WebSearch
+    description: Allows Claude to search the web and use the results to inform responses.
+    parameters:
+      type: object
+      properties:
+        query: { type: string, minLength: 2 }
+        allowed_domains: { type: array, items: { type: string } }
+        blocked_domains: { type: array, items: { type: string } }
+      required: [query]
+      additionalProperties: false
+  - name: Agent
+    description: Launch a new agent to handle complex, multi-step tasks autonomously.
+    parameters:
+      type: object
+      properties:
+        description: { type: string, description: A short (3-5 word) description of the task }
+        prompt: { type: string }
+        subagent_type: { type: string }
+        run_in_background: { type: boolean }
+      required: [description, prompt]
+      additionalProperties: false
+  - name: TaskCreate
+    description: Create a new task in the task list.
+    parameters:
+      type: object
+      properties:
+        subject: { type: string }
+        description: { type: string }
+        activeForm: { type: string }
+        metadata: { type: object, additionalProperties: true }
+      required: [subject, description]
+      additionalProperties: false
+  - name: mcp__github__create_issue
+    description: Create a new issue in a GitHub repository (MCP tool; the name follows the mcp__server__tool convention).
+    parameters:
+      type: object
+      properties:
+        owner: { type: string }
+        repo: { type: string }
+        title: { type: string }
+        body: { type: string }
+        labels: { type: array, items: { type: string } }
+      required: [owner, repo, title]
+      additionalProperties: false

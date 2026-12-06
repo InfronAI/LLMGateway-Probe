@@ -1,0 +1,24 @@
+id: P1c-stop-over-limit
+group: P 特殊逻辑
+title: stop 序列数量超限校验（应失败）
+description: >
+  发送超出各协议上限数量的 stop 序列（OpenAI Chat 传 5 个，Gemini 传 6 个），应返回 HTTP 400/422；
+  若直接返回 200，说明网关静默截断或丢弃了 stop 参数。
+protocols: [openai_chat, gemini_generate]
+oracle: [should_fail]
+cost: zero
+mock_script: text_only
+request:
+  max_tokens: 64
+  messages:
+    - role: user
+      content: "Reply with OK."
+extra:
+  openai_chat:
+    stop: ["S1", "S2", "S3", "S4", "S5"]
+  gemini_generate:
+    generationConfig:
+      stopSequences: ["S1", "S2", "S3", "S4", "S5", "S6"]
+expect:
+  ok: false
+  status: [400, 422]

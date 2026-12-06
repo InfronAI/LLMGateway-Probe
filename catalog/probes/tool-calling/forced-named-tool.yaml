@@ -1,0 +1,30 @@
+id: B3-forced-named-tool
+group: B 控制
+title: 强制指定工具
+description: >
+  指定工具名强制调用。注意 2026 年起 Claude Opus 5.5 / Sonnet 5.5 / Fable 5.1+ 会以 400 拒绝
+  tool_choice any/tool，所以这里不写固定期望，靠基线差分：基线 400 而网关 200 即 ACCEPT_FLIP
+  （说明 tool_choice 被丢弃或换了模型）。
+protocols: [openai_chat, anthropic_messages, openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: single_tool_call
+request:
+  max_tokens: 256
+  messages:
+    - role: user
+      content: "Say hello."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+  tool_choice: { name: get_weather }
+# OpenAI 协议下强制调用是合法用法，官方接受；Anthropic 协议下依模型而定，不设固定期望。
+expect_by_protocol:
+  openai_chat: { ok: true, tool_calls_min: 1 }
+  openai_responses: { ok: true, tool_calls_min: 1 }

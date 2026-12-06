@@ -1,0 +1,16 @@
+id: EP-gem-cached
+group: EP
+title: GET /v1beta/cachedContents 是否存在
+capability: gemini.cached_content
+cost: zero
+scope: platform
+oracle: [shape]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1beta/cachedContents?pageSize=1
+signals:
+  - { id: ep.gem-cached.status, from: status }

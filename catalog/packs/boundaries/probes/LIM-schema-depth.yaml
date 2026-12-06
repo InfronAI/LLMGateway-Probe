@@ -1,0 +1,23 @@
+id: LIM-schema-depth
+group: LIM
+title: json_schema 的嵌套深度上限
+description: object 嵌套层数从 1 加到 64（OpenAI 文档 10，Azure 文档可能是 5）。
+capability: boundary.schema.depth
+cost: high
+oracle: [baseline_diff]
+mock_script: json_output
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  response_format:
+    name: pick
+    strict: true
+    schema: { $gen: nested_schema, depth: "${n}", leaf: { type: string } }
+limit:
+  verify: schema_valid
+  signal: schema.depth
+  min: 1
+  max: 64
+  start: 4

@@ -1,0 +1,51 @@
+id: G5-tool-addition
+group: G 多轮 Agent
+title: 对话中途新增一个工具
+description: >
+  第 1 轮只有 get_weather，第 2 轮的请求里多了 double_it。检查网关是否接受工具集在对话中途变化，
+  以及模型能否调用新工具（DeepSeek 的 /models 里 flash 的 tool_update 是 addition-only）。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: tool_addition
+request:
+  max_tokens: 1500
+  messages:
+    - role: user
+      content: "Reply with the single word Ready and nothing else."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+agent:
+  max_turns: 6
+  sim:
+    double_it: { result: { doubled: 14 } }
+  then:
+    - user: "Now use the new tool double_it with value 7 and tell me the result."
+      tools:
+        - name: get_weather
+          description: Get the current weather for a city.
+          parameters:
+            type: object
+            properties:
+              city: { type: string }
+            required: [city]
+            additionalProperties: false
+        - name: double_it
+          description: Doubles a number.
+          parameters:
+            type: object
+            properties:
+              value: { type: number }
+            required: [value]
+            additionalProperties: false
+expect:
+  ok: true
+  called_tools: [double_it]
+  text_matches: ["14"]

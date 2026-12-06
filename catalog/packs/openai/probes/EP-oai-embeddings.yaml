@@ -1,0 +1,19 @@
+id: EP-oai-embeddings
+group: EP
+title: Embeddings POST 只观察路由拒绝
+capability: openai.embeddings
+description: 不带鉴权且省略必填的 model 和 input，避免生成计费向量。拒绝状态不能证明模型支持嵌入。
+cost: zero
+scope: platform
+oracle: [shape]
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: POST
+  path: /v1/embeddings
+  no_auth: true
+  body: {}
+signals:
+  - { id: ep.oai-embeddings.status, from: status }

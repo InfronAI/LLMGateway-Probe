@@ -1,0 +1,17 @@
+id: ID-ant-count-tokens
+group: ID
+title: POST /v1/messages/count_tokens 是否存在及其计数
+capability: identity.endpoints
+cost: zero
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: POST
+  path: /v1/messages/count_tokens
+  body: { model: "{model}", messages: [{ role: user, content: "The quick brown fox jumps over the lazy dog." }] }
+signals:
+  - { id: ep.ant-count-tokens.status, from: status }
+  - { id: anchor.count_tokens.fox, from: body, path: input_tokens }

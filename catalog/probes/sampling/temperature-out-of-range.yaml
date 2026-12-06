@@ -1,0 +1,24 @@
+id: P13b-temperature-out-of-range
+group: P 特殊逻辑
+title: temperature 超出协议上限校验（应失败）
+description: >
+  发送超出各协议原生上限的 temperature（OpenAI/Gemini 传 2.5，Anthropic 传 1.5），应返回 HTTP 400/422；
+  若网关直接放行并返回 200，说明被静默截断改写或未执行参数边界校验。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [should_fail]
+cost: zero
+mock_script: text_only
+request:
+  max_tokens: 32
+  messages:
+    - role: user
+      content: "Reply with OK."
+extra:
+  openai_chat: { temperature: 2.5 }
+  openai_responses: { temperature: 2.5 }
+  anthropic_messages: { temperature: 1.5 }
+  gemini_generate:
+    generationConfig: { temperature: 2.5 }
+expect:
+  ok: false
+  status: [400, 422]

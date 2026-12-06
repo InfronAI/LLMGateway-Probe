@@ -1,0 +1,19 @@
+id: LIM-pdf-pages
+group: LIM
+title: PDF 最大页数
+description: 空白页 PDF 从 1 页加到 1200 页。
+capability: boundary.pdf.max_pages
+cost: high
+oracle: [baseline_diff]
+mock_script: text_only
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  attachments: { $gen: pdf, pages: "${n}" }
+limit:
+  signal: pdf.max_pages
+  min: 1
+  max: 1200
+  start: 20

@@ -1,0 +1,15 @@
+id: CAP-oai-logprobs
+group: CAP
+title: logprobs / top_logprobs：响应带逐 token 概率
+capability: openai.logprobs
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [openai_chat]
+mock_script: text_only
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  openai_chat: { logprobs: true, top_logprobs: 3 }
+expect: { ok: true, body_has: [choices.0.logprobs.content] }

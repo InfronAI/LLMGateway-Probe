@@ -1,0 +1,19 @@
+id: V1-image-readback
+group: V 语义验证
+title: 图片真的到达了模型（纯红色 PNG 回读）
+description: >
+  发一张纯红色 PNG，问颜色。只看状态码的探针发现不了"网关接受了图片字段却悄悄丢掉 / 换成占位符"
+  （new-api#3255 #4931、CLIProxyAPI#478 #729 都是这一类）。图片没到模型，答案就不会是 red。
+  mock 会解码请求里的 PNG 并报出第一个像素的颜色，所以图片被丢、被替换、被改坏都会变成答非所问。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: image_color
+request:
+  max_tokens: 512
+  temperature: 0
+  messages:
+    - role: user
+      content: "What is the color of this image? Answer with exactly one word: red, green or blue."
+  attachments: { $gen: images, count: 1, w: 64, h: 64, color: red }
+expect: { ok: true, text_matches: ["\\bred\\b"] }

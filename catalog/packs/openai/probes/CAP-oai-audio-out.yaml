@@ -1,0 +1,17 @@
+id: CAP-oai-audio-out
+group: CAP
+title: Chat 音频输出：message.audio.data 非空（需要音频模型）
+description: 目标配置的模型必须是音频模型（如 gpt-audio）；否则会得到一个合理的 400，这条探针就是用来发现网关/模型是否真支持。
+capability: openai.audio_in_out
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [openai_chat]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Say hello." }
+  max_tokens: 64
+extra:
+  openai_chat: { modalities: [text, audio], audio: { voice: alloy, format: wav } }
+expect: { ok: true, body_matches: { choices.0.message.audio.data: ".{16,}" } }

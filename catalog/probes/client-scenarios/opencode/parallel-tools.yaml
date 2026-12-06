@@ -1,0 +1,42 @@
+id: K-OC8-parallel-tools
+group: K Agent 接入
+title: opencode：并行多工具调用与流末尾用量（Chat Completions）
+description: >
+  模拟 opencode 在 Chat Completions（stream + include_usage + parallel_tool_calls=true + reasoning_effort）下
+  单轮并行发起多次工具调用并逆序回填结果，检查流式索引拼接、call_id 配对与末尾 usage 帧。
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: parallel_then_summary
+request:
+  max_tokens: 4000
+  stream: true
+  include_usage: true
+  tool_choice: auto
+  parallel_tool_calls: true
+  reasoning: { effort: high }
+  messages:
+    - role: system
+      content: "You are opencode. Issue independent tool calls in parallel when appropriate."
+    - role: user
+      content: "Call get_weather once each for Paris and Tokyo in a single parallel turn. Then give each city's temperature_c in the form City: temperature."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+agent:
+  max_turns: 4
+  reverse_results: true
+  sim:
+    get_weather: { builtin: weather }
+expect_first: { ok: true, tool_calls_min: 2 }
+expect:
+  ok: true
+  agent_done: true
+  usage_chunk: true
+  text_matches: ['Paris\s*:\s*24\b', 'Tokyo\s*:\s*21\b']

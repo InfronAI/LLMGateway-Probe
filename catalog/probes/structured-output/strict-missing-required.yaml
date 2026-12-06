@@ -1,0 +1,28 @@
+id: E1b-strict-missing-required
+group: E Schema
+title: strict JSON Schema 缺少必填字段列举（应失败）
+description: >
+  OpenAI strict 结构化输出要求对象全部 properties 都列在 required 中。本例故意漏掉 age，应返回 HTTP 400/422；
+  若被放行，说明网关丢弃了 strict:true 标记或未经校验改写了 schema。
+protocols: [openai_chat, openai_responses]
+oracle: [should_fail]
+cost: zero
+mock_script: json_output
+request:
+  max_tokens: 128
+  messages:
+    - role: user
+      content: "Return a JSON object with name Ada."
+  response_format:
+    name: incomplete_person
+    strict: true
+    schema:
+      type: object
+      properties:
+        name: { type: string }
+        age: { type: integer }
+      required: [name]
+      additionalProperties: false
+expect:
+  ok: false
+  status: [400, 422]

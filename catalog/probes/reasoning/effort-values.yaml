@@ -1,0 +1,24 @@
+# effort 取值接受矩阵：每个取值一个探针，只观察不判对错（各家支持的取值集合本来就不同）。
+id: R4-effort-accept-${key}
+group: R 推理控制
+title: 接受 effort=${key} 吗
+description: 观察性探针。none / minimal / low / medium / high / xhigh / max 各家支持的子集不同，差异靠基线对比或人工判断。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+tolerate: [UPSTREAM_INVALID]
+mock_script: reasoning_aware
+request:
+  max_tokens: 1500
+  reasoning: { effort: "${key}" }
+  messages:
+    - role: user
+      content: "What is 17 * 23?"
+expand:
+  - { key: none }
+  - { key: minimal }
+  - { key: low }
+  - { key: medium }
+  - { key: high }
+  - { key: xhigh }
+  - { key: max }

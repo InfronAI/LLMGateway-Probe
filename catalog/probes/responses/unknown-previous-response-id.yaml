@@ -1,0 +1,17 @@
+id: T6-previous-response-id-bogus
+group: T 内置工具与搜索
+title: 不存在的 previous_response_id 应被拒（应失败探针）
+description: 官方返回 404（Responses 会保存 30 天）。返回 200 说明网关是无状态的、悄悄忽略了这个字段。
+protocols: [openai_responses]
+oracle: [should_fail, baseline_diff]
+cost: zero
+scope: platform
+mock_script: text_only
+request:
+  max_tokens: 64
+  messages:
+    - role: user
+      content: "hi"
+extra:
+  openai_responses: { previous_response_id: resp_does_not_exist_0123456789 }
+expect: { ok: false }

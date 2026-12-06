@@ -1,0 +1,56 @@
+# Claude Code 的 thinking 控制：每一档用户设置对应的线上字段（见调研报告）。
+#   adaptive + effort：Opus 4.6+/Sonnet 4.6+/Haiku 5.5/Fable 5 以及任何"不认识的模型 id"（网关别名）都发这个
+#   enabled + budget_tokens：老模型（4.5 及以前）；MAX_THINKING_TOKENS 设预算
+#   disabled：MAX_THINKING_TOKENS=0 / 关闭思考（对 5.5 系无效）
+#   omitted：CLAUDE_CODE_DISABLE_THINKING=1（为拒收 thinking 的代理准备）
+id: K-CC2-thinking-${key}
+group: K Agent 接入
+title: Claude Code thinking：${key}
+description: ${desc}
+protocols: [anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+samples: ${samples}
+mock_script: reasoning_aware
+path: { anthropic_messages: "+?beta=true" }
+request:
+  max_tokens: 12000
+  messages:
+    - role: user
+      content: "Three boxes are labelled Apples, Oranges and Mixed, but every label is wrong. You may draw one fruit from one box. Which box do you draw from, and how do you deduce the contents of all three? Explain fully."
+headers:
+  anthropic_messages:
+    anthropic-beta: "claude-code-20250219,interleaved-thinking-2025-05-14,effort-2025-11-24"
+    x-app: cli
+    user-agent: "claude-cli/2.1.331 (external, cli)"
+expect: { ok: true }
+expand:
+  - { key: omitted, vars: { desc: "CLAUDE_CODE_DISABLE_THINKING=1：请求里完全没有 thinking 字段。", samples: 1 } }
+  - key: adaptive-default
+    vars: { desc: "无 effort 设置：只有 thinking:{type:adaptive}，没有 output_config。", samples: 1 }
+    override: { request: { reasoning: { mode: on } } }
+  - key: adaptive-low
+    vars: { desc: "/effort low：thinking:{type:adaptive} + output_config.effort=low。", samples: 3 }
+    override: { request: { reasoning: { mode: on, effort: low } } }
+  - key: adaptive-medium
+    vars: { desc: "/effort medium（多数 5.x 模型的默认）。", samples: 1 }
+    override: { request: { reasoning: { mode: on, effort: medium } } }
+  - key: adaptive-high
+    vars: { desc: "/effort high。", samples: 1 }
+    override: { request: { reasoning: { mode: on, effort: high } } }
+  - key: adaptive-xhigh
+    vars: { desc: "/effort xhigh（Opus 4.7 的默认；4.6 上会被降到 high）。", samples: 1 }
+    override: { request: { reasoning: { mode: on, effort: xhigh } } }
+  - key: adaptive-max
+    vars: { desc: "/effort max：与 low 比较，推理量应显著更大。", samples: 3 }
+    override:
+      request: { reasoning: { mode: on, effort: max } }
+      compare: { against: K-CC2-thinking-adaptive-low, metric: reasoning, expect: greater, min_ratio: 1.25 }
+  - key: enabled-2048
+    vars: { desc: "老模型：thinking:{type:enabled,budget_tokens:2048}。", samples: 1 }
+    override: { request: { reasoning: { budget: 2048 } } }
+  - key: disabled
+    vars: { desc: "MAX_THINKING_TOKENS=0：thinking:{type:disabled}，响应里不应再有推理内容。", samples: 1 }
+    override:
+      request: { reasoning: { mode: off } }
+      expect: { ok: true, reasoning_present: false }

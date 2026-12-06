@@ -1,0 +1,13 @@
+id: ID-gem-err-bad-enum
+group: ID
+title: Gemini：functionCallingConfig.mode 取非法枚举
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  gemini_generate: { toolConfig: { functionCallingConfig: { mode: BOGUS } } }

@@ -1,0 +1,135 @@
+# 自动生成（gwprobe spec-gen）。不要手改。
+id: AUTO-tool-oai-resp-${key}
+group: AUTO
+title: auto
+description: 由 gwprobe spec-gen 从 specs/openai-sdk-types ToolParam 自动生成：声明这一种工具类型，看目标是接受、丢弃还是拒绝（与基线对照）。不证明工具真的执行。
+cost: low
+oracle:
+  - baseline_diff
+protocols:
+  - openai_responses
+request:
+  messages:
+    - role: user
+      content: Reply with the single word OK.
+  max_tokens: 16
+expand:
+  - key: file-search
+    override:
+      title: openai_responses 工具声明 file_search
+      request:
+        raw_tools:
+          openai_responses:
+            - type: file_search
+              vector_store_ids:
+                - gwprobe
+  - key: computer
+    override:
+      title: openai_responses 工具声明 computer
+      request:
+        raw_tools:
+          openai_responses:
+            - type: computer
+  - key: computer-use-preview
+    override:
+      title: openai_responses 工具声明 computer_use_preview
+      request:
+        raw_tools:
+          openai_responses:
+            - display_height: 1
+              display_width: 1
+              environment: windows
+              type: computer_use_preview
+  - key: web-search
+    override:
+      title: openai_responses 工具声明 web_search
+      request:
+        raw_tools:
+          openai_responses:
+            - type: web_search
+  - key: mcp
+    override:
+      title: openai_responses 工具声明 mcp
+      request:
+        raw_tools:
+          openai_responses:
+            - server_label: gwprobe
+              type: mcp
+  - key: code-interpreter
+    override:
+      title: openai_responses 工具声明 code_interpreter
+      request:
+        raw_tools:
+          openai_responses:
+            - container:
+                type: auto
+              type: code_interpreter
+  - key: programmatic-tool-calling
+    override:
+      title: openai_responses 工具声明 programmatic_tool_calling
+      request:
+        raw_tools:
+          openai_responses:
+            - type: programmatic_tool_calling
+  - key: image-generation
+    override:
+      title: openai_responses 工具声明 image_generation
+      request:
+        raw_tools:
+          openai_responses:
+            - type: image_generation
+  - key: local-shell
+    override:
+      title: openai_responses 工具声明 local_shell
+      request:
+        raw_tools:
+          openai_responses:
+            - type: local_shell
+  - key: shell
+    override:
+      title: openai_responses 工具声明 shell
+      request:
+        raw_tools:
+          openai_responses:
+            - type: shell
+  - key: custom
+    override:
+      title: openai_responses 工具声明 custom
+      request:
+        raw_tools:
+          openai_responses:
+            - name: gwprobe
+              type: custom
+  - key: namespace
+    override:
+      title: openai_responses 工具声明 namespace
+      request:
+        raw_tools:
+          openai_responses:
+            - description: gwprobe
+              name: gwprobe
+              tools:
+                - name: gwprobe
+                  type: function
+              type: namespace
+  - key: tool-search
+    override:
+      title: openai_responses 工具声明 tool_search
+      request:
+        raw_tools:
+          openai_responses:
+            - type: tool_search
+  - key: web-search-preview
+    override:
+      title: openai_responses 工具声明 web_search_preview
+      request:
+        raw_tools:
+          openai_responses:
+            - type: web_search_preview
+  - key: apply-patch
+    override:
+      title: openai_responses 工具声明 apply_patch
+      request:
+        raw_tools:
+          openai_responses:
+            - type: apply_patch

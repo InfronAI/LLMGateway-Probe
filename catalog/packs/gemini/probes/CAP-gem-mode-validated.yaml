@@ -1,0 +1,16 @@
+id: CAP-gem-mode-validated
+group: CAP
+title: functionCallingConfig.mode=VALIDATED
+capability: gemini.function_calling_mode_validated
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Get the weather in Paris." }
+  max_tokens: 128
+  tools:
+    - { name: get_weather, description: Get the weather for a city., parameters: { type: object, properties: { city: { type: string } }, required: [city] } }
+extra:
+  gemini_generate: { toolConfig: { functionCallingConfig: { mode: VALIDATED } } }
+expect: { ok: true, allowed_tool_names: [get_weather] }

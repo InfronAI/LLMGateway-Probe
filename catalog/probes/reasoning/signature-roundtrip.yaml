@@ -1,0 +1,35 @@
+id: C1-reasoning-signature-roundtrip
+group: C 往返
+title: 推理签名随工具结果原样回传
+description: >
+  第一轮带推理（Anthropic thinking.signature / Responses reasoning.encrypted_content /
+  Gemini 兼容层 extra_content.google.thought_signature）与工具调用，第二轮原样回传。
+  mock 模式下 mock 下发随机签名并逐字节校验：丢失记 MISSING S1，被换成占位值记 SIGNATURE_FORGED。
+  实测 Anthropic 时，按模型需要通过 extra 打开思考，例如 thinking: {type: adaptive}。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape]
+cost: low
+mock_script: thinking_tool
+request:
+  max_tokens: 2048
+  reasoning: { mode: on, effort: medium }
+  messages:
+    - role: user
+      content: "Think briefly, then call get_weather for Paris."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+followup:
+  tool_results:
+    get_weather: { condition: sunny }
+expect_first:
+  ok: true
+  tool_calls_min: 1
+expect:
+  ok: true

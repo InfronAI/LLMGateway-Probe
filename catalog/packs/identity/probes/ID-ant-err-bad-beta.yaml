@@ -1,0 +1,13 @@
+id: ID-ant-err-bad-beta
+group: ID
+title: 非法的 anthropic-beta 值
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+headers:
+  anthropic_messages: { anthropic-beta: gwprobe-invalid-beta-2099-01-01 }

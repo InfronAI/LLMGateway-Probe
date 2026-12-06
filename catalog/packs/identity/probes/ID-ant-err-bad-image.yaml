@@ -1,0 +1,14 @@
+id: ID-ant-err-bad-image
+group: ID
+title: 图片数据不是合法 base64 图像
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  anthropic_messages:
+    messages: [{ role: user, content: [{ type: image, source: { type: base64, media_type: image/png, data: AAAA } }, { type: text, text: hi }] }]

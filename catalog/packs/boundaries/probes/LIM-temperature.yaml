@@ -1,0 +1,19 @@
+id: LIM-temperature
+group: LIM
+title: temperature 的上限（×10 取整搜索）
+description: temperature 从 0 加到 4.0。Anthropic 上限是 1.0，OpenAI / Gemini 是 2.0；转发给 Claude 的中转遇到 >1.0 会被上游拒绝，而转发给其它模型的中转通常照单全收——这条边界同时区分来源和"是不是真的 Claude"。
+capability: boundary.sampling.temperature
+cost: high
+oracle: [baseline_diff]
+mock_script: text_only
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  temperature: { $gen: div, value: "${n}", by: 10 }
+limit:
+  signal: temperature.max_x10
+  min: 0
+  max: 40
+  start: 10
+  max_trials: 14

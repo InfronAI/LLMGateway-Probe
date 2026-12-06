@@ -1,0 +1,29 @@
+id: K-CX3-field-${key}
+group: K Agent 接入
+title: Codex 请求字段容忍度：${key}
+description: >
+  Codex 会发送较新的 Responses 字段。网关/后端对未知字段的反应有三种：接受并生效、静默丢弃、400 拒绝。
+  观察性探针：每个字段单独发送，靠基线差分与 mock 的字段透传检查判断。
+protocols: [openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 200
+  responses_typed: true
+  messages:
+    - role: user
+      content: "Reply with the single word OK."
+extra:
+  openai_responses: ${extra}
+expect: { ok: true }
+expand:
+  - { key: prompt_cache_key, vars: { extra: { prompt_cache_key: "019a0000-0000-7000-8000-00000000c0de" } } }
+  - { key: prompt_cache_options, vars: { extra: { prompt_cache_options: { ttl: "30m" } } } }
+  - { key: client_metadata, vars: { extra: { client_metadata: { session_id: s1, thread_id: t1 } } } }
+  - { key: stream_options_summary_delivery, vars: { extra: { stream: true, stream_options: { reasoning_summary_delivery: sequential_cutoff } } } }
+  - { key: service_tier, vars: { extra: { service_tier: auto } } }
+  - { key: text_verbosity, vars: { extra: { text: { verbosity: low } } } }
+  - { key: store_false_include_encrypted, vars: { extra: { store: false, include: ["reasoning.encrypted_content"] } } }
+  - { key: safety_identifier, vars: { extra: { safety_identifier: user_abc } } }
+  - { key: parallel_tool_calls_false, vars: { extra: { parallel_tool_calls: false } } }

@@ -1,0 +1,18 @@
+id: EP-gem-count-tokens
+group: EP
+title: models/{model}:countTokens 是否存在
+capability: gemini.count_tokens
+cost: zero
+scope: platform
+oracle: [shape]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: POST
+  path: /v1beta/models/{model}:countTokens
+  body: { contents: [{ role: user, parts: [{ text: "The quick brown fox jumps over the lazy dog." }] }] }
+signals:
+  - { id: ep.gem-count-tokens.status, from: status }
+  - { id: anchor.gem_count_tokens.fox, from: body, path: totalTokens }

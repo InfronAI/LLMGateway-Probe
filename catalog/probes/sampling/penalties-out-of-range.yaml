@@ -1,0 +1,18 @@
+id: P16b-penalties-out-of-range
+group: P 特殊逻辑
+title: presence_penalty 超出协议上限 [-2, 2] 校验（应失败）
+description: >
+  发送超出 [-2, 2] 的 presence_penalty=3.0，规范应返回 HTTP 400/422；若直接放行并返回 200，说明网关静默截断或丢弃了该参数。
+protocols: [openai_chat, gemini_generate]
+oracle: [should_fail]
+cost: zero
+mock_script: text_only
+request:
+  max_tokens: 32
+  presence_penalty: 3.0
+  messages:
+    - role: user
+      content: "Reply with OK."
+expect:
+  ok: false
+  status: [400, 422]

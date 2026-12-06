@@ -1,0 +1,14 @@
+id: ID-gem-err-bad-mime
+group: ID
+title: Gemini：inlineData 的 mimeType 非法
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  gemini_generate:
+    contents: [{ role: user, parts: [{ inlineData: { mimeType: "text/x-gwprobe", data: AAAA } }] }]

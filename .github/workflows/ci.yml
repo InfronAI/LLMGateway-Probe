@@ -1,0 +1,21 @@
+name: Python
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    strategy:
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.11'}
+          - {os: windows-latest, python: '3.13'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: gwprobe lint
+      - run: gwprobe selfcheck --preset compatibility --out out/selfcheck
+      - if: matrix.os == 'ubuntu-latest'
+        run: gwprobe selfcheck --max-cost high --out out/full

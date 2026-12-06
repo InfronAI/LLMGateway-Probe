@@ -1,0 +1,22 @@
+id: A3-zero-arg-tool
+group: A 形状
+title: 零参数工具的参数表示
+description: >
+  无参数工具被调用时，参数是 "" 还是 "{}"，官方文档未规定，以基线为准。
+  网关常在这里产生 "" / "{}" / null 的差异。
+protocols: [openai_chat, anthropic_messages, openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: zero_arg_tool
+request:
+  max_tokens: 256
+  messages:
+    - role: user
+      content: "What time is it on the server? Call get_server_time."
+  tools:
+    - name: get_server_time
+      description: Returns the current server time. Takes no arguments.
+      parameters: { type: object, properties: {}, additionalProperties: false }
+expect:
+  ok: true
+  tool_calls_min: 1

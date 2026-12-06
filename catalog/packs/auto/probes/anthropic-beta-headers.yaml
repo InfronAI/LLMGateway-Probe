@@ -1,0 +1,376 @@
+# 自动生成（gwprobe spec-gen）。不要手改：重新运行会覆盖。字段来自 specs/anthropic-sdk-types AnthropicBetaParam。
+id: AUTO-ant-beta-${key}
+group: AUTO
+title: auto
+description: 由 gwprobe spec-gen 从 specs/anthropic-sdk-types AnthropicBetaParam 自动生成：只检查目标是否接受/转发这个字段（与直连基线对照即可看出被拒、被丢、被改写）。不证明字段生效。每个已知的 beta 头名一个探针：看目标是转发、剥掉还是拒绝。
+cost: low
+oracle:
+  - baseline_diff
+protocols:
+  - anthropic_messages
+request:
+  messages:
+    - role: user
+      content: Reply with the single word OK.
+  max_tokens: 16
+expand:
+  - key: header-anthropic-beta-computer-use-2024-10-22
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: computer-use-2024-10-22
+  - key: header-anthropic-beta-computer-use-2025-01-24
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: computer-use-2025-01-24
+  - key: header-anthropic-beta-output-128k-2025-02-19
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: output-128k-2025-02-19
+  - key: header-anthropic-beta-mcp-client-2025-04-04
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: mcp-client-2025-04-04
+  - key: header-anthropic-beta-mcp-client-2025-11-20
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: mcp-client-2025-11-20
+  - key: header-anthropic-beta-dev-full-thinking-2025-05-14
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: dev-full-thinking-2025-05-14
+  - key: header-anthropic-beta-interleaved-thinking-2025-05-14
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: interleaved-thinking-2025-05-14
+  - key: header-anthropic-beta-code-execution-2025-05-22
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: code-execution-2025-05-22
+  - key: header-anthropic-beta-context-1m-2025-08-07
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: context-1m-2025-08-07
+  - key: header-anthropic-beta-context-management-2025-06-27
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: context-management-2025-06-27
+  - key: header-anthropic-beta-model-context-window-exceeded-2025-08-26
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: model-context-window-exceeded-2025-08-26
+  - key: header-anthropic-beta-fast-mode-2026-02-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: fast-mode-2026-02-01
+  - key: header-anthropic-beta-output-300k-2026-03-24
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: output-300k-2026-03-24
+  - key: header-anthropic-beta-user-profiles-2026-03-24
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: user-profiles-2026-03-24
+  - key: header-anthropic-beta-user-profiles-2026-08-18
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: user-profiles-2026-08-18
+  - key: header-anthropic-beta-user-profiles-2026-09-04
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: user-profiles-2026-09-04
+  - key: header-anthropic-beta-advisor-tool-2026-03-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: advisor-tool-2026-03-01
+  - key: header-anthropic-beta-managed-agents-2026-04-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: managed-agents-2026-04-01
+  - key: header-anthropic-beta-dreaming-2026-04-21
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: dreaming-2026-04-21
+  - key: header-anthropic-beta-thinking-token-count-2026-05-13
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: thinking-token-count-2026-05-13
+  - key: header-anthropic-beta-server-side-fallback-2026-06-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: server-side-fallback-2026-06-01
+  - key: header-anthropic-beta-server-side-fallback-2026-07-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: server-side-fallback-2026-07-01
+  - key: header-anthropic-beta-fallback-credit-2026-06-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: fallback-credit-2026-06-01
+  - key: header-anthropic-beta-fallback-credit-2026-07-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: fallback-credit-2026-07-01
+  - key: header-anthropic-beta-agent-memory-2026-07-22
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: agent-memory-2026-07-22
+  - key: header-anthropic-beta-mid-conversation-tool-changes-2026-07-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: mid-conversation-tool-changes-2026-07-01
+  - key: header-anthropic-beta-compact-2026-01-12
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: compact-2026-01-12
+  - key: header-anthropic-beta-computer-use-2025-11-24
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: computer-use-2025-11-24
+  - key: header-anthropic-beta-mcp-tunnels-2026-06-22
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: mcp-tunnels-2026-06-22
+  - key: header-anthropic-beta-structured-outputs-2025-11-13
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: structured-outputs-2025-11-13
+  - key: header-anthropic-beta-task-budgets-2026-03-13
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: task-budgets-2026-03-13
+  - key: header-anthropic-beta-thinking-display-updates-2026-08-18
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: thinking-display-updates-2026-08-18
+  - key: header-anthropic-beta-mid-conversation-output-config-2026-07-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: mid-conversation-output-config-2026-07-01
+  - key: header-anthropic-beta-thinking-binding-controls-2026-08-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: thinking-binding-controls-2026-08-01
+  - key: header-anthropic-beta-mid-conversation-system-clear-at-2026-08-21
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: mid-conversation-system-clear-at-2026-08-21
+  - key: header-anthropic-beta-compact-2026-09-04
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: compact-2026-09-04
+  - key: header-anthropic-beta-inline-tools-2026-09-15
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: inline-tools-2026-09-15
+  - key: header-anthropic-beta-mcp-client-2026-09-15
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: mcp-client-2026-09-15
+  - key: header-anthropic-beta-ce-plugins-2026-09-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: ce-plugins-2026-09-01
+  - key: header-anthropic-beta-spend-limit-reads-2026-09-26
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: spend-limit-reads-2026-09-26
+  - key: header-anthropic-beta-telemetry-destinations-2026-08-11
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: telemetry-destinations-2026-08-11
+  - key: header-anthropic-beta-webhooks-2026-10-07
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: webhooks-2026-10-07
+  - key: header-anthropic-beta-admin-user-sign-out-2026-10-08
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: admin-user-sign-out-2026-10-08
+  - key: header-anthropic-beta-message-threads-2026-08-12
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: message-threads-2026-08-12
+  - key: header-anthropic-beta-analytics-usage-cost-2026-08-24
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: analytics-usage-cost-2026-08-24
+  - key: header-anthropic-beta-experimental-claude-tag-2026-10-21
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: experimental-claude-tag-2026-10-21
+  - key: header-anthropic-beta-message-batches-2024-09-24
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: message-batches-2024-09-24
+  - key: header-anthropic-beta-prompt-caching-2024-07-31
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: prompt-caching-2024-07-31
+  - key: header-anthropic-beta-pdfs-2024-09-25
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: pdfs-2024-09-25
+  - key: header-anthropic-beta-token-counting-2024-11-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: token-counting-2024-11-01
+  - key: header-anthropic-beta-token-efficient-tools-2025-02-19
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: token-efficient-tools-2025-02-19
+  - key: header-anthropic-beta-files-api-2025-04-14
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: files-api-2025-04-14
+  - key: header-anthropic-beta-extended-cache-ttl-2025-04-11
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: extended-cache-ttl-2025-04-11
+  - key: header-anthropic-beta-skills-2025-10-02
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: skills-2025-10-02
+  - key: header-anthropic-beta-cache-diagnosis-2026-04-07
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: cache-diagnosis-2026-04-07
+  - key: header-anthropic-beta-ce-user-management-2026-07-13
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: ce-user-management-2026-07-13
+  - key: header-anthropic-beta-ce-claude-code-managed-settings-2026-10-06
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: ce-claude-code-managed-settings-2026-10-06
+  - key: header-anthropic-beta-efs-2026-10-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: efs-2026-10-01
+  - key: header-anthropic-beta-google-managed-data-controls-2026-09-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: google-managed-data-controls-2026-09-01
+  - key: header-anthropic-beta-user-profiles-billing-2026-10-01
+    override:
+      title: anthropic_messages 字段探测 header:anthropic-beta
+      headers:
+        anthropic_messages:
+          anthropic-beta: user-profiles-billing-2026-10-01

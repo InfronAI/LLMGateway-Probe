@@ -1,0 +1,19 @@
+id: LIM-image-edge
+group: LIM
+title: 单张图片的最大边长（像素）
+description: 宽度从 8 加到 8200、高度 64：纯色 PNG 只有几百字节，测的是像素上限而不是体积。
+capability: boundary.images.max_edge
+cost: high
+oracle: [baseline_diff]
+mock_script: text_only
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  attachments: { $gen: images, count: 1, w: "${n}", h: 64 }
+limit:
+  signal: images.max_edge
+  min: 8
+  max: 8200
+  start: 512

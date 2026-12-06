@@ -1,0 +1,18 @@
+id: CAP-ant-code-execution
+group: CAP
+title: code_execution 服务端工具：真的执行了代码
+capability: anthropic.tool.code_execution
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+mock_script: search_answer
+request:
+  messages:
+    - { role: user, content: "Use code to compute 123456 * 654321 and report the result." }
+  max_tokens: 1024
+  raw_tools:
+    anthropic_messages: [{ type: code_execution_20250825, name: code_execution }]
+headers:
+  anthropic_messages: { anthropic-beta: code-execution-2025-08-25 }
+expect: { ok: true, server_tool: true }

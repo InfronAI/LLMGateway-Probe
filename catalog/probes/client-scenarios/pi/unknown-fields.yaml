@@ -1,0 +1,29 @@
+id: K-PI4-field-${key}
+group: K Agent 接入
+title: pi / opencode 会发的非标准字段：${key}
+description: >
+  pi-ai 与 opencode 会按后端给请求带上各种扩展字段（缓存键、服务等级、优先级、工具流……）。
+  每个字段单独发送，观察被接受、被丢弃还是 400（pi#9508：向兼容端点发送了不支持的 OpenAI 专属字段）。
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 200
+  messages:
+    - role: user
+      content: "Reply with the single word OK."
+extra:
+  openai_chat: ${extra}
+expect: { ok: true }
+expand:
+  - { key: prompt_cache_key, vars: { extra: { prompt_cache_key: "session-abc" } } }
+  - { key: prompt_cache_retention, vars: { extra: { prompt_cache_retention: "24h" } } }
+  - { key: store-false, vars: { extra: { store: false } } }
+  - { key: service_tier, vars: { extra: { service_tier: priority } } }
+  - { key: priority, vars: { extra: { priority: 0 } } }
+  - { key: tool_stream, vars: { extra: { tool_stream: true } } }
+  - { key: safety_identifier, vars: { extra: { safety_identifier: user_abc } } }
+  - { key: verbosity, vars: { extra: { verbosity: low } } }
+  - { key: metadata, vars: { extra: { metadata: { session: abc } } } }
+  - { key: stream_options-include_obfuscation, vars: { extra: { stream: true, stream_options: { include_usage: true, include_obfuscation: false } } } }

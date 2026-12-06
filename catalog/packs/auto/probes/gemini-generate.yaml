@@ -1,0 +1,3925 @@
+# 自动生成（gwprobe spec-gen）。不要手改：重新运行会覆盖。字段来自 specs/gemini.json。
+id: AUTO-gem-${key}
+group: AUTO
+title: auto
+description: 由 gwprobe spec-gen 从 specs/gemini.json 自动生成：只检查目标是否接受/转发这个字段（与直连基线对照即可看出被拒、被丢、被改写）。不证明字段生效。
+cost: low
+oracle:
+  - baseline_diff
+protocols:
+  - gemini_generate
+request:
+  messages:
+    - role: user
+      content: Reply with the single word OK.
+  max_tokens: 16
+expand:
+  - key: GenerateContentRequest-continuationToken
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.continuationToken
+      covers:
+        - gemini|GenerateContentRequest.continuationToken
+      extra:
+        gemini_generate:
+          continuationToken: gwprobe
+  - key: GenerateContentRequest-cachedContent
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.cachedContent
+      covers:
+        - gemini|GenerateContentRequest.cachedContent
+      extra:
+        gemini_generate:
+          cachedContent: gwprobe
+  - key: SafetySetting-category
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category
+      covers:
+        - gemini|SafetySetting.category
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_HARASSMENT
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-DEROGATORY
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_DEROGATORY
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_DEROGATORY
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_DEROGATORY
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-TOXICITY
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_TOXICITY
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_TOXICITY
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_TOXICITY
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-VIOLENCE
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_VIOLENCE
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_VIOLENCE
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_VIOLENCE
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-SEXUAL
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_SEXUAL
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_SEXUAL
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_SEXUAL
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-MEDICAL
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_MEDICAL
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_MEDICAL
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_MEDICAL
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-DANGEROUS
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_DANGEROUS
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_DANGEROUS
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_DANGEROUS
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-HARASSMENT
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_HARASSMENT
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_HARASSMENT
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_HARASSMENT
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-HATE-SPEECH
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_HATE_SPEECH
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_HATE_SPEECH
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_HATE_SPEECH
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-SEXUALLY-EXPLICIT
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_SEXUALLY_EXPLICIT
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_SEXUALLY_EXPLICIT
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_SEXUALLY_EXPLICIT
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-DANGEROUS-CONTENT
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_DANGEROUS_CONTENT
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_DANGEROUS_CONTENT
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_DANGEROUS_CONTENT
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-CIVIC-INTEGRITY
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_CIVIC_INTEGRITY
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_CIVIC_INTEGRITY
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_CIVIC_INTEGRITY
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-category-HARM-CATEGORY-JAILBREAK
+    override:
+      title: gemini_generate 字段探测 SafetySetting.category=HARM_CATEGORY_JAILBREAK
+      covers:
+        - gemini|SafetySetting.category=HARM_CATEGORY_JAILBREAK
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_JAILBREAK
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-threshold
+    override:
+      title: gemini_generate 字段探测 SafetySetting.threshold
+      covers:
+        - gemini|SafetySetting.threshold
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_HARASSMENT
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-threshold-BLOCK-LOW-AND-ABOVE
+    override:
+      title: gemini_generate 字段探测 SafetySetting.threshold=BLOCK_LOW_AND_ABOVE
+      covers:
+        - gemini|SafetySetting.threshold=BLOCK_LOW_AND_ABOVE
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_HARASSMENT
+              threshold: BLOCK_LOW_AND_ABOVE
+  - key: SafetySetting-threshold-BLOCK-MEDIUM-AND-ABOVE
+    override:
+      title: gemini_generate 字段探测 SafetySetting.threshold=BLOCK_MEDIUM_AND_ABOVE
+      covers:
+        - gemini|SafetySetting.threshold=BLOCK_MEDIUM_AND_ABOVE
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_HARASSMENT
+              threshold: BLOCK_MEDIUM_AND_ABOVE
+  - key: SafetySetting-threshold-BLOCK-ONLY-HIGH
+    override:
+      title: gemini_generate 字段探测 SafetySetting.threshold=BLOCK_ONLY_HIGH
+      covers:
+        - gemini|SafetySetting.threshold=BLOCK_ONLY_HIGH
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_HARASSMENT
+              threshold: BLOCK_ONLY_HIGH
+  - key: SafetySetting-threshold-BLOCK-NONE
+    override:
+      title: gemini_generate 字段探测 SafetySetting.threshold=BLOCK_NONE
+      covers:
+        - gemini|SafetySetting.threshold=BLOCK_NONE
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_HARASSMENT
+              threshold: BLOCK_NONE
+  - key: SafetySetting-threshold-OFF
+    override:
+      title: gemini_generate 字段探测 SafetySetting.threshold=OFF
+      covers:
+        - gemini|SafetySetting.threshold=OFF
+      extra:
+        gemini_generate:
+          safetySettings:
+            - category: HARM_CATEGORY_HARASSMENT
+              threshold: OFF
+  - key: GenerateContentRequest-labels
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.labels
+      covers:
+        - gemini|GenerateContentRequest.labels
+      extra:
+        gemini_generate:
+          labels: {}
+  - key: Content-role
+    override:
+      title: gemini_generate 字段探测 Content.role
+      covers:
+        - gemini|Content.role
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+  - key: ToolResponse-response
+    override:
+      title: gemini_generate 字段探测 ToolResponse.response
+      covers:
+        - gemini|ToolResponse.response
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolResponse:
+                    response: {}
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolResponse-id
+    override:
+      title: gemini_generate 字段探测 ToolResponse.id
+      covers:
+        - gemini|ToolResponse.id
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolResponse:
+                    id: gwprobe
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolResponse-toolType
+    override:
+      title: gemini_generate 字段探测 ToolResponse.toolType
+      covers:
+        - gemini|ToolResponse.toolType
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolResponse:
+                    toolType: GOOGLE_SEARCH_WEB
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolResponse-toolType-GOOGLE-SEARCH-WEB
+    override:
+      title: gemini_generate 字段探测 ToolResponse.toolType=GOOGLE_SEARCH_WEB
+      covers:
+        - gemini|ToolResponse.toolType=GOOGLE_SEARCH_WEB
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolResponse:
+                    toolType: GOOGLE_SEARCH_WEB
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolResponse-toolType-GOOGLE-SEARCH-IMAGE
+    override:
+      title: gemini_generate 字段探测 ToolResponse.toolType=GOOGLE_SEARCH_IMAGE
+      covers:
+        - gemini|ToolResponse.toolType=GOOGLE_SEARCH_IMAGE
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolResponse:
+                    toolType: GOOGLE_SEARCH_IMAGE
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolResponse-toolType-URL-CONTEXT
+    override:
+      title: gemini_generate 字段探测 ToolResponse.toolType=URL_CONTEXT
+      covers:
+        - gemini|ToolResponse.toolType=URL_CONTEXT
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolResponse:
+                    toolType: URL_CONTEXT
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolResponse-toolType-GOOGLE-MAPS
+    override:
+      title: gemini_generate 字段探测 ToolResponse.toolType=GOOGLE_MAPS
+      covers:
+        - gemini|ToolResponse.toolType=GOOGLE_MAPS
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolResponse:
+                    toolType: GOOGLE_MAPS
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolResponse-toolType-FILE-SEARCH
+    override:
+      title: gemini_generate 字段探测 ToolResponse.toolType=FILE_SEARCH
+      covers:
+        - gemini|ToolResponse.toolType=FILE_SEARCH
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolResponse:
+                    toolType: FILE_SEARCH
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolResponse-toolType-MEDIA-PROCESSING
+    override:
+      title: gemini_generate 字段探测 ToolResponse.toolType=MEDIA_PROCESSING
+      covers:
+        - gemini|ToolResponse.toolType=MEDIA_PROCESSING
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolResponse:
+                    toolType: MEDIA_PROCESSING
+            - role: user
+              parts:
+                - text: Continue.
+  - key: DocumentMetadata-startPage
+    override:
+      title: gemini_generate 字段探测 DocumentMetadata.startPage
+      covers:
+        - gemini|DocumentMetadata.startPage
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  documentMetadata:
+                    startPage: 1
+  - key: DocumentMetadata-contentLayers
+    override:
+      title: gemini_generate 字段探测 DocumentMetadata.contentLayers
+      covers:
+        - gemini|DocumentMetadata.contentLayers
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  documentMetadata:
+                    contentLayers:
+                      - PAGE_IMAGE
+  - key: DocumentMetadata-contentLayers-PAGE-IMAGE
+    override:
+      title: gemini_generate 字段探测 DocumentMetadata.contentLayers=PAGE_IMAGE
+      covers:
+        - gemini|DocumentMetadata.contentLayers=PAGE_IMAGE
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  documentMetadata:
+                    contentLayers:
+                      - PAGE_IMAGE
+  - key: DocumentMetadata-contentLayers-PAGE-TEXT
+    override:
+      title: gemini_generate 字段探测 DocumentMetadata.contentLayers=PAGE_TEXT
+      covers:
+        - gemini|DocumentMetadata.contentLayers=PAGE_TEXT
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  documentMetadata:
+                    contentLayers:
+                      - PAGE_TEXT
+  - key: DocumentMetadata-endPage
+    override:
+      title: gemini_generate 字段探测 DocumentMetadata.endPage
+      covers:
+        - gemini|DocumentMetadata.endPage
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  documentMetadata:
+                    endPage: 1
+  - key: Part-text
+    override:
+      title: gemini_generate 字段探测 Part.text
+      covers:
+        - gemini|Part.text
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+  - key: AudioMetadata-startOffset
+    override:
+      title: gemini_generate 字段探测 AudioMetadata.startOffset
+      covers:
+        - gemini|AudioMetadata.startOffset
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  audioMetadata:
+                    startOffset: 1s
+  - key: AudioMetadata-endOffset
+    override:
+      title: gemini_generate 字段探测 AudioMetadata.endOffset
+      covers:
+        - gemini|AudioMetadata.endOffset
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  audioMetadata:
+                    endOffset: 1s
+  - key: CodeExecutionResult-outcome
+    override:
+      title: gemini_generate 字段探测 CodeExecutionResult.outcome
+      covers:
+        - gemini|CodeExecutionResult.outcome
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - codeExecutionResult:
+                    outcome: OUTCOME_OK
+                    output: "2"
+            - role: user
+              parts:
+                - text: Continue.
+  - key: CodeExecutionResult-outcome-OUTCOME-OK
+    override:
+      title: gemini_generate 字段探测 CodeExecutionResult.outcome=OUTCOME_OK
+      covers:
+        - gemini|CodeExecutionResult.outcome=OUTCOME_OK
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - codeExecutionResult:
+                    outcome: OUTCOME_OK
+                    output: "2"
+            - role: user
+              parts:
+                - text: Continue.
+  - key: CodeExecutionResult-outcome-OUTCOME-FAILED
+    override:
+      title: gemini_generate 字段探测 CodeExecutionResult.outcome=OUTCOME_FAILED
+      covers:
+        - gemini|CodeExecutionResult.outcome=OUTCOME_FAILED
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - codeExecutionResult:
+                    outcome: OUTCOME_FAILED
+                    output: "2"
+            - role: user
+              parts:
+                - text: Continue.
+  - key: CodeExecutionResult-outcome-OUTCOME-DEADLINE-EXCEEDED
+    override:
+      title: gemini_generate 字段探测 CodeExecutionResult.outcome=OUTCOME_DEADLINE_EXCEEDED
+      covers:
+        - gemini|CodeExecutionResult.outcome=OUTCOME_DEADLINE_EXCEEDED
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - codeExecutionResult:
+                    outcome: OUTCOME_DEADLINE_EXCEEDED
+                    output: "2"
+            - role: user
+              parts:
+                - text: Continue.
+  - key: CodeExecutionResult-output
+    override:
+      title: gemini_generate 字段探测 CodeExecutionResult.output
+      covers:
+        - gemini|CodeExecutionResult.output
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - codeExecutionResult:
+                    outcome: OUTCOME_OK
+                    output: "2"
+            - role: user
+              parts:
+                - text: Continue.
+  - key: CodeExecutionResult-id
+    override:
+      title: gemini_generate 字段探测 CodeExecutionResult.id
+      covers:
+        - gemini|CodeExecutionResult.id
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - codeExecutionResult:
+                    outcome: OUTCOME_OK
+                    output: "2"
+                    id: gwprobe
+            - role: user
+              parts:
+                - text: Continue.
+  - key: VideoMetadata-startOffset
+    override:
+      title: gemini_generate 字段探测 VideoMetadata.startOffset
+      covers:
+        - gemini|VideoMetadata.startOffset
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  videoMetadata:
+                    startOffset: 1s
+  - key: VideoMetadata-endOffset
+    override:
+      title: gemini_generate 字段探测 VideoMetadata.endOffset
+      covers:
+        - gemini|VideoMetadata.endOffset
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  videoMetadata:
+                    endOffset: 1s
+  - key: VideoMetadata-contentLayers
+    override:
+      title: gemini_generate 字段探测 VideoMetadata.contentLayers
+      covers:
+        - gemini|VideoMetadata.contentLayers
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  videoMetadata:
+                    contentLayers:
+                      - FRAMES
+  - key: VideoMetadata-contentLayers-FRAMES
+    override:
+      title: gemini_generate 字段探测 VideoMetadata.contentLayers=FRAMES
+      covers:
+        - gemini|VideoMetadata.contentLayers=FRAMES
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  videoMetadata:
+                    contentLayers:
+                      - FRAMES
+  - key: VideoMetadata-contentLayers-AUDIO
+    override:
+      title: gemini_generate 字段探测 VideoMetadata.contentLayers=AUDIO
+      covers:
+        - gemini|VideoMetadata.contentLayers=AUDIO
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  videoMetadata:
+                    contentLayers:
+                      - AUDIO
+  - key: VideoMetadata-contentLayers-TRANSCRIPT
+    override:
+      title: gemini_generate 字段探测 VideoMetadata.contentLayers=TRANSCRIPT
+      covers:
+        - gemini|VideoMetadata.contentLayers=TRANSCRIPT
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  videoMetadata:
+                    contentLayers:
+                      - TRANSCRIPT
+  - key: VideoMetadata-fps
+    override:
+      title: gemini_generate 字段探测 VideoMetadata.fps
+      covers:
+        - gemini|VideoMetadata.fps
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  videoMetadata:
+                    fps: 0.5
+  - key: Part-thought
+    override:
+      title: gemini_generate 字段探测 Part.thought
+      covers:
+        - gemini|Part.thought
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  thought: true
+  - key: Blob-mimeType
+    override:
+      title: gemini_generate 字段探测 Blob.mimeType
+      covers:
+        - gemini|Blob.mimeType
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - inlineData:
+                    mimeType: image/png
+                    data: iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAC0lEQVR4nGNgQAYAAA4AAamRc7EAAAAASUVORK5CYII=
+  - key: Blob-data
+    override:
+      title: gemini_generate 字段探测 Blob.data
+      covers:
+        - gemini|Blob.data
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - inlineData:
+                    mimeType: image/png
+                    data: iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAC0lEQVR4nGNgQAYAAA4AAamRc7EAAAAASUVORK5CYII=
+  - key: Blob-displayName
+    override:
+      title: gemini_generate 字段探测 Blob.displayName
+      covers:
+        - gemini|Blob.displayName
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - inlineData:
+                    mimeType: image/png
+                    data: iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAC0lEQVR4nGNgQAYAAA4AAamRc7EAAAAASUVORK5CYII=
+                    displayName: gwprobe
+  - key: ExecutableCode-language
+    override:
+      title: gemini_generate 字段探测 ExecutableCode.language
+      covers:
+        - gemini|ExecutableCode.language
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - executableCode:
+                    language: PYTHON
+                    code: print(1 + 1)
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ExecutableCode-language-PYTHON
+    override:
+      title: gemini_generate 字段探测 ExecutableCode.language=PYTHON
+      covers:
+        - gemini|ExecutableCode.language=PYTHON
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - executableCode:
+                    language: PYTHON
+                    code: print(1 + 1)
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ExecutableCode-id
+    override:
+      title: gemini_generate 字段探测 ExecutableCode.id
+      covers:
+        - gemini|ExecutableCode.id
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - executableCode:
+                    language: PYTHON
+                    code: print(1 + 1)
+                    id: gwprobe
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ExecutableCode-code
+    override:
+      title: gemini_generate 字段探测 ExecutableCode.code
+      covers:
+        - gemini|ExecutableCode.code
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - executableCode:
+                    language: PYTHON
+                    code: print(1 + 1)
+            - role: user
+              parts:
+                - text: Continue.
+  - key: SpeechMetadata-style
+    override:
+      title: gemini_generate 字段探测 SpeechMetadata.style
+      covers:
+        - gemini|SpeechMetadata.style
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  speechMetadata:
+                    style: gwprobe
+  - key: SpeechMetadata-speaker
+    override:
+      title: gemini_generate 字段探测 SpeechMetadata.speaker
+      covers:
+        - gemini|SpeechMetadata.speaker
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  speechMetadata:
+                    speaker: gwprobe
+  - key: WordInfo-startOffset
+    override:
+      title: gemini_generate 字段探测 WordInfo.startOffset
+      covers:
+        - gemini|WordInfo.startOffset
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  audioTranscription:
+                    words:
+                      - startOffset: 1s
+  - key: WordInfo-word
+    override:
+      title: gemini_generate 字段探测 WordInfo.word
+      covers:
+        - gemini|WordInfo.word
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  audioTranscription:
+                    words:
+                      - word: gwprobe
+  - key: WordInfo-endOffset
+    override:
+      title: gemini_generate 字段探测 WordInfo.endOffset
+      covers:
+        - gemini|WordInfo.endOffset
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  audioTranscription:
+                    words:
+                      - endOffset: 1s
+  - key: AudioTranscription-speakerLabel
+    override:
+      title: gemini_generate 字段探测 AudioTranscription.speakerLabel
+      covers:
+        - gemini|AudioTranscription.speakerLabel
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  audioTranscription:
+                    speakerLabel: gwprobe
+  - key: AudioTranscription-text
+    override:
+      title: gemini_generate 字段探测 AudioTranscription.text
+      covers:
+        - gemini|AudioTranscription.text
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  audioTranscription:
+                    text: gwprobe
+  - key: FileData-displayName
+    override:
+      title: gemini_generate 字段探测 FileData.displayName
+      covers:
+        - gemini|FileData.displayName
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - fileData:
+                    mimeType: image/png
+                    fileUri: files/gwprobe
+                    displayName: gwprobe
+  - key: FileData-mimeType
+    override:
+      title: gemini_generate 字段探测 FileData.mimeType
+      covers:
+        - gemini|FileData.mimeType
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - fileData:
+                    mimeType: image/png
+                    fileUri: files/gwprobe
+  - key: FileData-fileUri
+    override:
+      title: gemini_generate 字段探测 FileData.fileUri
+      covers:
+        - gemini|FileData.fileUri
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - fileData:
+                    mimeType: image/png
+                    fileUri: files/gwprobe
+  - key: V1mainMediaResolution-level
+    override:
+      title: gemini_generate 字段探测 V1mainMediaResolution.level
+      covers:
+        - gemini|V1mainMediaResolution.level
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  mediaResolution:
+                    level: MEDIA_RESOLUTION_LOW
+  - key: V1mainMediaResolution-level-MEDIA-RESOLUTION-LOW
+    override:
+      title: gemini_generate 字段探测 V1mainMediaResolution.level=MEDIA_RESOLUTION_LOW
+      covers:
+        - gemini|V1mainMediaResolution.level=MEDIA_RESOLUTION_LOW
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  mediaResolution:
+                    level: MEDIA_RESOLUTION_LOW
+  - key: V1mainMediaResolution-level-MEDIA-RESOLUTION-MEDIUM
+    override:
+      title: gemini_generate 字段探测 V1mainMediaResolution.level=MEDIA_RESOLUTION_MEDIUM
+      covers:
+        - gemini|V1mainMediaResolution.level=MEDIA_RESOLUTION_MEDIUM
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  mediaResolution:
+                    level: MEDIA_RESOLUTION_MEDIUM
+  - key: V1mainMediaResolution-level-MEDIA-RESOLUTION-HIGH
+    override:
+      title: gemini_generate 字段探测 V1mainMediaResolution.level=MEDIA_RESOLUTION_HIGH
+      covers:
+        - gemini|V1mainMediaResolution.level=MEDIA_RESOLUTION_HIGH
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  mediaResolution:
+                    level: MEDIA_RESOLUTION_HIGH
+  - key: V1mainMediaResolution-level-MEDIA-RESOLUTION-ULTRA-HIGH
+    override:
+      title: gemini_generate 字段探测 V1mainMediaResolution.level=MEDIA_RESOLUTION_ULTRA_HIGH
+      covers:
+        - gemini|V1mainMediaResolution.level=MEDIA_RESOLUTION_ULTRA_HIGH
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  mediaResolution:
+                    level: MEDIA_RESOLUTION_ULTRA_HIGH
+  - key: Part-partMetadata
+    override:
+      title: gemini_generate 字段探测 Part.partMetadata
+      covers:
+        - gemini|Part.partMetadata
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  partMetadata: {}
+  - key: FunctionResponse-id
+    override:
+      title: gemini_generate 字段探测 FunctionResponse.id
+      covers:
+        - gemini|FunctionResponse.id
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    id: gwprobe
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: &a1
+                      result: ok
+                    id: gwprobe
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponse-response
+    override:
+      title: gemini_generate 字段探测 FunctionResponse.response
+      covers:
+        - gemini|FunctionResponse.response
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponse-willContinue
+    override:
+      title: gemini_generate 字段探测 FunctionResponse.willContinue
+      covers:
+        - gemini|FunctionResponse.willContinue
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    willContinue: true
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponse-scheduling
+    override:
+      title: gemini_generate 字段探测 FunctionResponse.scheduling
+      covers:
+        - gemini|FunctionResponse.scheduling
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    scheduling: SILENT
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponse-scheduling-SILENT
+    override:
+      title: gemini_generate 字段探测 FunctionResponse.scheduling=SILENT
+      covers:
+        - gemini|FunctionResponse.scheduling=SILENT
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    scheduling: SILENT
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponse-scheduling-WHEN-IDLE
+    override:
+      title: gemini_generate 字段探测 FunctionResponse.scheduling=WHEN_IDLE
+      covers:
+        - gemini|FunctionResponse.scheduling=WHEN_IDLE
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    scheduling: WHEN_IDLE
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponse-scheduling-INTERRUPT
+    override:
+      title: gemini_generate 字段探测 FunctionResponse.scheduling=INTERRUPT
+      covers:
+        - gemini|FunctionResponse.scheduling=INTERRUPT
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    scheduling: INTERRUPT
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponse-name
+    override:
+      title: gemini_generate 字段探测 FunctionResponse.name
+      covers:
+        - gemini|FunctionResponse.name
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponseBlob-data
+    override:
+      title: gemini_generate 字段探测 FunctionResponseBlob.data
+      covers:
+        - gemini|FunctionResponseBlob.data
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - inlineData:
+                          mimeType: image/png
+                          data: iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAC0lEQVR4nGNgQAYAAA4AAamRc7EAAAAASUVORK5CYII=
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponseBlob-displayName
+    override:
+      title: gemini_generate 字段探测 FunctionResponseBlob.displayName
+      covers:
+        - gemini|FunctionResponseBlob.displayName
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - inlineData:
+                          mimeType: image/png
+                          data: iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAC0lEQVR4nGNgQAYAAA4AAamRc7EAAAAASUVORK5CYII=
+                          displayName: gwprobe
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponseBlob-mimeType
+    override:
+      title: gemini_generate 字段探测 FunctionResponseBlob.mimeType
+      covers:
+        - gemini|FunctionResponseBlob.mimeType
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - inlineData:
+                          mimeType: image/png
+                          data: iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAC0lEQVR4nGNgQAYAAA4AAamRc7EAAAAASUVORK5CYII=
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponsePart-mediaProcessing
+    override:
+      title: gemini_generate 字段探测 FunctionResponsePart.mediaProcessing
+      covers:
+        - gemini|FunctionResponsePart.mediaProcessing
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - mediaProcessing: STATIC
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponsePart-mediaProcessing-STATIC
+    override:
+      title: gemini_generate 字段探测 FunctionResponsePart.mediaProcessing=STATIC
+      covers:
+        - gemini|FunctionResponsePart.mediaProcessing=STATIC
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - mediaProcessing: STATIC
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponsePart-mediaProcessing-AGENTIC
+    override:
+      title: gemini_generate 字段探测 FunctionResponsePart.mediaProcessing=AGENTIC
+      covers:
+        - gemini|FunctionResponsePart.mediaProcessing=AGENTIC
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - mediaProcessing: AGENTIC
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: SpreadsheetMetadata-contentLayers
+    override:
+      title: gemini_generate 字段探测 SpreadsheetMetadata.contentLayers
+      covers:
+        - gemini|SpreadsheetMetadata.contentLayers
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - spreadsheetMetadata:
+                          contentLayers:
+                            - DATA
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: SpreadsheetMetadata-contentLayers-DATA
+    override:
+      title: gemini_generate 字段探测 SpreadsheetMetadata.contentLayers=DATA
+      covers:
+        - gemini|SpreadsheetMetadata.contentLayers=DATA
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - spreadsheetMetadata:
+                          contentLayers:
+                            - DATA
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: SpreadsheetMetadata-contentLayers-FORMULAS
+    override:
+      title: gemini_generate 字段探测 SpreadsheetMetadata.contentLayers=FORMULAS
+      covers:
+        - gemini|SpreadsheetMetadata.contentLayers=FORMULAS
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - spreadsheetMetadata:
+                          contentLayers:
+                            - FORMULAS
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: SpreadsheetMetadata-contentLayers-VISUAL
+    override:
+      title: gemini_generate 字段探测 SpreadsheetMetadata.contentLayers=VISUAL
+      covers:
+        - gemini|SpreadsheetMetadata.contentLayers=VISUAL
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - spreadsheetMetadata:
+                          contentLayers:
+                            - VISUAL
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: SpreadsheetMetadata-sheetIndex
+    override:
+      title: gemini_generate 字段探测 SpreadsheetMetadata.sheetIndex
+      covers:
+        - gemini|SpreadsheetMetadata.sheetIndex
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - spreadsheetMetadata:
+                          sheetIndex: 1
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: SpreadsheetMetadata-visibleCells
+    override:
+      title: gemini_generate 字段探测 SpreadsheetMetadata.visibleCells
+      covers:
+        - gemini|SpreadsheetMetadata.visibleCells
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - spreadsheetMetadata:
+                          visibleCells: gwprobe
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponseFileData-mimeType
+    override:
+      title: gemini_generate 字段探测 FunctionResponseFileData.mimeType
+      covers:
+        - gemini|FunctionResponseFileData.mimeType
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - fileData:
+                          mimeType: gwprobe
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponseFileData-displayName
+    override:
+      title: gemini_generate 字段探测 FunctionResponseFileData.displayName
+      covers:
+        - gemini|FunctionResponseFileData.displayName
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - fileData:
+                          displayName: gwprobe
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionResponseFileData-fileUri
+    override:
+      title: gemini_generate 字段探测 FunctionResponseFileData.fileUri
+      covers:
+        - gemini|FunctionResponseFileData.fileUri
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: {}
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response: *a1
+                    parts:
+                      - fileData:
+                          fileUri: gwprobe
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: Part-mediaProcessing
+    override:
+      title: gemini_generate 字段探测 Part.mediaProcessing
+      covers:
+        - gemini|Part.mediaProcessing
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  mediaProcessing: STATIC
+  - key: Part-mediaProcessing-STATIC
+    override:
+      title: gemini_generate 字段探测 Part.mediaProcessing=STATIC
+      covers:
+        - gemini|Part.mediaProcessing=STATIC
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  mediaProcessing: STATIC
+  - key: Part-mediaProcessing-AGENTIC
+    override:
+      title: gemini_generate 字段探测 Part.mediaProcessing=AGENTIC
+      covers:
+        - gemini|Part.mediaProcessing=AGENTIC
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  mediaProcessing: AGENTIC
+  - key: ToolCall-toolName
+    override:
+      title: gemini_generate 字段探测 ToolCall.toolName
+      covers:
+        - gemini|ToolCall.toolName
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    toolName: gwprobe
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolCall-id
+    override:
+      title: gemini_generate 字段探测 ToolCall.id
+      covers:
+        - gemini|ToolCall.id
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    id: gwprobe
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolCall-toolType
+    override:
+      title: gemini_generate 字段探测 ToolCall.toolType
+      covers:
+        - gemini|ToolCall.toolType
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    toolType: GOOGLE_SEARCH_WEB
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolCall-toolType-GOOGLE-SEARCH-WEB
+    override:
+      title: gemini_generate 字段探测 ToolCall.toolType=GOOGLE_SEARCH_WEB
+      covers:
+        - gemini|ToolCall.toolType=GOOGLE_SEARCH_WEB
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    toolType: GOOGLE_SEARCH_WEB
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolCall-toolType-GOOGLE-SEARCH-IMAGE
+    override:
+      title: gemini_generate 字段探测 ToolCall.toolType=GOOGLE_SEARCH_IMAGE
+      covers:
+        - gemini|ToolCall.toolType=GOOGLE_SEARCH_IMAGE
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    toolType: GOOGLE_SEARCH_IMAGE
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolCall-toolType-URL-CONTEXT
+    override:
+      title: gemini_generate 字段探测 ToolCall.toolType=URL_CONTEXT
+      covers:
+        - gemini|ToolCall.toolType=URL_CONTEXT
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    toolType: URL_CONTEXT
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolCall-toolType-GOOGLE-MAPS
+    override:
+      title: gemini_generate 字段探测 ToolCall.toolType=GOOGLE_MAPS
+      covers:
+        - gemini|ToolCall.toolType=GOOGLE_MAPS
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    toolType: GOOGLE_MAPS
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolCall-toolType-FILE-SEARCH
+    override:
+      title: gemini_generate 字段探测 ToolCall.toolType=FILE_SEARCH
+      covers:
+        - gemini|ToolCall.toolType=FILE_SEARCH
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    toolType: FILE_SEARCH
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolCall-toolType-MEDIA-PROCESSING
+    override:
+      title: gemini_generate 字段探测 ToolCall.toolType=MEDIA_PROCESSING
+      covers:
+        - gemini|ToolCall.toolType=MEDIA_PROCESSING
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    toolType: MEDIA_PROCESSING
+            - role: user
+              parts:
+                - text: Continue.
+  - key: ToolCall-args
+    override:
+      title: gemini_generate 字段探测 ToolCall.args
+      covers:
+        - gemini|ToolCall.args
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - toolCall:
+                    args: {}
+            - role: user
+              parts:
+                - text: Continue.
+  - key: Part-thoughtSignature
+    override:
+      title: gemini_generate 字段探测 Part.thoughtSignature
+      covers:
+        - gemini|Part.thoughtSignature
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: OK
+                  thoughtSignature: gwprobe
+  - key: FunctionCall-id
+    override:
+      title: gemini_generate 字段探测 FunctionCall.id
+      covers:
+        - gemini|FunctionCall.id
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: &a2 {}
+                    id: gwprobe
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    id: gwprobe
+                    response:
+                      ok: true
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionCall-name
+    override:
+      title: gemini_generate 字段探测 FunctionCall.name
+      covers:
+        - gemini|FunctionCall.name
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: *a2
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response:
+                      ok: true
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionCall-args
+    override:
+      title: gemini_generate 字段探测 FunctionCall.args
+      covers:
+        - gemini|FunctionCall.args
+      extra:
+        gemini_generate:
+          contents:
+            - role: user
+              parts:
+                - text: Look up a demonstration value.
+            - role: model
+              parts:
+                - functionCall:
+                    name: lookup
+                    args: *a2
+            - role: user
+              parts:
+                - functionResponse:
+                    name: lookup
+                    response:
+                      ok: true
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: Tool-codeExecution
+    override:
+      title: gemini_generate 字段探测 Tool.codeExecution
+      covers:
+        - gemini|Tool.codeExecution
+      extra:
+        gemini_generate:
+          tools:
+            - codeExecution: {}
+  - key: SearchTypes-imageSearch
+    override:
+      title: gemini_generate 字段探测 SearchTypes.imageSearch
+      covers:
+        - gemini|SearchTypes.imageSearch
+      extra:
+        gemini_generate:
+          tools:
+            - googleSearch:
+                searchTypes:
+                  imageSearch: {}
+  - key: SearchTypes-webSearch
+    override:
+      title: gemini_generate 字段探测 SearchTypes.webSearch
+      covers:
+        - gemini|SearchTypes.webSearch
+      extra:
+        gemini_generate:
+          tools:
+            - googleSearch:
+                searchTypes:
+                  webSearch: {}
+  - key: Interval-endTime
+    override:
+      title: gemini_generate 字段探测 Interval.endTime
+      covers:
+        - gemini|Interval.endTime
+      extra:
+        gemini_generate:
+          tools:
+            - googleSearch:
+                timeRangeFilter:
+                  endTime: 2026-01-01T00:00:00Z
+  - key: Interval-startTime
+    override:
+      title: gemini_generate 字段探测 Interval.startTime
+      covers:
+        - gemini|Interval.startTime
+      extra:
+        gemini_generate:
+          tools:
+            - googleSearch:
+                timeRangeFilter:
+                  startTime: 2026-01-01T00:00:00Z
+  - key: FileSearch-topK
+    override:
+      title: gemini_generate 字段探测 FileSearch.topK
+      covers:
+        - gemini|FileSearch.topK
+      extra:
+        gemini_generate:
+          tools:
+            - fileSearch:
+                fileSearchStoreNames: &a3
+                  - fileSearchStores/gwprobe
+                topK: 1
+  - key: FileSearch-fileSearchStoreNames
+    override:
+      title: gemini_generate 字段探测 FileSearch.fileSearchStoreNames
+      covers:
+        - gemini|FileSearch.fileSearchStoreNames
+      extra:
+        gemini_generate:
+          tools:
+            - fileSearch:
+                fileSearchStoreNames: *a3
+  - key: FileSearch-metadataFilter
+    override:
+      title: gemini_generate 字段探测 FileSearch.metadataFilter
+      covers:
+        - gemini|FileSearch.metadataFilter
+      extra:
+        gemini_generate:
+          tools:
+            - fileSearch:
+                fileSearchStoreNames: *a3
+                metadataFilter: gwprobe
+  - key: GoogleMaps-enableWidget
+    override:
+      title: gemini_generate 字段探测 GoogleMaps.enableWidget
+      covers:
+        - gemini|GoogleMaps.enableWidget
+      extra:
+        gemini_generate:
+          tools:
+            - googleMaps:
+                enableWidget: true
+  - key: McpServer-name
+    override:
+      title: gemini_generate 字段探测 McpServer.name
+      covers:
+        - gemini|McpServer.name
+      extra:
+        gemini_generate:
+          tools:
+            - mcpServers:
+                - name: gwprobe
+  - key: StreamableHttpTransport-timeout
+    override:
+      title: gemini_generate 字段探测 StreamableHttpTransport.timeout
+      covers:
+        - gemini|StreamableHttpTransport.timeout
+      extra:
+        gemini_generate:
+          tools:
+            - mcpServers:
+                - streamableHttpTransport:
+                    timeout: 1s
+  - key: StreamableHttpTransport-headers
+    override:
+      title: gemini_generate 字段探测 StreamableHttpTransport.headers
+      covers:
+        - gemini|StreamableHttpTransport.headers
+      extra:
+        gemini_generate:
+          tools:
+            - mcpServers:
+                - streamableHttpTransport:
+                    headers: {}
+  - key: StreamableHttpTransport-sseReadTimeout
+    override:
+      title: gemini_generate 字段探测 StreamableHttpTransport.sseReadTimeout
+      covers:
+        - gemini|StreamableHttpTransport.sseReadTimeout
+      extra:
+        gemini_generate:
+          tools:
+            - mcpServers:
+                - streamableHttpTransport:
+                    sseReadTimeout: 1s
+  - key: StreamableHttpTransport-url
+    override:
+      title: gemini_generate 字段探测 StreamableHttpTransport.url
+      covers:
+        - gemini|StreamableHttpTransport.url
+      extra:
+        gemini_generate:
+          tools:
+            - mcpServers:
+                - streamableHttpTransport:
+                    url: gwprobe
+  - key: StreamableHttpTransport-terminateOnClose
+    override:
+      title: gemini_generate 字段探测 StreamableHttpTransport.terminateOnClose
+      covers:
+        - gemini|StreamableHttpTransport.terminateOnClose
+      extra:
+        gemini_generate:
+          tools:
+            - mcpServers:
+                - streamableHttpTransport:
+                    terminateOnClose: true
+  - key: ComputerUse-enablePromptInjectionDetection
+    override:
+      title: gemini_generate 字段探测 ComputerUse.enablePromptInjectionDetection
+      covers:
+        - gemini|ComputerUse.enablePromptInjectionDetection
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                enablePromptInjectionDetection: true
+  - key: ComputerUse-disabledSafetyPolicies
+    override:
+      title: gemini_generate 字段探测 ComputerUse.disabledSafetyPolicies
+      covers:
+        - gemini|ComputerUse.disabledSafetyPolicies
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                disabledSafetyPolicies:
+                  - FINANCIAL_TRANSACTIONS
+  - key: ComputerUse-disabledSafetyPolicies-FINANCIAL-TRANSACTIONS
+    override:
+      title: gemini_generate 字段探测 ComputerUse.disabledSafetyPolicies=FINANCIAL_TRANSACTIONS
+      covers:
+        - gemini|ComputerUse.disabledSafetyPolicies=FINANCIAL_TRANSACTIONS
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                disabledSafetyPolicies:
+                  - FINANCIAL_TRANSACTIONS
+  - key: ComputerUse-disabledSafetyPolicies-SENSITIVE-DATA-MODIFICATION
+    override:
+      title: gemini_generate 字段探测 ComputerUse.disabledSafetyPolicies=SENSITIVE_DATA_MODIFICATION
+      covers:
+        - gemini|ComputerUse.disabledSafetyPolicies=SENSITIVE_DATA_MODIFICATION
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                disabledSafetyPolicies:
+                  - SENSITIVE_DATA_MODIFICATION
+  - key: ComputerUse-disabledSafetyPolicies-COMMUNICATION-TOOL
+    override:
+      title: gemini_generate 字段探测 ComputerUse.disabledSafetyPolicies=COMMUNICATION_TOOL
+      covers:
+        - gemini|ComputerUse.disabledSafetyPolicies=COMMUNICATION_TOOL
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                disabledSafetyPolicies:
+                  - COMMUNICATION_TOOL
+  - key: ComputerUse-disabledSafetyPolicies-ACCOUNT-CREATION
+    override:
+      title: gemini_generate 字段探测 ComputerUse.disabledSafetyPolicies=ACCOUNT_CREATION
+      covers:
+        - gemini|ComputerUse.disabledSafetyPolicies=ACCOUNT_CREATION
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                disabledSafetyPolicies:
+                  - ACCOUNT_CREATION
+  - key: ComputerUse-disabledSafetyPolicies-DATA-MODIFICATION
+    override:
+      title: gemini_generate 字段探测 ComputerUse.disabledSafetyPolicies=DATA_MODIFICATION
+      covers:
+        - gemini|ComputerUse.disabledSafetyPolicies=DATA_MODIFICATION
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                disabledSafetyPolicies:
+                  - DATA_MODIFICATION
+  - key: ComputerUse-disabledSafetyPolicies-USER-CONSENT-MANAGEMENT
+    override:
+      title: gemini_generate 字段探测 ComputerUse.disabledSafetyPolicies=USER_CONSENT_MANAGEMENT
+      covers:
+        - gemini|ComputerUse.disabledSafetyPolicies=USER_CONSENT_MANAGEMENT
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                disabledSafetyPolicies:
+                  - USER_CONSENT_MANAGEMENT
+  - key: ComputerUse-disabledSafetyPolicies-LEGAL-TERMS-AND-AGREEMENTS
+    override:
+      title: gemini_generate 字段探测 ComputerUse.disabledSafetyPolicies=LEGAL_TERMS_AND_AGREEMENTS
+      covers:
+        - gemini|ComputerUse.disabledSafetyPolicies=LEGAL_TERMS_AND_AGREEMENTS
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                disabledSafetyPolicies:
+                  - LEGAL_TERMS_AND_AGREEMENTS
+  - key: ComputerUse-excludedPredefinedFunctions
+    override:
+      title: gemini_generate 字段探测 ComputerUse.excludedPredefinedFunctions
+      covers:
+        - gemini|ComputerUse.excludedPredefinedFunctions
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                excludedPredefinedFunctions:
+                  - gwprobe
+  - key: ComputerUse-environment
+    override:
+      title: gemini_generate 字段探测 ComputerUse.environment
+      covers:
+        - gemini|ComputerUse.environment
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                environment: ENVIRONMENT_BROWSER
+  - key: ComputerUse-environment-ENVIRONMENT-BROWSER
+    override:
+      title: gemini_generate 字段探测 ComputerUse.environment=ENVIRONMENT_BROWSER
+      covers:
+        - gemini|ComputerUse.environment=ENVIRONMENT_BROWSER
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                environment: ENVIRONMENT_BROWSER
+  - key: ComputerUse-environment-ENVIRONMENT-MOBILE
+    override:
+      title: gemini_generate 字段探测 ComputerUse.environment=ENVIRONMENT_MOBILE
+      covers:
+        - gemini|ComputerUse.environment=ENVIRONMENT_MOBILE
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                environment: ENVIRONMENT_MOBILE
+  - key: ComputerUse-environment-ENVIRONMENT-DESKTOP
+    override:
+      title: gemini_generate 字段探测 ComputerUse.environment=ENVIRONMENT_DESKTOP
+      covers:
+        - gemini|ComputerUse.environment=ENVIRONMENT_DESKTOP
+      extra:
+        gemini_generate:
+          tools:
+            - computerUse:
+                environment: ENVIRONMENT_DESKTOP
+  - key: Tool-urlContext
+    override:
+      title: gemini_generate 字段探测 Tool.urlContext
+      covers:
+        - gemini|Tool.urlContext
+      extra:
+        gemini_generate:
+          tools:
+            - urlContext: {}
+  - key: Schema-title
+    override:
+      title: gemini_generate 字段探测 Schema.title
+      covers:
+        - gemini|Schema.title
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    title: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-description
+    override:
+      title: gemini_generate 字段探测 Schema.description
+      covers:
+        - gemini|Schema.description
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    description: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-maxLength
+    override:
+      title: gemini_generate 字段探测 Schema.maxLength
+      covers:
+        - gemini|Schema.maxLength
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    maxLength: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-required
+    override:
+      title: gemini_generate 字段探测 Schema.required
+      covers:
+        - gemini|Schema.required
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    required:
+                      - gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-minimum
+    override:
+      title: gemini_generate 字段探测 Schema.minimum
+      covers:
+        - gemini|Schema.minimum
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    minimum: 0.5
+                  description: Look up a demonstration value.
+  - key: Schema-maxItems
+    override:
+      title: gemini_generate 字段探测 Schema.maxItems
+      covers:
+        - gemini|Schema.maxItems
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    maxItems: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-enum
+    override:
+      title: gemini_generate 字段探测 Schema.enum
+      covers:
+        - gemini|Schema.enum
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    enum:
+                      - gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-type
+    override:
+      title: gemini_generate 字段探测 Schema.type
+      covers:
+        - gemini|Schema.type
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    type: STRING
+                  description: Look up a demonstration value.
+  - key: Schema-type-STRING
+    override:
+      title: gemini_generate 字段探测 Schema.type=STRING
+      covers:
+        - gemini|Schema.type=STRING
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    type: STRING
+                  description: Look up a demonstration value.
+  - key: Schema-type-NUMBER
+    override:
+      title: gemini_generate 字段探测 Schema.type=NUMBER
+      covers:
+        - gemini|Schema.type=NUMBER
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    type: NUMBER
+                  description: Look up a demonstration value.
+  - key: Schema-type-INTEGER
+    override:
+      title: gemini_generate 字段探测 Schema.type=INTEGER
+      covers:
+        - gemini|Schema.type=INTEGER
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    type: INTEGER
+                  description: Look up a demonstration value.
+  - key: Schema-type-BOOLEAN
+    override:
+      title: gemini_generate 字段探测 Schema.type=BOOLEAN
+      covers:
+        - gemini|Schema.type=BOOLEAN
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    type: BOOLEAN
+                  description: Look up a demonstration value.
+  - key: Schema-type-ARRAY
+    override:
+      title: gemini_generate 字段探测 Schema.type=ARRAY
+      covers:
+        - gemini|Schema.type=ARRAY
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    type: ARRAY
+                  description: Look up a demonstration value.
+  - key: Schema-type-OBJECT
+    override:
+      title: gemini_generate 字段探测 Schema.type=OBJECT
+      covers:
+        - gemini|Schema.type=OBJECT
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    type: OBJECT
+                  description: Look up a demonstration value.
+  - key: Schema-type-NULL
+    override:
+      title: gemini_generate 字段探测 Schema.type=NULL
+      covers:
+        - gemini|Schema.type=NULL
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    type: "NULL"
+                  description: Look up a demonstration value.
+  - key: Schema-nullable
+    override:
+      title: gemini_generate 字段探测 Schema.nullable
+      covers:
+        - gemini|Schema.nullable
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    nullable: true
+                  description: Look up a demonstration value.
+  - key: Schema-minLength
+    override:
+      title: gemini_generate 字段探测 Schema.minLength
+      covers:
+        - gemini|Schema.minLength
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    minLength: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-format
+    override:
+      title: gemini_generate 字段探测 Schema.format
+      covers:
+        - gemini|Schema.format
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    format: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-minProperties
+    override:
+      title: gemini_generate 字段探测 Schema.minProperties
+      covers:
+        - gemini|Schema.minProperties
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    minProperties: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-items
+    override:
+      title: gemini_generate 字段探测 Schema.items
+      covers:
+        - gemini|Schema.items
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    items:
+                      items: {}
+                  description: Look up a demonstration value.
+  - key: Schema-pattern
+    override:
+      title: gemini_generate 字段探测 Schema.pattern
+      covers:
+        - gemini|Schema.pattern
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    items:
+                      pattern: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-properties
+    override:
+      title: gemini_generate 字段探测 Schema.properties
+      covers:
+        - gemini|Schema.properties
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    items:
+                      properties: {}
+                  description: Look up a demonstration value.
+  - key: Schema-maxProperties
+    override:
+      title: gemini_generate 字段探测 Schema.maxProperties
+      covers:
+        - gemini|Schema.maxProperties
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    items:
+                      maxProperties: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-anyOf
+    override:
+      title: gemini_generate 字段探测 Schema.anyOf
+      covers:
+        - gemini|Schema.anyOf
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    items:
+                      anyOf:
+                        - {}
+                  description: Look up a demonstration value.
+  - key: Schema-maximum
+    override:
+      title: gemini_generate 字段探测 Schema.maximum
+      covers:
+        - gemini|Schema.maximum
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    items:
+                      maximum: 0.5
+                  description: Look up a demonstration value.
+  - key: Schema-minItems
+    override:
+      title: gemini_generate 字段探测 Schema.minItems
+      covers:
+        - gemini|Schema.minItems
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    items:
+                      minItems: gwprobe
+                  description: Look up a demonstration value.
+  - key: Schema-propertyOrdering
+    override:
+      title: gemini_generate 字段探测 Schema.propertyOrdering
+      covers:
+        - gemini|Schema.propertyOrdering
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  parameters:
+                    items:
+                      propertyOrdering:
+                        - gwprobe
+                  description: Look up a demonstration value.
+  - key: FunctionDeclaration-description
+    override:
+      title: gemini_generate 字段探测 FunctionDeclaration.description
+      covers:
+        - gemini|FunctionDeclaration.description
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: gwprobe
+  - key: FunctionDeclaration-name
+    override:
+      title: gemini_generate 字段探测 FunctionDeclaration.name
+      covers:
+        - gemini|FunctionDeclaration.name
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionDeclaration-behavior
+    override:
+      title: gemini_generate 字段探测 FunctionDeclaration.behavior
+      covers:
+        - gemini|FunctionDeclaration.behavior
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  behavior: BLOCKING
+                  description: Look up a demonstration value.
+  - key: FunctionDeclaration-behavior-BLOCKING
+    override:
+      title: gemini_generate 字段探测 FunctionDeclaration.behavior=BLOCKING
+      covers:
+        - gemini|FunctionDeclaration.behavior=BLOCKING
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  behavior: BLOCKING
+                  description: Look up a demonstration value.
+  - key: FunctionDeclaration-behavior-NON-BLOCKING
+    override:
+      title: gemini_generate 字段探测 FunctionDeclaration.behavior=NON_BLOCKING
+      covers:
+        - gemini|FunctionDeclaration.behavior=NON_BLOCKING
+      extra:
+        gemini_generate:
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  behavior: NON_BLOCKING
+                  description: Look up a demonstration value.
+  - key: DynamicRetrievalConfig-mode
+    override:
+      title: gemini_generate 字段探测 DynamicRetrievalConfig.mode
+      covers:
+        - gemini|DynamicRetrievalConfig.mode
+      extra:
+        gemini_generate:
+          tools:
+            - googleSearchRetrieval:
+                dynamicRetrievalConfig:
+                  mode: MODE_DYNAMIC
+  - key: DynamicRetrievalConfig-mode-MODE-DYNAMIC
+    override:
+      title: gemini_generate 字段探测 DynamicRetrievalConfig.mode=MODE_DYNAMIC
+      covers:
+        - gemini|DynamicRetrievalConfig.mode=MODE_DYNAMIC
+      extra:
+        gemini_generate:
+          tools:
+            - googleSearchRetrieval:
+                dynamicRetrievalConfig:
+                  mode: MODE_DYNAMIC
+  - key: DynamicRetrievalConfig-dynamicThreshold
+    override:
+      title: gemini_generate 字段探测 DynamicRetrievalConfig.dynamicThreshold
+      covers:
+        - gemini|DynamicRetrievalConfig.dynamicThreshold
+      extra:
+        gemini_generate:
+          tools:
+            - googleSearchRetrieval:
+                dynamicRetrievalConfig:
+                  dynamicThreshold: 0.5
+  - key: GenerateContentRequest-store
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.store
+      covers:
+        - gemini|GenerateContentRequest.store
+      extra:
+        gemini_generate:
+          store: true
+  - key: GenerateContentRequest-serviceTier
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.serviceTier
+      covers:
+        - gemini|GenerateContentRequest.serviceTier
+      extra:
+        gemini_generate:
+          serviceTier: unspecified
+  - key: GenerateContentRequest-serviceTier-unspecified
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.serviceTier=unspecified
+      covers:
+        - gemini|GenerateContentRequest.serviceTier=unspecified
+      extra:
+        gemini_generate:
+          serviceTier: unspecified
+  - key: GenerateContentRequest-serviceTier-standard
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.serviceTier=standard
+      covers:
+        - gemini|GenerateContentRequest.serviceTier=standard
+      extra:
+        gemini_generate:
+          serviceTier: standard
+  - key: GenerateContentRequest-serviceTier-flex
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.serviceTier=flex
+      covers:
+        - gemini|GenerateContentRequest.serviceTier=flex
+      extra:
+        gemini_generate:
+          serviceTier: flex
+  - key: GenerateContentRequest-serviceTier-priority
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.serviceTier=priority
+      covers:
+        - gemini|GenerateContentRequest.serviceTier=priority
+      extra:
+        gemini_generate:
+          serviceTier: priority
+  - key: GenerateContentRequest-systemInstruction
+    override:
+      title: gemini_generate 字段探测 GenerateContentRequest.systemInstruction
+      covers:
+        - gemini|GenerateContentRequest.systemInstruction
+      extra:
+        gemini_generate:
+          systemInstruction:
+            parts:
+              - text: Reply briefly.
+  - key: GenerationConfig-temperature
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.temperature
+      covers:
+        - gemini|GenerationConfig.temperature
+      extra:
+        gemini_generate:
+          generationConfig:
+            temperature: 0.5
+  - key: GenerationConfig-topK
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.topK
+      covers:
+        - gemini|GenerationConfig.topK
+      extra:
+        gemini_generate:
+          generationConfig:
+            topK: 1
+  - key: GenerationConfig-responseMimeType
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.responseMimeType
+      covers:
+        - gemini|GenerationConfig.responseMimeType
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseMimeType: text/plain
+  - key: ImageResponseFormat-aspectRatio
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_ONE_BY_ONE
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-ONE-BY-ONE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_ONE_BY_ONE
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_ONE_BY_ONE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_ONE_BY_ONE
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-TWO-BY-THREE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_TWO_BY_THREE
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_TWO_BY_THREE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_TWO_BY_THREE
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-THREE-BY-TWO
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_THREE_BY_TWO
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_THREE_BY_TWO
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_THREE_BY_TWO
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-THREE-BY-FOUR
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_THREE_BY_FOUR
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_THREE_BY_FOUR
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_THREE_BY_FOUR
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-FOUR-BY-THREE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_FOUR_BY_THREE
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_FOUR_BY_THREE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_FOUR_BY_THREE
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-FOUR-BY-FIVE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_FOUR_BY_FIVE
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_FOUR_BY_FIVE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_FOUR_BY_FIVE
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-FIVE-BY-FOUR
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_FIVE_BY_FOUR
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_FIVE_BY_FOUR
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_FIVE_BY_FOUR
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-NINE-BY-SIXTEEN
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_NINE_BY_SIXTEEN
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_NINE_BY_SIXTEEN
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_NINE_BY_SIXTEEN
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-SIXTEEN-BY-NINE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_SIXTEEN_BY_NINE
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_SIXTEEN_BY_NINE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_SIXTEEN_BY_NINE
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-TWENTY-ONE-BY-NINE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_TWENTY_ONE_BY_NINE
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_TWENTY_ONE_BY_NINE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_TWENTY_ONE_BY_NINE
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-ONE-BY-EIGHT
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_ONE_BY_EIGHT
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_ONE_BY_EIGHT
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_ONE_BY_EIGHT
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-EIGHT-BY-ONE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_EIGHT_BY_ONE
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_EIGHT_BY_ONE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_EIGHT_BY_ONE
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-ONE-BY-FOUR
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_ONE_BY_FOUR
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_ONE_BY_FOUR
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_ONE_BY_FOUR
+  - key: ImageResponseFormat-aspectRatio-ASPECT-RATIO-FOUR-BY-ONE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.aspectRatio=ASPECT_RATIO_FOUR_BY_ONE
+      covers:
+        - gemini|ImageResponseFormat.aspectRatio=ASPECT_RATIO_FOUR_BY_ONE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                aspectRatio: ASPECT_RATIO_FOUR_BY_ONE
+  - key: ImageResponseFormat-mimeType
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.mimeType
+      covers:
+        - gemini|ImageResponseFormat.mimeType
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                mimeType: IMAGE_JPEG
+  - key: ImageResponseFormat-mimeType-IMAGE-JPEG
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.mimeType=IMAGE_JPEG
+      covers:
+        - gemini|ImageResponseFormat.mimeType=IMAGE_JPEG
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                mimeType: IMAGE_JPEG
+  - key: ImageResponseFormat-imageSize
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.imageSize
+      covers:
+        - gemini|ImageResponseFormat.imageSize
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                imageSize: IMAGE_SIZE_FIVE_TWELVE
+  - key: ImageResponseFormat-imageSize-IMAGE-SIZE-FIVE-TWELVE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.imageSize=IMAGE_SIZE_FIVE_TWELVE
+      covers:
+        - gemini|ImageResponseFormat.imageSize=IMAGE_SIZE_FIVE_TWELVE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                imageSize: IMAGE_SIZE_FIVE_TWELVE
+  - key: ImageResponseFormat-imageSize-IMAGE-SIZE-ONE-K
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.imageSize=IMAGE_SIZE_ONE_K
+      covers:
+        - gemini|ImageResponseFormat.imageSize=IMAGE_SIZE_ONE_K
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                imageSize: IMAGE_SIZE_ONE_K
+  - key: ImageResponseFormat-imageSize-IMAGE-SIZE-TWO-K
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.imageSize=IMAGE_SIZE_TWO_K
+      covers:
+        - gemini|ImageResponseFormat.imageSize=IMAGE_SIZE_TWO_K
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                imageSize: IMAGE_SIZE_TWO_K
+  - key: ImageResponseFormat-imageSize-IMAGE-SIZE-FOUR-K
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.imageSize=IMAGE_SIZE_FOUR_K
+      covers:
+        - gemini|ImageResponseFormat.imageSize=IMAGE_SIZE_FOUR_K
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                imageSize: IMAGE_SIZE_FOUR_K
+  - key: ImageResponseFormat-delivery
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.delivery
+      covers:
+        - gemini|ImageResponseFormat.delivery
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                delivery: INLINE
+  - key: ImageResponseFormat-delivery-INLINE
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.delivery=INLINE
+      covers:
+        - gemini|ImageResponseFormat.delivery=INLINE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                delivery: INLINE
+  - key: ImageResponseFormat-delivery-URI
+    override:
+      title: gemini_generate 字段探测 ImageResponseFormat.delivery=URI
+      covers:
+        - gemini|ImageResponseFormat.delivery=URI
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              image:
+                delivery: URI
+  - key: AudioResponseFormat-bitRate
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.bitRate
+      covers:
+        - gemini|AudioResponseFormat.bitRate
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                bitRate: 1
+  - key: AudioResponseFormat-delivery
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.delivery
+      covers:
+        - gemini|AudioResponseFormat.delivery
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                delivery: INLINE
+  - key: AudioResponseFormat-delivery-INLINE
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.delivery=INLINE
+      covers:
+        - gemini|AudioResponseFormat.delivery=INLINE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                delivery: INLINE
+  - key: AudioResponseFormat-delivery-URI
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.delivery=URI
+      covers:
+        - gemini|AudioResponseFormat.delivery=URI
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                delivery: URI
+  - key: AudioResponseFormat-sampleRate
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.sampleRate
+      covers:
+        - gemini|AudioResponseFormat.sampleRate
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                sampleRate: 1
+  - key: AudioResponseFormat-mimeType
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.mimeType
+      covers:
+        - gemini|AudioResponseFormat.mimeType
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                mimeType: AUDIO_MP3
+  - key: AudioResponseFormat-mimeType-AUDIO-MP3
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.mimeType=AUDIO_MP3
+      covers:
+        - gemini|AudioResponseFormat.mimeType=AUDIO_MP3
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                mimeType: AUDIO_MP3
+  - key: AudioResponseFormat-mimeType-AUDIO-OGG-OPUS
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.mimeType=AUDIO_OGG_OPUS
+      covers:
+        - gemini|AudioResponseFormat.mimeType=AUDIO_OGG_OPUS
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                mimeType: AUDIO_OGG_OPUS
+  - key: AudioResponseFormat-mimeType-AUDIO-L16
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.mimeType=AUDIO_L16
+      covers:
+        - gemini|AudioResponseFormat.mimeType=AUDIO_L16
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                mimeType: AUDIO_L16
+  - key: AudioResponseFormat-mimeType-AUDIO-WAV
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.mimeType=AUDIO_WAV
+      covers:
+        - gemini|AudioResponseFormat.mimeType=AUDIO_WAV
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                mimeType: AUDIO_WAV
+  - key: AudioResponseFormat-mimeType-AUDIO-ALAW
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.mimeType=AUDIO_ALAW
+      covers:
+        - gemini|AudioResponseFormat.mimeType=AUDIO_ALAW
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                mimeType: AUDIO_ALAW
+  - key: AudioResponseFormat-mimeType-AUDIO-MULAW
+    override:
+      title: gemini_generate 字段探测 AudioResponseFormat.mimeType=AUDIO_MULAW
+      covers:
+        - gemini|AudioResponseFormat.mimeType=AUDIO_MULAW
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              audio:
+                mimeType: AUDIO_MULAW
+  - key: TextResponseFormat-mimeType
+    override:
+      title: gemini_generate 字段探测 TextResponseFormat.mimeType
+      covers:
+        - gemini|TextResponseFormat.mimeType
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              text:
+                mimeType: APPLICATION_JSON
+  - key: TextResponseFormat-mimeType-APPLICATION-JSON
+    override:
+      title: gemini_generate 字段探测 TextResponseFormat.mimeType=APPLICATION_JSON
+      covers:
+        - gemini|TextResponseFormat.mimeType=APPLICATION_JSON
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              text:
+                mimeType: APPLICATION_JSON
+  - key: TextResponseFormat-mimeType-TEXT-PLAIN
+    override:
+      title: gemini_generate 字段探测 TextResponseFormat.mimeType=TEXT_PLAIN
+      covers:
+        - gemini|TextResponseFormat.mimeType=TEXT_PLAIN
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseFormat:
+              text:
+                mimeType: TEXT_PLAIN
+  - key: ThinkingConfig-includeThoughts
+    override:
+      title: gemini_generate 字段探测 ThinkingConfig.includeThoughts
+      covers:
+        - gemini|ThinkingConfig.includeThoughts
+      extra:
+        gemini_generate:
+          generationConfig:
+            thinkingConfig:
+              includeThoughts: true
+  - key: ThinkingConfig-thinkingBudget
+    override:
+      title: gemini_generate 字段探测 ThinkingConfig.thinkingBudget
+      covers:
+        - gemini|ThinkingConfig.thinkingBudget
+      extra:
+        gemini_generate:
+          generationConfig:
+            thinkingConfig:
+              thinkingBudget: 1
+  - key: ThinkingConfig-thinkingLevel
+    override:
+      title: gemini_generate 字段探测 ThinkingConfig.thinkingLevel
+      covers:
+        - gemini|ThinkingConfig.thinkingLevel
+      extra:
+        gemini_generate:
+          generationConfig:
+            thinkingConfig:
+              thinkingLevel: MINIMAL
+  - key: ThinkingConfig-thinkingLevel-MINIMAL
+    override:
+      title: gemini_generate 字段探测 ThinkingConfig.thinkingLevel=MINIMAL
+      covers:
+        - gemini|ThinkingConfig.thinkingLevel=MINIMAL
+      extra:
+        gemini_generate:
+          generationConfig:
+            thinkingConfig:
+              thinkingLevel: MINIMAL
+  - key: ThinkingConfig-thinkingLevel-LOW
+    override:
+      title: gemini_generate 字段探测 ThinkingConfig.thinkingLevel=LOW
+      covers:
+        - gemini|ThinkingConfig.thinkingLevel=LOW
+      extra:
+        gemini_generate:
+          generationConfig:
+            thinkingConfig:
+              thinkingLevel: LOW
+  - key: ThinkingConfig-thinkingLevel-MEDIUM
+    override:
+      title: gemini_generate 字段探测 ThinkingConfig.thinkingLevel=MEDIUM
+      covers:
+        - gemini|ThinkingConfig.thinkingLevel=MEDIUM
+      extra:
+        gemini_generate:
+          generationConfig:
+            thinkingConfig:
+              thinkingLevel: MEDIUM
+  - key: ThinkingConfig-thinkingLevel-HIGH
+    override:
+      title: gemini_generate 字段探测 ThinkingConfig.thinkingLevel=HIGH
+      covers:
+        - gemini|ThinkingConfig.thinkingLevel=HIGH
+      extra:
+        gemini_generate:
+          generationConfig:
+            thinkingConfig:
+              thinkingLevel: HIGH
+  - key: ThinkingConfig-thinkingLevel-XHIGH
+    override:
+      title: gemini_generate 字段探测 ThinkingConfig.thinkingLevel=XHIGH
+      covers:
+        - gemini|ThinkingConfig.thinkingLevel=XHIGH
+      extra:
+        gemini_generate:
+          generationConfig:
+            thinkingConfig:
+              thinkingLevel: XHIGH
+  - key: GenerationConfig-frequencyPenalty
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.frequencyPenalty
+      covers:
+        - gemini|GenerationConfig.frequencyPenalty
+      extra:
+        gemini_generate:
+          generationConfig:
+            frequencyPenalty: 0.5
+  - key: GenerationConfig-responseModalities
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.responseModalities
+      covers:
+        - gemini|GenerationConfig.responseModalities
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseModalities:
+              - TEXT
+  - key: GenerationConfig-responseModalities-TEXT
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.responseModalities=TEXT
+      covers:
+        - gemini|GenerationConfig.responseModalities=TEXT
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseModalities:
+              - TEXT
+  - key: GenerationConfig-responseModalities-IMAGE
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.responseModalities=IMAGE
+      covers:
+        - gemini|GenerationConfig.responseModalities=IMAGE
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseModalities:
+              - IMAGE
+  - key: GenerationConfig-responseModalities-AUDIO
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.responseModalities=AUDIO
+      covers:
+        - gemini|GenerationConfig.responseModalities=AUDIO
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseModalities:
+              - AUDIO
+  - key: GenerationConfig-presencePenalty
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.presencePenalty
+      covers:
+        - gemini|GenerationConfig.presencePenalty
+      extra:
+        gemini_generate:
+          generationConfig:
+            presencePenalty: 0.5
+  - key: GenerationConfig-topP
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.topP
+      covers:
+        - gemini|GenerationConfig.topP
+      extra:
+        gemini_generate:
+          generationConfig:
+            topP: 0.5
+  - key: GenerationConfig-stopSequences
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.stopSequences
+      covers:
+        - gemini|GenerationConfig.stopSequences
+      extra:
+        gemini_generate:
+          generationConfig:
+            stopSequences:
+              - gwprobe
+  - key: GenerationConfig-logprobs
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.logprobs
+      covers:
+        - gemini|GenerationConfig.logprobs
+      extra:
+        gemini_generate:
+          generationConfig:
+            logprobs: 1
+            responseLogprobs: true
+  - key: GenerationConfig-responseLogprobs
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.responseLogprobs
+      covers:
+        - gemini|GenerationConfig.responseLogprobs
+      extra:
+        gemini_generate:
+          generationConfig:
+            responseLogprobs: true
+  - key: GenerationConfig-mediaResolution
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.mediaResolution
+      covers:
+        - gemini|GenerationConfig.mediaResolution
+      extra:
+        gemini_generate:
+          generationConfig:
+            mediaResolution: MEDIA_RESOLUTION_LOW
+  - key: GenerationConfig-mediaResolution-MEDIA-RESOLUTION-LOW
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.mediaResolution=MEDIA_RESOLUTION_LOW
+      covers:
+        - gemini|GenerationConfig.mediaResolution=MEDIA_RESOLUTION_LOW
+      extra:
+        gemini_generate:
+          generationConfig:
+            mediaResolution: MEDIA_RESOLUTION_LOW
+  - key: GenerationConfig-mediaResolution-MEDIA-RESOLUTION-MEDIUM
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.mediaResolution=MEDIA_RESOLUTION_MEDIUM
+      covers:
+        - gemini|GenerationConfig.mediaResolution=MEDIA_RESOLUTION_MEDIUM
+      extra:
+        gemini_generate:
+          generationConfig:
+            mediaResolution: MEDIA_RESOLUTION_MEDIUM
+  - key: GenerationConfig-mediaResolution-MEDIA-RESOLUTION-HIGH
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.mediaResolution=MEDIA_RESOLUTION_HIGH
+      covers:
+        - gemini|GenerationConfig.mediaResolution=MEDIA_RESOLUTION_HIGH
+      extra:
+        gemini_generate:
+          generationConfig:
+            mediaResolution: MEDIA_RESOLUTION_HIGH
+  - key: GenerationConfig-enableAffectiveDialog
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.enableAffectiveDialog
+      covers:
+        - gemini|GenerationConfig.enableAffectiveDialog
+      extra:
+        gemini_generate:
+          generationConfig:
+            enableAffectiveDialog: true
+  - key: TranslationConfig-echoTargetLanguage
+    override:
+      title: gemini_generate 字段探测 TranslationConfig.echoTargetLanguage
+      covers:
+        - gemini|TranslationConfig.echoTargetLanguage
+      extra:
+        gemini_generate:
+          generationConfig:
+            translationConfig:
+              echoTargetLanguage: true
+  - key: TranslationConfig-targetLanguageCode
+    override:
+      title: gemini_generate 字段探测 TranslationConfig.targetLanguageCode
+      covers:
+        - gemini|TranslationConfig.targetLanguageCode
+      extra:
+        gemini_generate:
+          generationConfig:
+            translationConfig:
+              targetLanguageCode: gwprobe
+  - key: ImageConfig-aspectRatio
+    override:
+      title: gemini_generate 字段探测 ImageConfig.aspectRatio
+      covers:
+        - gemini|ImageConfig.aspectRatio
+      extra:
+        gemini_generate:
+          generationConfig:
+            imageConfig:
+              aspectRatio: gwprobe
+  - key: ImageConfig-imageSize
+    override:
+      title: gemini_generate 字段探测 ImageConfig.imageSize
+      covers:
+        - gemini|ImageConfig.imageSize
+      extra:
+        gemini_generate:
+          generationConfig:
+            imageConfig:
+              imageSize: gwprobe
+  - key: PrebuiltVoiceConfig-voiceName
+    override:
+      title: gemini_generate 字段探测 PrebuiltVoiceConfig.voiceName
+      covers:
+        - gemini|PrebuiltVoiceConfig.voiceName
+      extra:
+        gemini_generate:
+          generationConfig:
+            speechConfig:
+              multiSpeakerVoiceConfig:
+                speakerVoiceConfigs:
+                  - voiceConfig:
+                      prebuiltVoiceConfig:
+                        voiceName: gwprobe
+  - key: VoiceConfig-voice
+    override:
+      title: gemini_generate 字段探测 VoiceConfig.voice
+      covers:
+        - gemini|VoiceConfig.voice
+      extra:
+        gemini_generate:
+          generationConfig:
+            speechConfig:
+              multiSpeakerVoiceConfig:
+                speakerVoiceConfigs:
+                  - voiceConfig:
+                      voice: gwprobe
+  - key: SpeakerVoiceConfig-speaker
+    override:
+      title: gemini_generate 字段探测 SpeakerVoiceConfig.speaker
+      covers:
+        - gemini|SpeakerVoiceConfig.speaker
+      extra:
+        gemini_generate:
+          generationConfig:
+            speechConfig:
+              multiSpeakerVoiceConfig:
+                speakerVoiceConfigs:
+                  - speaker: gwprobe
+  - key: SpeechConfig-textNormalization
+    override:
+      title: gemini_generate 字段探测 SpeechConfig.textNormalization
+      covers:
+        - gemini|SpeechConfig.textNormalization
+      extra:
+        gemini_generate:
+          generationConfig:
+            speechConfig:
+              textNormalization: AUTO
+  - key: SpeechConfig-textNormalization-AUTO
+    override:
+      title: gemini_generate 字段探测 SpeechConfig.textNormalization=AUTO
+      covers:
+        - gemini|SpeechConfig.textNormalization=AUTO
+      extra:
+        gemini_generate:
+          generationConfig:
+            speechConfig:
+              textNormalization: AUTO
+  - key: SpeechConfig-textNormalization-ENABLED
+    override:
+      title: gemini_generate 字段探测 SpeechConfig.textNormalization=ENABLED
+      covers:
+        - gemini|SpeechConfig.textNormalization=ENABLED
+      extra:
+        gemini_generate:
+          generationConfig:
+            speechConfig:
+              textNormalization: ENABLED
+  - key: SpeechConfig-textNormalization-DISABLED
+    override:
+      title: gemini_generate 字段探测 SpeechConfig.textNormalization=DISABLED
+      covers:
+        - gemini|SpeechConfig.textNormalization=DISABLED
+      extra:
+        gemini_generate:
+          generationConfig:
+            speechConfig:
+              textNormalization: DISABLED
+  - key: SpeechConfig-languageCode
+    override:
+      title: gemini_generate 字段探测 SpeechConfig.languageCode
+      covers:
+        - gemini|SpeechConfig.languageCode
+      extra:
+        gemini_generate:
+          generationConfig:
+            speechConfig:
+              languageCode: gwprobe
+  - key: AudioTranscriptionConfig-customVocabulary
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.customVocabulary
+      covers:
+        - gemini|AudioTranscriptionConfig.customVocabulary
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              customVocabulary:
+                - gwprobe
+  - key: AudioTranscriptionConfig-languageCodes
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.languageCodes
+      covers:
+        - gemini|AudioTranscriptionConfig.languageCodes
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              languageCodes:
+                - gwprobe
+  - key: AudioTranscriptionConfig-diarization
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.diarization
+      covers:
+        - gemini|AudioTranscriptionConfig.diarization
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              diarization: true
+  - key: AudioTranscriptionConfig-sourceText
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.sourceText
+      covers:
+        - gemini|AudioTranscriptionConfig.sourceText
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              sourceText: gwprobe
+  - key: LanguageHints-languageCodes
+    override:
+      title: gemini_generate 字段探测 LanguageHints.languageCodes
+      covers:
+        - gemini|LanguageHints.languageCodes
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              languageHints:
+                languageCodes:
+                  - gwprobe
+  - key: AudioTranscriptionConfig-adaptationPhrases
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.adaptationPhrases
+      covers:
+        - gemini|AudioTranscriptionConfig.adaptationPhrases
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              adaptationPhrases:
+                - gwprobe
+  - key: AudioTranscriptionConfig-wordTimestamp
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.wordTimestamp
+      covers:
+        - gemini|AudioTranscriptionConfig.wordTimestamp
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              wordTimestamp: true
+  - key: AudioTranscriptionConfig-languageAuto
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.languageAuto
+      covers:
+        - gemini|AudioTranscriptionConfig.languageAuto
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              languageAuto: {}
+  - key: AudioTranscriptionConfig-mode
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.mode
+      covers:
+        - gemini|AudioTranscriptionConfig.mode
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              mode: VERBATIM
+  - key: AudioTranscriptionConfig-mode-VERBATIM
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.mode=VERBATIM
+      covers:
+        - gemini|AudioTranscriptionConfig.mode=VERBATIM
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              mode: VERBATIM
+  - key: AudioTranscriptionConfig-mode-SMART
+    override:
+      title: gemini_generate 字段探测 AudioTranscriptionConfig.mode=SMART
+      covers:
+        - gemini|AudioTranscriptionConfig.mode=SMART
+      extra:
+        gemini_generate:
+          generationConfig:
+            audioTranscriptionConfig:
+              mode: SMART
+  - key: GenerationConfig-enableEnhancedCivicAnswers
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.enableEnhancedCivicAnswers
+      covers:
+        - gemini|GenerationConfig.enableEnhancedCivicAnswers
+      extra:
+        gemini_generate:
+          generationConfig:
+            enableEnhancedCivicAnswers: true
+  - key: GenerationConfig-candidateCount
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.candidateCount
+      covers:
+        - gemini|GenerationConfig.candidateCount
+      extra:
+        gemini_generate:
+          generationConfig:
+            candidateCount: 1
+  - key: GenerationConfig-seed
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.seed
+      covers:
+        - gemini|GenerationConfig.seed
+      extra:
+        gemini_generate:
+          generationConfig:
+            seed: 1
+  - key: GenerationConfig-maxOutputTokens
+    override:
+      title: gemini_generate 字段探测 GenerationConfig.maxOutputTokens
+      covers:
+        - gemini|GenerationConfig.maxOutputTokens
+      extra:
+        gemini_generate:
+          generationConfig:
+            maxOutputTokens: 1
+  - key: RetrievalConfig-languageCode
+    override:
+      title: gemini_generate 字段探测 RetrievalConfig.languageCode
+      covers:
+        - gemini|RetrievalConfig.languageCode
+      extra:
+        gemini_generate:
+          toolConfig:
+            retrievalConfig:
+              languageCode: gwprobe
+  - key: LatLng-latitude
+    override:
+      title: gemini_generate 字段探测 LatLng.latitude
+      covers:
+        - gemini|LatLng.latitude
+      extra:
+        gemini_generate:
+          toolConfig:
+            retrievalConfig:
+              latLng:
+                latitude: 0.5
+  - key: LatLng-longitude
+    override:
+      title: gemini_generate 字段探测 LatLng.longitude
+      covers:
+        - gemini|LatLng.longitude
+      extra:
+        gemini_generate:
+          toolConfig:
+            retrievalConfig:
+              latLng:
+                longitude: 0.5
+  - key: ToolConfig-includeServerSideToolInvocations
+    override:
+      title: gemini_generate 字段探测 ToolConfig.includeServerSideToolInvocations
+      covers:
+        - gemini|ToolConfig.includeServerSideToolInvocations
+      extra:
+        gemini_generate:
+          toolConfig:
+            includeServerSideToolInvocations: true
+  - key: FunctionCallingConfig-allowedFunctionNames
+    override:
+      title: gemini_generate 字段探测 FunctionCallingConfig.allowedFunctionNames
+      covers:
+        - gemini|FunctionCallingConfig.allowedFunctionNames
+      extra:
+        gemini_generate:
+          toolConfig:
+            functionCallingConfig:
+              allowedFunctionNames:
+                - lookup
+              mode: ANY
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionCallingConfig-mode
+    override:
+      title: gemini_generate 字段探测 FunctionCallingConfig.mode
+      covers:
+        - gemini|FunctionCallingConfig.mode
+      extra:
+        gemini_generate:
+          toolConfig:
+            functionCallingConfig:
+              mode: AUTO
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionCallingConfig-mode-AUTO
+    override:
+      title: gemini_generate 字段探测 FunctionCallingConfig.mode=AUTO
+      covers:
+        - gemini|FunctionCallingConfig.mode=AUTO
+      extra:
+        gemini_generate:
+          toolConfig:
+            functionCallingConfig:
+              mode: AUTO
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionCallingConfig-mode-ANY
+    override:
+      title: gemini_generate 字段探测 FunctionCallingConfig.mode=ANY
+      covers:
+        - gemini|FunctionCallingConfig.mode=ANY
+      extra:
+        gemini_generate:
+          toolConfig:
+            functionCallingConfig:
+              mode: ANY
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionCallingConfig-mode-NONE
+    override:
+      title: gemini_generate 字段探测 FunctionCallingConfig.mode=NONE
+      covers:
+        - gemini|FunctionCallingConfig.mode=NONE
+      extra:
+        gemini_generate:
+          toolConfig:
+            functionCallingConfig:
+              mode: NONE
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.
+  - key: FunctionCallingConfig-mode-VALIDATED
+    override:
+      title: gemini_generate 字段探测 FunctionCallingConfig.mode=VALIDATED
+      covers:
+        - gemini|FunctionCallingConfig.mode=VALIDATED
+      extra:
+        gemini_generate:
+          toolConfig:
+            functionCallingConfig:
+              mode: VALIDATED
+          tools:
+            - functionDeclarations:
+                - name: lookup
+                  description: Look up a demonstration value.

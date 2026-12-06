@@ -1,0 +1,18 @@
+id: P16-penalties-and-seed-valid
+group: P 特殊逻辑
+title: presence_penalty / frequency_penalty / seed 合法参数受理
+description: >
+  发送合法范围内的 presence_penalty=0.5、frequency_penalty=0.5 与 seed=42（OpenAI Chat 与 Gemini 原生字段），检验网关是否正常受理而不误删或报错。
+protocols: [openai_chat, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: zero
+mock_script: text_only
+request:
+  max_tokens: 32
+  presence_penalty: 0.5
+  frequency_penalty: 0.5
+  seed: 42
+  messages:
+    - role: user
+      content: "Reply with OK."
+expect: { ok: true }

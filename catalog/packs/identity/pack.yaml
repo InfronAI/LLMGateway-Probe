@@ -1,0 +1,3 @@
+name: identity
+vendor: generic
+description: 来源识别：错误措辞、端点存在性、响应头与 id 形状。回答"这到底是谁家的服务"。

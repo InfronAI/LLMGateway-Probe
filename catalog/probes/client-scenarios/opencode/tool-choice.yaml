@@ -1,0 +1,29 @@
+id: K-OC5-tool-choice-${key}
+group: K Agent 接入
+title: opencode / pi：tool_choice ${key}
+description: ${desc}
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: single_tool_call
+request:
+  max_tokens: 1500
+  tool_choice: ${tc}
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+expect_first: { ok: true, tool_calls_min: 1 }
+expand:
+  - { key: omitted, vars: { tc: auto, desc: "完全不发 tool_choice：vLLM 在没有 --enable-auto-tool-choice 时不会解析工具调用，opencode#60202 就是因为 openai-compatible 省略了 auto。" }, override: { request: { tool_choice: null } } }
+  - { key: auto, vars: { tc: auto, desc: "tool_choice:auto。" } }
+  - { key: required, vars: { tc: required, desc: "tool_choice:required（llama.cpp / vLLM 用语法约束强制；有的后端不支持）。" } }
+  - { key: none, vars: { tc: none, desc: "tool_choice:none，带着工具但不允许调用：期望没有工具调用。" }, override: { expect_first: { tool_calls_min: null, tool_calls_max: 0 } } }

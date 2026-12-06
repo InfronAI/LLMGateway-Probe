@@ -1,0 +1,16 @@
+id: CAP-oai-predicted-outputs
+group: CAP
+title: Predicted Outputs：usage 里出现 accepted_prediction_tokens
+capability: openai.predicted_outputs
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [openai_chat]
+mock_script: text_only
+request:
+  messages:
+    - { role: user, content: "Repeat exactly this text and nothing else: The quick brown fox jumps over the lazy dog." }
+  max_tokens: 64
+extra:
+  openai_chat: { prediction: { type: content, content: "The quick brown fox jumps over the lazy dog." } }
+expect: { ok: true, body_has: [usage.completion_tokens_details.accepted_prediction_tokens] }

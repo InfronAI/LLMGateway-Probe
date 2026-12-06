@@ -1,0 +1,17 @@
+id: EP-oai-conversations
+group: EP
+title: 只读查询缺失的 Conversation 对象
+capability: openai.conversations
+description: 向 GET /v1/conversations/{conversation_id} 查询不存在的对象。记录读取路径及错误信封，仅用于判断读取端点的行为。
+cost: zero
+scope: platform
+oracle: [shape]
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1/conversations/conv_gwprobe_missing
+signals:
+  - { id: ep.oai-conversations.status, from: status }

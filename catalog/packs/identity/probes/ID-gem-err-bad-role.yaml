@@ -1,0 +1,15 @@
+id: ID-gem-err-bad-role
+group: ID
+title: Gemini：contents 里出现非法 role
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  gemini_generate:
+    contents: [{ role: wizard, parts: [{ text: hi }] }]
+expect: { ok: false, status: [400, 422] }

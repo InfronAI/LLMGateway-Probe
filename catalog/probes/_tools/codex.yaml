@@ -1,0 +1,54 @@
+# Codex CLI 的函数工具（统一执行 exec_command / write_stdin、update_plan、view_image）。
+# apply_patch（自由文本 + Lark 语法）与托管 web_search 不是函数工具，在探针里用 raw_tools 追加。
+tools:
+  - name: exec_command
+    description: Runs a command in a PTY, returning output or a session ID for ongoing interaction.
+    parameters:
+      type: object
+      properties:
+        cmd: { type: string, description: Shell command to execute. }
+        workdir: { type: string }
+        tty: { type: boolean }
+        yield_time_ms: { type: number }
+        max_output_tokens: { type: number }
+        shell: { type: string }
+        login: { type: boolean }
+      required: [cmd]
+      additionalProperties: false
+  - name: write_stdin
+    description: Writes characters to an existing unified exec session and returns recent output.
+    parameters:
+      type: object
+      properties:
+        session_id: { type: number }
+        chars: { type: string }
+        yield_time_ms: { type: number }
+        max_output_tokens: { type: number }
+      required: [session_id]
+      additionalProperties: false
+  - name: update_plan
+    description: Updates the task plan. Provide an optional explanation and a list of plan items, each with a step and status.
+    parameters:
+      type: object
+      properties:
+        explanation: { type: string }
+        plan:
+          type: array
+          items:
+            type: object
+            properties:
+              step: { type: string }
+              status: { type: string, enum: [pending, in_progress, completed] }
+            required: [step, status]
+            additionalProperties: false
+      required: [plan]
+      additionalProperties: false
+  - name: view_image
+    description: View a local image from the filesystem.
+    parameters:
+      type: object
+      properties:
+        path: { type: string }
+        detail: { type: string, enum: [high, original] }
+      required: [path]
+      additionalProperties: false

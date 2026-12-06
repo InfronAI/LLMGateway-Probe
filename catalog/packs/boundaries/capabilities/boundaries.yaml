@@ -1,0 +1,19 @@
+# 通用边界：每一项都是"某个请求规模的最大被接受值"。具体数字因来源而异——这正是它们能区分来源的原因。
+capabilities:
+  - { id: boundary.images.count, vendor: generic, title: 一次请求的图片张数上限, surface: messages }
+  - { id: boundary.images.max_edge, vendor: generic, title: 单张图片最大边长, surface: messages }
+  - { id: boundary.images.max_bytes, vendor: generic, title: 单张图片最大字节数, surface: messages }
+  - { id: boundary.pdf.max_pages, vendor: generic, title: PDF 最大页数, surface: messages }
+  - { id: boundary.tools.count, vendor: generic, title: 工具个数上限, surface: tools }
+  - { id: boundary.tools.name_length, vendor: generic, title: 工具名长度上限, surface: tools }
+  - { id: boundary.tools.description_length, vendor: generic, title: 工具描述长度上限, surface: tools }
+  - { id: boundary.tools.schema_enum_size, vendor: generic, title: 工具参数 schema 的 enum 项数上限, surface: tools }
+  - { id: boundary.stop.count, vendor: generic, title: stop 序列个数上限, surface: sampling }
+  - { id: boundary.messages.count, vendor: generic, title: 消息条数上限, surface: messages }
+  - { id: boundary.schema.enum_size, vendor: generic, title: json_schema enum 项数上限, surface: structured_output }
+  - { id: boundary.schema.enum_chars, vendor: generic, title: json_schema enum 总字符数上限, surface: structured_output }
+  - { id: boundary.schema.properties, vendor: generic, title: json_schema 属性个数上限, surface: structured_output }
+  - { id: boundary.schema.depth, vendor: generic, title: json_schema 嵌套深度上限, surface: structured_output }
+  - { id: boundary.schema.anyof_branches, vendor: generic, title: json_schema anyOf 分支数上限, surface: structured_output }
+  - { id: boundary.max_tokens.ceiling, vendor: generic, title: max_tokens 上限（错误消息里常带模型上限）, surface: sampling }
+  - { id: boundary.sampling.temperature, vendor: generic, title: temperature 上限, surface: sampling }

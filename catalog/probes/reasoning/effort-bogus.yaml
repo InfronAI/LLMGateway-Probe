@@ -1,0 +1,21 @@
+id: R3-effort-bogus
+group: R 推理控制
+title: 非法的 effort 取值应被拒（应失败探针）
+description: >
+  OpenAI / Anthropic / Gemini 对非法枚举都返回 400。DeepSeek 一类的 Rust 后端返回 422（记 S4）；
+  返回 200 说明网关静默丢弃了这个参数。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [should_fail, baseline_diff]
+cost: zero
+mock_script: reasoning_aware
+request:
+  max_tokens: 64
+  messages:
+    - role: user
+      content: "hi"
+extra:
+  openai_chat: { reasoning_effort: bogus }
+  anthropic_messages: { thinking: { type: adaptive }, output_config: { effort: bogus } }
+  openai_responses: { reasoning: { effort: bogus } }
+  gemini_generate: { generationConfig: { thinkingConfig: { thinkingLevel: bogus } } }
+expect: { ok: false }

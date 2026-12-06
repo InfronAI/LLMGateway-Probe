@@ -1,0 +1,48 @@
+id: K-CX7-parallel-tools
+group: K Agent 接入
+title: Codex CLI：并行多工具调用与逆序回填（Responses 无状态）
+description: >
+  模拟 Codex CLI 在 OpenAI Responses（stream + store=false + parallel_tool_calls=true）下单轮并行发起两次工具调用，
+  并按 call_id 逆序回填 function_call_output，检验并行 ID 配对与无状态重放兼容性。
+protocols: [openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: parallel_then_summary
+request:
+  max_tokens: 4000
+  stream: true
+  responses_typed: true
+  parallel_tool_calls: true
+  tool_choice: auto
+  reasoning: { effort: medium, summary: true }
+  messages:
+    - role: developer
+      content: "Use parallel tool calls when querying independent cities."
+    - role: user
+      content: "Call get_weather once each for Paris and Tokyo in a single parallel turn. Then give each city's temperature_c in the form City: temperature."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+extra:
+  openai_responses:
+    store: false
+    include: ["reasoning.encrypted_content"]
+headers:
+  openai_responses:
+    originator: codex_cli_rs
+agent:
+  max_turns: 4
+  reverse_results: true
+  sim:
+    get_weather: { builtin: weather }
+expect_first: { ok: true, tool_calls_min: 2 }
+expect:
+  ok: true
+  agent_done: true
+  text_matches: ['Paris\s*:\s*24\b', 'Tokyo\s*:\s*21\b']

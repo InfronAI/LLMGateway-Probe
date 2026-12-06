@@ -1,0 +1,33 @@
+id: K-OC4-reasoning-replay-${key}
+group: K Agent 接入
+title: opencode / pi：工具循环里推理内容的回放方式 ${key}
+description: ${desc}
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: thinking_tool
+request:
+  max_tokens: 3000
+  reasoning: { effort: low }
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+agent:
+  max_turns: 4
+  reasoning_replay: ${mode}
+  sim: { get_weather: { builtin: weather } }
+expect: { ok: true, agent_done: true }
+expand:
+  - { key: real, vars: { mode: real, desc: "原样回放上一轮的 reasoning_content（DeepSeek 思考模式在工具循环里要求回传）。" } }
+  - { key: empty, vars: { mode: empty, desc: "回放空字符串（opencode 的 requireReasoning / pi 的 requiresReasoningContentOnAssistantMessages：对要求带字段的后端补一个空值）。" } }
+  - { key: omit, vars: { mode: omit, desc: "完全不回放推理内容。DeepSeek 一类后端会返回 400 'reasoning_content must be passed back'；严格的 OpenAI 兼容端点则相反，会拒绝多出来的字段。" } }
+  - { key: as-text, vars: { mode: as_text, desc: "把推理内容改写成 <thinking>…</thinking> 文本放进 content（pi 的 requiresThinkingAsText）。" } }

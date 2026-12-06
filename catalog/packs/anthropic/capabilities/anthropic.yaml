@@ -1,0 +1,670 @@
+# 能力清单：来自 research_notes/评测完整性与边界调研/anthropic_cross_cloud.md（2026-11 的官方文档/SDK 调研）。
+# 这些是"文档声称"，不是实测：status/availability/since 都可能过时。
+# 补充或修正 = 直接改本文件；新增一项只需要一个条目，不需要碰任何代码。
+capabilities:
+  - id: anthropic.messages
+    title: Messages API (create, non-stream + SSE stream)
+    vendor: anthropic
+    surface: messages
+    since: 2023 (Claude 2.1+ / Messages API 2023-11); current anthropic-version 2026-10-21
+    status: ga
+    beta_header: null
+    request_fields:
+      - model
+      - max_tokens
+      - messages
+      - system
+      - stream
+      - stop_sequences
+      - temperature
+      - top_p
+      - top_k
+      - metadata.user_id
+      - tools
+      - tool_choice
+      - thinking
+      - output_config
+      - cache_control
+      - service_tier
+      - inference_geo
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/api/overview
+    notes: Bedrock runtime = InvokeModel body with anthropic_version 'bedrock-2023-05-31' and model in URL; Vertex = :rawPredict body with anthropic_version 'vertex-2023-10-16' or '2026-10-21', model in URL; mantle/Foundry/1P take model in body. metadata.user_id, stop_sequences, top_k, service_tier field-level support per surface NOT verified (training-memory only).
+  - id: anthropic.thinking.adaptive
+    title: Adaptive thinking (thinking.type=adaptive) + effort
+    vendor: anthropic
+    surface: messages
+    since: Opus 4.6 (2026-02-05); default-on from Claude 5 family
+    status: ga
+    beta_header: null
+    request_fields:
+      - thinking.type=adaptive
+      - thinking.display
+      - output_config.effort
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/thinking
+    notes: "effort values low|medium|high|xhigh|max. xhigh added Opus 4.7 (2026-04-16). Models<=4.5 reject: 'adaptive thinking is not supported on this model'."
+  - id: anthropic.thinking.extended
+    title: Extended thinking (thinking.type=enabled + budget_tokens)
+    vendor: anthropic
+    surface: messages
+    since: Claude 3.7 Sonnet (2025-02); removed for 4.7+ and Claude 5 family
+    status: deprecated
+    beta_header: null
+    request_fields:
+      - thinking.type=enabled
+      - thinking.budget_tokens
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/api/errors
+    notes: "Deprecated on Opus 4.6 and Sonnet 4.6; 400 on 4.7+ with: '\"thinking.type.enabled\" is not supported for this model. Use \"thinking.type.adaptive\" and \"output_config.effort\" to control thinking behavior.' Still works on <=4.5 and Mythos Preview."
+  - id: anthropic.thinking.disabled_and_between_tools
+    title: thinking.type=disabled / between_tools
+    vendor: anthropic
+    surface: messages
+    since: "between_tools: Sonnet 5.5 (2026-09-28)"
+    status: ga
+    beta_header: null
+    request_fields:
+      - thinking.type=disabled
+      - thinking.type=between_tools
+    availability:
+      anthropic_1p: ga
+      bedrock: unknown
+      vertex: unknown
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/api/errors
+    notes: Per-model 400 rules, exact strings in fingerprints. Cloud surfaces are said to run the same validation but this was not documented per surface.
+  - id: anthropic.thinking.interleaved
+    title: Interleaved thinking (think between tool calls)
+    vendor: anthropic
+    surface: messages
+    since: 2025-05-22 (Claude 4)
+    status: ga
+    beta_header: interleaved-thinking-2025-05-14
+    request_fields:
+      - thinking
+      - tools
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/release-notes/api
+    notes: Automatic with adaptive thinking; header only relevant to legacy extended-thinking models.
+  - id: anthropic.thinking.display
+    title: Thinking display control (summarized/omitted/updates)
+    vendor: anthropic
+    surface: messages
+    since: 2026-09-01 (thinking-display-updates-2026-08-18) for 'updates'
+    status: beta
+    beta_header: thinking-display-updates-2026-08-18
+    request_fields:
+      - thinking.display
+    availability:
+      anthropic_1p: beta
+      bedrock: unknown
+      vertex: unknown
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/build-with-claude/thinking
+    notes: summarized/omitted are GA values; header->'updates' link is inferred from release-note date, not stated. display invalid with disabled/between_tools.
+  - id: anthropic.thinking.block_binding
+    title: Preserved thinking / prefix check / block_binding
+    vendor: anthropic
+    surface: messages
+    since: 2026-09-14 (thinking-binding-controls-2026-08-01)
+    status: beta
+    beta_header: thinking-binding-controls-2026-08-01
+    request_fields:
+      - thinking.block_binding.prefix_mismatch_behavior
+      - response.input_transformations
+    availability:
+      anthropic_1p: beta
+      bedrock: unknown
+      vertex: unknown
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/api/errors
+    notes: "Without header, sending block_binding -> 400 'block_binding: Extra inputs are not permitted'. Signatures are bound to the conversation prefix (fake/edited signatures fail)."
+  - id: anthropic.prompt_caching
+    title: Prompt caching (5m default, 1h ttl), explicit breakpoints
+    vendor: anthropic
+    surface: messages
+    since: 2024-08 beta; 1h GA without header 2025-08
+    status: ga
+    beta_header: null
+    request_fields:
+      - system[].cache_control
+      - messages[].content[].cache_control
+      - tools[].cache_control
+      - cache_control.ttl
+      - usage.cache_creation.ephemeral_5m_input_tokens
+      - usage.cache_creation.ephemeral_1h_input_tokens
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+    notes: Max 4 breakpoints; min cacheable tokens per model (see limits); below min = silently uncached (usage fields 0), no error.
+  - id: anthropic.prompt_caching.automatic
+    title: Automatic caching (top-level cache_control)
+    vendor: anthropic
+    surface: messages
+    since: 2026 (exact date not captured)
+    status: ga
+    beta_header: null
+    request_fields:
+      - cache_control
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+    notes: "Bedrock runtime: top-level cache_control returns 400 (docs say 'Automatic caching is not available on Amazon Bedrock (bedrock-runtime)'; mantle not stated separately: listed in 'not supported' for bedrock-runtime page only -> mantle availability unknown). Vertex/Foundry availability inferred from the 'stable on every platform' line."
+  - id: anthropic.cache_diagnostics
+    title: Cache diagnostics
+    vendor: anthropic
+    surface: messages
+    since: 2026-04-07 beta; GA 2026-09-23
+    status: ga
+    beta_header: cache-diagnosis-2026-04-07
+    request_fields:
+      - unknown
+    availability:
+      anthropic_1p: ga
+      bedrock: unknown
+      vertex: unknown
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/release-notes/api
+    notes: Beta header retired at GA.
+  - id: anthropic.vision.images
+    title: Image input (base64, url, file_id)
+    vendor: anthropic
+    surface: messages
+    since: Claude 3 (2024-03)
+    status: ga
+    beta_header: null
+    request_fields:
+      - messages[].content[].type=image
+      - source.type=base64|url|file
+      - image.oversized_image=error
+      - image.transformations
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/vision
+    notes: "Bedrock + Vertex(Google managed): base64 ONLY; no url/file sources. URL image/PDF sources added on 1P (date not captured). file_id needs Files API (Foundry: only Hosted-on-Anthropic). JPEG/PNG/GIF/WebP; GIF = first frame."
+  - id: anthropic.pdf
+    title: PDF support (document blocks)
+    vendor: anthropic
+    surface: messages
+    since: 2024-10/11 (Sonnet 3.5)
+    status: ga
+    beta_header: null
+    request_fields:
+      - content[].type=document
+      - source.type=base64|url|file|text|content
+      - media_type=application/pdf
+      - citations.enabled
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/pdf-support
+    notes: "Bedrock: base64 only, supported on Converse AND InvokeModel. Vertex Google managed: base64 only. Foundry: file_id sources need Hosted-on-Anthropic deployment. Count_tokens: base64 only."
+  - id: anthropic.citations
+    title: Citations (document / search_result / web citations)
+    vendor: anthropic
+    surface: messages
+    since: 2025-01 (training-memory date); release-notes entry exists
+    status: ga
+    beta_header: null
+    request_fields:
+      - document.citations.enabled
+      - content[].type=search_result
+      - citations_delta (stream)
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/citations
+    notes: "search_result blocks: beta header search-results-2025-06-09 -> GA 2025-08-08 on Claude API and Vertex."
+  - id: anthropic.files_api
+    title: Files API
+    vendor: anthropic
+    surface: files
+    since: 2025-05 beta (files-api-2025-04-14); GA 2026-08-19
+    status: ga
+    beta_header: files-api-2025-04-14
+    request_fields:
+      - POST /v1/files
+      - GET /v1/files
+      - source.type=file
+      - file_id
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: no
+      azure_foundry: beta
+    source: https://platform.claude.com/docs/en/build-with-claude/files
+    notes: "Foundry: supported only for deployments Hosted on Anthropic; 400 'by design' on Hosted-on-Azure. Platform on AWS: yes."
+  - id: anthropic.models_api
+    title: Models API (GET /v1/models, capabilities object)
+    vendor: anthropic
+    surface: models
+    since: "2024"
+    status: ga
+    beta_header: null
+    request_fields:
+      - GET /v1/models
+      - GET /v1/models/{id}
+      - response.max_input_tokens
+      - response.max_tokens
+      - response.capabilities
+      - response.line
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: no
+      azure_foundry: no
+    source: https://platform.claude.com/docs/en/models/overview
+    notes: Per-model capabilities include thinking.types.disabled.supported, thinking.types.between_tools.supported, server_tools.*, code_execution.supported. Platform on AWS exposes Models API (header requirement page).
+  - id: anthropic.count_tokens
+    title: Token counting endpoint
+    vendor: anthropic
+    surface: count_tokens
+    since: 2024-11
+    status: ga
+    beta_header: null
+    request_fields:
+      - POST /v1/messages/count_tokens
+      - model
+      - system
+      - messages
+      - tools
+      - thinking
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/token-counting
+    notes: Feature page metadata lists stable on all surfaces; the concrete wire route on Bedrock (e.g. CountTokens op) / Vertex was not captured -> verify by probing.
+  - id: anthropic.batches
+    title: Message Batches API
+    vendor: anthropic
+    surface: batches
+    since: 2024-10
+    status: ga
+    beta_header: null
+    request_fields:
+      - POST /v1/messages/batches
+      - requests[].custom_id
+      - requests[].params
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: no
+      azure_foundry: no
+    source: https://platform.claude.com/docs/en/build-with-claude/batch-processing
+    notes: "Supported platforms listed: Claude API, Platform on AWS, Anthropic-managed Google Cloud. Bedrock has its own separate batch inference (not Anthropic-shaped)."
+  - id: anthropic.tools.custom_and_strict
+    title: Custom tools, strict tool use, tool_choice
+    vendor: anthropic
+    surface: messages
+    since: 2024-04 tools GA; strict 2025-11-14 beta -> stable
+    status: ga
+    beta_header: structured-outputs-2025-11-13 (legacy; now not required)
+    request_fields:
+      - tools[].name
+      - tools[].input_schema
+      - tools[].strict
+      - tools[].input_examples
+      - tool_choice.type=auto|any|tool|none
+      - tool_choice.disable_parallel_tool_use
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    notes: tool_choice any/tool -> 400 on Fable 5.x/Mythos 5.x/Opus 5.5/Sonnet 5.5. disable_parallel_tool_use not seen in fetched docs (training-memory).
+  - id: anthropic.structured_outputs
+    title: JSON outputs (output_config.format json_schema)
+    vendor: anthropic
+    surface: messages
+    since: 2025-11-14 beta; stable 2026
+    status: ga
+    beta_header: null
+    request_fields:
+      - output_config.format.type=json_schema
+      - output_config.format.schema
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    notes: Older field name output_format (beta era) is training-memory; current docs use output_config.format.
+  - id: anthropic.tool.web_search
+    title: Web search server tool
+    vendor: anthropic
+    surface: messages
+    since: 2025-05 (web_search_20250305); web_search_20260318 (2026-06-11)
+    status: ga
+    beta_header: null
+    request_fields:
+      - tools[].type=web_search_20250305|web_search_20260318
+      - usage.server_tool_use.web_search_requests
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed
+    notes: Vertex Google-managed lists web search as supported; Foundry supports only web_search_20250305 (and only web_fetch_20250910) when Hosted on Azure; Bedrock explicitly unsupported. No beta header since Sonnet 4.6 (2026-02-17).
+  - id: anthropic.tool.web_fetch
+    title: Web fetch server tool
+    vendor: anthropic
+    surface: messages
+    since: 2025-09 beta; web_fetch_20250910; web_fetch_20260318
+    status: ga
+    beta_header: null
+    request_fields:
+      - tools[].type=web_fetch_20250910|web_fetch_20260318
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: no
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry
+    notes: "Foundry Hosted-on-Azure: only basic version web_fetch_20250910."
+  - id: anthropic.tool.code_execution
+    title: Code execution server tool (+container)
+    vendor: anthropic
+    surface: messages
+    since: 2025-05-22 beta; code_execution_20260120; code_execution_20260521 (2026-06-11)
+    status: ga
+    beta_header: null
+    request_fields:
+      - tools[].type=code_execution_20260120|code_execution_20260521
+      - container
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: no
+      azure_foundry: beta
+    source: https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry
+    notes: "Foundry: only when Hosted on Anthropic; 400 on Hosted-on-Azure. 'Free when used with web search or web fetch' since 2026-02-17."
+  - id: anthropic.tool.computer_use
+    title: Computer use / browser use (tool and toolset)
+    vendor: anthropic
+    surface: messages
+    since: 2024-10 beta; computer_20250124 (2025-02-24); computer_20251124; computer_toolset_20260801 GA (2026-08-19)
+    status: ga
+    beta_header: computer-use-2025-11-24 (computer_20251124); computer-use-2025-01-24 (computer_20250124); none for computer_toolset_20260801
+    request_fields:
+      - tools[].type=computer_20250124|computer_20251124|computer_toolset_20260801|browser_toolset_20260801
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/api/errors
+    notes: "Fable 5.2/Mythos 5.2/Opus 5.5/Sonnet 5.5/Haiku 5.5 reject computer_20251124 on 1P, accept it ONLY on Bedrock (with computer-use-2025-11-24 in anthropic_beta body array for InvokeModel). Bedrock: toolsets via InvokeModel for listed models, no beta needed."
+  - id: anthropic.tool.bash_text_editor_memory
+    title: Bash, text editor, memory tools (client-executed, Anthropic-schema)
+    vendor: anthropic
+    surface: messages
+    since: bash/text editor 2024-10..2025; memory 2025-09-29 beta
+    status: ga
+    beta_header: null
+    request_fields:
+      - tools[].type=bash_*|text_editor_*|memory_*
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy
+    notes: Bedrock/Vertex pages explicitly list Bash, Memory, Text editor as supported. Exact date-suffix type strings not verified this session.
+  - id: anthropic.tool.tool_search_and_ptc
+    title: Tool search tool, programmatic tool calling (allowed_callers), defer_loading
+    vendor: anthropic
+    surface: messages
+    since: 2025-11-24 beta (Opus 4.5); PTC/web search no header from 2026-02-17
+    status: ga
+    beta_header: null
+    request_fields:
+      - tools[].type=tool_search_*
+      - tools[].defer_loading
+      - tools[].allowed_callers
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: no
+      azure_foundry: beta
+    source: https://platform.claude.com/docs/en/release-notes/api
+    notes: PTC explicitly unsupported on Bedrock, Vertex(Google managed), Foundry Hosted-on-Azure. Tool search availability on cloud surfaces NOT stated -> unknown, probe.
+  - id: anthropic.mcp_connector
+    title: MCP connector (remote MCP servers)
+    vendor: anthropic
+    surface: messages
+    since: 2025-05 beta (mcp-client-2025-04-04, training-memory); mcp-client-2026-09-15 (2026-09-22)
+    status: beta
+    beta_header: mcp-client-2026-09-15
+    request_fields:
+      - mcp_servers
+      - tools[].type=mcp_toolset
+    availability:
+      anthropic_1p: beta
+      bedrock: no
+      vertex: no
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
+    notes: count_tokens rejects MCP connector requests. Foundry status not stated.
+    semantic_blocked: needs a reachable remote MCP server to exercise (the declaration alone proves nothing)
+  - id: anthropic.skills
+    title: Agent Skills (+ container, requires code execution)
+    vendor: anthropic
+    surface: other
+    since: 2025-10-16 (skills-2025-10-02); GA 2026-08-19
+    status: ga
+    beta_header: skills-2025-10-02
+    request_fields:
+      - container.skills
+      - POST /v1/skills
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: no
+      azure_foundry: beta
+    source: https://platform.claude.com/docs/en/release-notes/api
+    notes: Foundry only when Hosted on Anthropic.
+  - id: anthropic.context_management
+    title: Context editing (clear_tool_uses / clear_thinking_20251015) and compaction
+    vendor: anthropic
+    surface: messages
+    since: 2025-09-29 beta (context-management-2025-06-27); clear_thinking_20251015; compaction 2026-09-14
+    status: beta
+    beta_header: context-management-2025-06-27; compact-2026-09-04
+    request_fields:
+      - context_management.edits
+      - compaction
+    availability:
+      anthropic_1p: beta
+      bedrock: unknown
+      vertex: unknown
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/api/beta-headers
+    notes: Anthropic-managed GCP lists Context editing as (Beta). Cloud availability of context editing was not captured.
+  - id: anthropic.context_1m
+    title: 1M-token context window
+    vendor: anthropic
+    surface: messages
+    since: 2025-08 beta (context-1m-2025-08-07, Sonnet 4/4.5); default for Opus 4.6+/Sonnet 4.6+/all 5.x
+    status: ga
+    beta_header: context-1m-2025-08-07 (retired 2026-04-30; no effect now)
+    request_fields:
+      - model
+    availability:
+      anthropic_1p: ga
+      bedrock: ga
+      vertex: ga
+      azure_foundry: ga
+    source: https://platform.claude.com/docs/en/models/overview
+    notes: Per-surface model list differs; see limits.context_window. Sonnet 4.5/Opus 4.5/Haiku 4.5 stay 200K everywhere.
+  - id: anthropic.fine_grained_tool_streaming
+    title: Fine-grained tool streaming
+    vendor: anthropic
+    surface: messages
+    since: 2025-06-11 (header date 2025-05-14)
+    status: ga
+    beta_header: fine-grained-tool-streaming-2025-05-14
+    request_fields:
+      - tools[].eager_input_streaming (training-memory)
+    availability:
+      anthropic_1p: ga
+      bedrock: unknown
+      vertex: unknown
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming
+    notes: Now in the features overview as GA; current opt-in field name not captured.
+  - id: anthropic.service_tier_priority
+    title: Service tiers / Priority Tier
+    vendor: anthropic
+    surface: messages
+    since: "2025"
+    status: ga
+    beta_header: null
+    request_fields:
+      - service_tier
+      - usage.service_tier
+    availability:
+      anthropic_1p: ga
+      bedrock: unknown
+      vertex: unknown
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/api/service-tiers
+    notes: anthropic-priority-* response headers exist for Priority Tier on 1P.
+  - id: anthropic.data_residency
+    title: inference_geo data residency
+    vendor: anthropic
+    surface: messages
+    since: 2026-02-05
+    status: ga
+    beta_header: null
+    request_fields:
+      - inference_geo
+    availability:
+      anthropic_1p: ga
+      bedrock: unknown
+      vertex: unknown
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/manage-claude/data-residency
+    notes: "Platform on AWS: set inference_geo per request. Rate limits shared across geos. Cloud partners use regional endpoints instead (Bedrock prefixes, Vertex 'us'/'eu')."
+  - id: anthropic.fast_mode
+    title: Fast mode (speed:fast)
+    vendor: anthropic
+    surface: messages
+    since: 2026-02 (fast-mode-2026-02-01)
+    status: beta
+    beta_header: fast-mode-2026-02-01 (not needed for Opus 5.5+)
+    request_fields:
+      - speed
+    availability:
+      anthropic_1p: beta
+      bedrock: no
+      vertex: ga
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed
+    notes: Opus 4.8 fast mode deprecated, removal 2026-11-30; Not on Platform on AWS. Bedrock not listed.
+  - id: anthropic.mid_conversation_system
+    title: Mid-conversation system messages / tool changes / system clear
+    vendor: anthropic
+    surface: messages
+    since: 2026-07-24 (mid-conversation-tool-changes-2026-07-01), 2026-09-01 (output-config, system-clear-at)
+    status: beta
+    beta_header: mid-conversation-tool-changes-2026-07-01; mid-conversation-output-config-2026-07-01; mid-conversation-system-clear-at-2026-08-21; inline-tools-2026-09-15
+    request_fields:
+      - messages[].role=system
+      - messages[].output_config.effort
+    availability:
+      anthropic_1p: beta
+      bedrock: beta
+      vertex: unknown
+      azure_foundry: unknown
+    source: https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy
+    notes: "Bedrock InvokeModel only (not Converse), not Sonnet 5. Without beta: 400 'messages.N.output_config: Extra inputs are not permitted'."
+  - id: anthropic.refusal_and_fallback
+    title: Classifier refusals (stop_reason=refusal) and server-side fallback (fallbacks)
+    vendor: anthropic
+    surface: messages
+    since: refusal stop_reason 2025; fallbacks 2026-07-24
+    status: beta
+    beta_header: server-side-fallback-2026-07-01
+    request_fields:
+      - fallbacks
+      - stop_reason=refusal
+      - stop_details.category
+    availability:
+      anthropic_1p: beta
+      bedrock: no
+      vertex: no
+      azure_foundry: no
+    source: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
+    notes: Refusals returned as HTTP 200. Refusals not billed when no output generated (2026-06-02).
+    semantic_blocked: needs a prompt that reliably triggers the safety classifier; not something to synthesize
+  - id: anthropic.admin_usage
+    title: Admin / Usage & Cost / Rate Limits / Compliance APIs
+    vendor: anthropic
+    surface: other
+    since: Admin API 2024-12; Admin out of beta 2026-09-30; Usage&Cost legacy 2026-10-29
+    status: ga
+    beta_header: analytics-usage-cost-2026-08-24 (Analytics API)
+    request_fields:
+      - /v1/organizations/*
+    availability:
+      anthropic_1p: ga
+      bedrock: no
+      vertex: no
+      azure_foundry: no
+    source: https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry
+    notes: "Platform on AWS: partial (workspaces, external keys, Usage&Cost Analytics yes; members/invites/api keys/legacy usage no)."
+    not_testable: Admin / usage / compliance APIs need an admin key and are not part of the model-serving path that gateways relay
+  - id: anthropic.managed_agents
+    title: Claude Managed Agents (agents/sessions/environments, memory stores, outcomes)
+    vendor: anthropic
+    surface: other
+    since: 2026-04 (managed-agents-2026-04-01)
+    status: beta
+    beta_header: managed-agents-2026-04-01; agent-memory-2026-07-22 (memory stores)
+    request_fields:
+      - /v1/agents
+      - /v1/sessions
+      - /v1/environments
+      - /v1/memory_stores
+    availability:
+      anthropic_1p: beta
+      bedrock: no
+      vertex: no
+      azure_foundry: no
+    source: https://platform.claude.com/docs/en/api/overview
+    notes: Available on 1P, Platform on AWS, Anthropic-managed Google Cloud. Sending both agent-memory and managed-agents betas on memory endpoints -> 400.
+    semantic_blocked: separate stateful agents/sessions API, not the Messages path gateways relay

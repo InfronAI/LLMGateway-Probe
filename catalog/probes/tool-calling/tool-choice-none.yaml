@@ -1,0 +1,28 @@
+id: B1-tool-choice-none
+group: B 控制
+title: tool_choice none 带 tools
+description: >
+  带着工具但禁止调用。期望无工具调用。vLLM 类后端可能把原始 <tool_call> 漏进 content；
+  有的网关用"删掉 tools"实现 none（mock 模式下记为 S4）。
+protocols: [openai_chat, anthropic_messages, openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: single_tool_call
+request:
+  max_tokens: 1024
+  messages:
+    - role: user
+      content: "What's the weather in Paris? (Answer from general knowledge.)"
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+  tool_choice: none
+expect:
+  ok: true
+  tool_calls_max: 0

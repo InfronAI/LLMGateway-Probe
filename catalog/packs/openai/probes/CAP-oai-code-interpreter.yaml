@@ -1,0 +1,16 @@
+id: CAP-oai-code-interpreter
+group: CAP
+title: code_interpreter：真的执行了代码
+capability: openai.tools.code_interpreter
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [openai_responses]
+mock_script: search_answer
+request:
+  messages:
+    - { role: user, content: "Use the python tool to compute 123456 * 654321 and report the result." }
+  max_tokens: 1024
+  raw_tools:
+    openai_responses: [{ type: code_interpreter, container: { type: auto } }]
+expect: { ok: true, server_tool: true }

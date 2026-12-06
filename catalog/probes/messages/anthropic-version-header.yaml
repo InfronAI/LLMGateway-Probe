@@ -1,0 +1,18 @@
+id: P10-anthropic-version-header
+group: P 特殊逻辑
+title: anthropic-version 头与 temperature
+description: >
+  文档：anthropic-version 为 2026-10-21 时，发送 temperature / top_p / top_k（即使是默认值）返回 400；旧版本 2023-06-01 接受。
+  观察性探针：看网关是否尊重版本头（mock 模式下可看到头是否被改写），靠基线差分判断。
+protocols: [anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 64
+  temperature: 0.5
+  messages:
+    - role: user
+      content: "hi"
+headers:
+  anthropic_messages: { anthropic-version: "2026-10-21" }

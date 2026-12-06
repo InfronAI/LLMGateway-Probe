@@ -1,0 +1,34 @@
+id: T3-custom-tool
+group: T 内置工具与搜索
+title: 自定义（自由文本 / 语法约束）工具
+description: >
+  OpenAI 的 custom 工具：输入是自由文本（或受 Lark / regex 语法约束），不是 JSON；调用以 custom_tool_call（Responses）
+  或 type:custom 的 tool_call（Chat）返回，结果用 custom_tool_call_output 回传。
+  网关常把它改成 function 工具并强行套一个 JSON schema，或者直接丢掉（DeepSeek 的 Responses 就是静默忽略）。
+protocols: [openai_chat, openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: custom_tool_call
+request:
+  max_tokens: 2000
+  messages:
+    - role: user
+      content: "Create a file hello.txt containing the word hello. You must use the apply_patch tool, sending a patch that starts with '*** Begin Patch' and ends with '*** End Patch'."
+  raw_tools:
+    openai_responses:
+      - type: custom
+        name: apply_patch
+        description: Apply a patch to the workspace. The input is the raw patch text.
+        format: { type: text }
+    openai_chat:
+      - type: custom
+        custom:
+          name: apply_patch
+          description: Apply a patch to the workspace. The input is the raw patch text.
+          format: { type: text }
+agent:
+  max_turns: 4
+  sim:
+    apply_patch: { result: "Patch applied successfully." }
+expect_first: { ok: true, tool_calls_min: 1 }
+expect: { ok: true, agent_done: true }

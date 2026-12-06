@@ -1,0 +1,23 @@
+id: K-CC7-grep-leading-dash-keys
+group: K Agent 接入
+title: Claude Code：Grep 的前导短横线参数与 MCP 工具名
+description: >
+  Grep 的参数名里有 -A / -B / -C / -i / -n，工具表里还有 mcp__github__create_issue。
+  网关的 schema 转换（尤其是转 Gemini / 走 grammar 约束的本地服务）可能改名、丢键或拒收；
+  模型回传的 tool_use.input 键名与工具名必须原样往返。
+protocols: [anthropic_messages, openai_chat, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: grep_call
+request:
+  max_tokens: 1500
+  tools_ref: claude_code
+  messages:
+    - role: user
+      content: "Search the repo for the text TODO, case-insensitively, showing 2 lines of context after each match. Use the Grep tool with output_mode content."
+agent:
+  max_turns: 4
+  sim:
+    Grep: { result: "src/a.ts:12: // TODO: refactor\nsrc/a.ts:13: const x = 1;" }
+expect_first: { ok: true, tool_calls_min: 1 }
+expect: { ok: true, agent_done: true, called_tools: [Grep] }

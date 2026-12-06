@@ -1,0 +1,21 @@
+id: P3-n-choices
+group: P 特殊逻辑
+title: n=2 多候选
+description: 支持 n=2 时保留两条独立候选，含各自的结束原因。分别走同步与流式路径。
+protocols: [openai_chat, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 64
+  stream: "${stream}"
+  messages:
+    - role: user
+      content: "Say hi."
+extra:
+  openai_chat: { n: 2 }
+  gemini_generate: { generationConfig: { candidateCount: 2 } }
+expect: { candidates: 2 }
+expand:
+  - { key: sync, vars: { stream: false } }
+  - { key: stream, vars: { stream: true }, override: { expect: { stream_valid: true }, id: P3-n-choices-stream } }

@@ -1,0 +1,3 @@
+name: auto
+vendor: generic
+description: 由 spec-gen 从官方 spec 自动生成的字段接受度探针（重新生成会覆盖）

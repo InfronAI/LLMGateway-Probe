@@ -1,0 +1,13 @@
+id: ID-ant-err-no-messages
+group: ID
+title: messages 为空
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  anthropic_messages: { messages: [] }

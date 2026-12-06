@@ -1,0 +1,15 @@
+id: ID-ant-shape-fixed-prompt
+group: ID
+title: 固定提示词的成功响应：id 形状、usage 字段集、input_tokens 锚点
+capability: identity.response_shape
+cost: low
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  system: "You are a helpful assistant."
+  messages:
+    - { role: user, content: "The quick brown fox jumps over the lazy dog." }
+  max_tokens: 8
+signals:
+  - { id: anchor.fox.input_tokens, from: body, path: usage.input_tokens }
+  - { id: resp.model_echo, from: body, path: model }

@@ -1,0 +1,32 @@
+id: G2b-empty-tool-result
+group: G 多轮 Agent
+title: 空字符串 tool_result 回传不报错不丢轮次
+description: >
+  工具返回空字符串 ""，验证网关在四大协议下能否正确构造空结果回传消息（如 Gemini object 包装、Responses empty string output、Anthropic empty tool_result），不触发 400 校验错误。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: empty_tool_result
+request:
+  max_tokens: 1024
+  temperature: 0
+  messages:
+    - role: user
+      content: "Call list_warnings with scope 'all'. If it returns an empty string, reply concisely that there are no warnings."
+  tools:
+    - name: list_warnings
+      description: List active compiler warnings (empty string when none).
+      parameters:
+        type: object
+        properties:
+          scope: { type: string }
+        required: [scope]
+        additionalProperties: false
+agent:
+  max_turns: 4
+  sim:
+    list_warnings: { result: "" }
+expect:
+  ok: true
+  agent_done: true
+  called_tools: [list_warnings]

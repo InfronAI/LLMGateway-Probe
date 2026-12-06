@@ -1,0 +1,16 @@
+id: CAP-gem-google-maps
+group: CAP
+title: googleMaps 工具：返回地图 grounding
+capability: gemini.google_maps
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "What are some well-reviewed coffee shops near Times Square, New York?" }
+  max_tokens: 512
+  raw_tools:
+    gemini_generate: [{ googleMaps: {} }]
+expect: { ok: true, body_has: [candidates.0.groundingMetadata] }

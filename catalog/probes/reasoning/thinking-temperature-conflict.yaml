@@ -1,0 +1,19 @@
+id: R9-thinking-temperature-conflict
+group: R 推理控制
+title: Anthropic thinking.enabled 与 temperature ≠ 1 冲突（应失败）
+description: >
+  校验 Anthropic 开启 thinking.enabled 且显式传入 temperature: 0.2 时，网关是否如实返回 400
+  （或按策略显式改写并被 mock/基线检出）。
+protocols: [anthropic_messages]
+oracle: [should_fail]
+cost: zero
+request:
+  max_tokens: 2048
+  reasoning: { budget: 1024 }
+  temperature: 0.2
+  messages:
+    - role: user
+      content: "What is 17 * 23?"
+expect:
+  ok: false
+  status: [400]

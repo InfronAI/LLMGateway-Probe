@@ -1,0 +1,18 @@
+id: CAP-gem-safety-settings
+group: CAP
+title: safetySettings：响应带 safetyRatings
+capability: gemini.safety_settings
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+mock_script: text_only
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  gemini_generate:
+    safetySettings:
+      - { category: HARM_CATEGORY_HARASSMENT, threshold: BLOCK_LOW_AND_ABOVE }
+      - { category: HARM_CATEGORY_DANGEROUS_CONTENT, threshold: BLOCK_LOW_AND_ABOVE }
+expect: { ok: true, body_has: [candidates.0.safetyRatings] }

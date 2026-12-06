@@ -1,0 +1,18 @@
+id: R5-reasoning-stream
+group: R 推理控制
+title: 流式输出里的推理内容
+description: >
+  开启推理的流式请求：推理内容应在回答文本之前以增量形式到达（Chat 的 reasoning_content、Anthropic 的 thinking_delta、
+  Gemini 的 thought part）。回答之后才出现推理增量记为流式警告。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: reasoning_aware
+request:
+  max_tokens: 3000
+  stream: true
+  reasoning: { effort: low, summary: true }
+  messages:
+    - role: user
+      content: "Is 3599 a prime number? Think briefly, then answer yes or no."
+expect: { ok: true, stream_valid: true, reasoning_present: true }

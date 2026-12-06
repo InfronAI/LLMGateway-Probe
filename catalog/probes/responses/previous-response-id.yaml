@@ -1,0 +1,38 @@
+id: T5-previous-response-id
+group: T 内置工具与搜索
+title: Responses 的 previous_response_id 链式续写
+description: >
+  第 2 轮只发新输入，历史靠 previous_response_id 还原（官方对不存在的 id 返回 404）。
+  无状态网关常常静默忽略这个字段（DeepSeek 就是：接受了不存在的 id），模型因此丢了上下文。
+  本探针用真实的 id 续写：续写后模型必须还记得第 1 轮里工具返回的内容。
+protocols: [openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+scope: platform
+mock_script: memory_followup
+request:
+  max_tokens: 1500
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+agent:
+  max_turns: 6
+  chain: previous_response_id
+  sim:
+    get_weather: { builtin: weather }
+  then:
+    - user: "Which city did you just check? Answer from memory and do not call any tool."
+expect:
+  ok: true
+  turns_min: 3
+  tool_calls_max: 0
+  text_matches: ["Paris"]

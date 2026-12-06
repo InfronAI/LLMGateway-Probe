@@ -1,0 +1,29 @@
+id: CAP-gem-multimodal-function-response
+group: CAP
+title: FunctionResponse.parts：函数结果里带图片
+description: 历史里构造一次函数调用与带图片的函数结果，并用官方文档的合成历史签名占位值。适用于支持多模态函数结果与该占位值的模型。
+capability: gemini.multimodal_function_response
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+mock_script: text_only
+request:
+  messages:
+    - { role: user, content: "What does the tool return?" }
+  max_tokens: 256
+  reasoning: { effort: low }
+extra:
+  gemini_generate:
+    contents:
+      - { role: user, parts: [{ text: "Call get_chart and tell me what it returned." }] }
+      - role: model
+        parts:
+          - { functionCall: { name: get_chart, args: {} }, thoughtSignature: skip_thought_signature_validator }
+      - role: user
+        parts:
+          - functionResponse:
+              name: get_chart
+              response: { status: ok }
+              parts: [{ inlineData: { mimeType: image/png, data: { $gen: png_b64, w: 16, h: 16 } } }]
+    tools: [{ functionDeclarations: [{ name: get_chart, description: Return a chart image., parameters: { type: OBJECT, properties: {} } }] }]
+expect: { ok: true }

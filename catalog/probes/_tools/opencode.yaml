@@ -1,0 +1,107 @@
+# opencode 的内置工具（v2.4.x，参数是 camelCase；Chat 路径上 strict:true）。
+# subagent.sessionID 带一个未锚定的 pattern：llama.cpp 的 grammar 转换器会因此返回 400（opencode#58019）。
+tools:
+  - name: shell
+    description: Executes a shell command in the project directory.
+    parameters:
+      type: object
+      properties:
+        command: { type: string }
+        workdir: { type: string }
+        timeout: { type: integer, minimum: 0 }
+        background: { type: boolean }
+        description: { type: string }
+      required: [command]
+      additionalProperties: false
+  - name: read
+    description: Reads a file or directory. Offset is 1-based.
+    parameters:
+      type: object
+      properties:
+        path: { type: string }
+        offset: { type: integer }
+        limit: { type: integer }
+      required: [path]
+      additionalProperties: false
+  - name: edit
+    description: Performs exact string replacement in a file.
+    parameters:
+      type: object
+      properties:
+        path: { type: string }
+        oldString: { type: string }
+        newString: { type: string }
+        replaceAll: { type: boolean }
+      required: [path, oldString, newString]
+      additionalProperties: false
+  - name: write
+    description: Writes a file, overwriting if it exists.
+    parameters:
+      type: object
+      properties:
+        path: { type: string }
+        content: { type: string }
+      required: [path, content]
+      additionalProperties: false
+  - name: glob
+    description: Fast file pattern matching.
+    parameters:
+      type: object
+      properties:
+        pattern: { type: string }
+        path: { type: string }
+        hidden: { type: boolean }
+        limit: { type: integer }
+      required: [pattern]
+      additionalProperties: false
+  - name: grep
+    description: Searches file contents with a regular expression.
+    parameters:
+      type: object
+      properties:
+        pattern: { type: string }
+        path: { type: string }
+        glob: { type: string }
+        literal: { type: boolean }
+        caseSensitive: { type: boolean }
+        limit: { type: integer }
+      required: [pattern]
+      additionalProperties: false
+  - name: webfetch
+    description: Fetches a URL and returns its content.
+    parameters:
+      type: object
+      properties:
+        url: { type: string }
+        format: { type: string, enum: [text, markdown, html] }
+        timeout: { type: integer }
+      required: [url]
+      additionalProperties: false
+  - name: todowrite
+    description: Creates and manages a structured task list.
+    parameters:
+      type: object
+      properties:
+        todos:
+          type: array
+          items:
+            type: object
+            properties:
+              content: { type: string }
+              status: { type: string, enum: [pending, in_progress, completed, cancelled] }
+              priority: { type: string }
+            required: [content, status]
+            additionalProperties: false
+      required: [todos]
+      additionalProperties: false
+  - name: subagent
+    description: Launch a subagent to handle a complex task.
+    parameters:
+      type: object
+      properties:
+        agent: { type: string }
+        description: { type: string, description: A short (3-5 words) description of the task }
+        prompt: { type: string }
+        sessionID: { type: string, pattern: "ses_[a-zA-Z0-9]+" }
+      required: [agent, description, prompt]
+      additionalProperties: false

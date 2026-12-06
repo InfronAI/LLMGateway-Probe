@@ -1,0 +1,30 @@
+id: B2-parallel-false
+group: B 控制
+title: parallel_tool_calls false 至多一次调用
+description: >
+  OpenAI 的 parallel_tool_calls:false 对应 Anthropic 的 tool_choice.disable_parallel_tool_use:true。
+  调研报告指出 CLIProxyAPI 对 Gemini 上游把它映射成 NONE（等于禁用全部工具）；
+  丢掉该字段则会出现多次调用。
+protocols: [openai_chat, anthropic_messages, openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: parallel_tool_calls
+request:
+  max_tokens: 512
+  messages:
+    - role: user
+      content: "Get the weather for Paris and Tokyo using get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+  parallel_tool_calls: false
+expect:
+  ok: true
+  tool_calls_min: 1
+  tool_calls_max: 1

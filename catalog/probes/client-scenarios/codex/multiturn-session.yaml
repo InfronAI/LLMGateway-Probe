@@ -1,0 +1,49 @@
+id: K-CX6-multiturn-session
+group: K Agent 接入
+title: Codex CLI：无状态多轮会话续接与跨轮记忆（store=false）
+description: >
+  模拟 Codex CLI 在 store:false 无状态模式下跨越多个用户轮次：第 1 轮调用工具并回填结果后，追加新一轮用户追问，
+  检查客户端拼接的全量历史 input items 与 reasoning.encrypted_content 在网关侧能否稳定续接而不丢历史。
+protocols: [openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: memory_followup
+request:
+  max_tokens: 4000
+  stream: true
+  responses_typed: true
+  parallel_tool_calls: true
+  tool_choice: auto
+  reasoning: { effort: medium, summary: true }
+  messages:
+    - role: developer
+      content: "You are a helpful coding assistant. Use tools when asked."
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+extra:
+  openai_responses:
+    store: false
+    include: ["reasoning.encrypted_content"]
+headers:
+  openai_responses:
+    originator: codex_cli_rs
+agent:
+  max_turns: 6
+  sim:
+    get_weather: { builtin: weather }
+  then:
+    - user: "Which city did you just check? Answer from memory and do not call any tool."
+expect:
+  ok: true
+  turns_min: 3
+  tool_calls_max: 0
+  text_matches: ["Paris"]

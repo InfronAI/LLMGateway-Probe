@@ -1,0 +1,49 @@
+id: K-CC9-multiturn-session
+group: K Agent 接入
+title: Claude Code：多轮会话续接与跨轮记忆（工具调用 + 追问）
+description: >
+  模拟 Claude Code 真实多轮会话：先通过 Anthropic Messages（含 cache_control、adaptive thinking、context_management、anthropic-beta）
+  发起工具调用与结果回填，再追加新一轮用户追问“刚才查的是哪个城市”。检验跨用户轮次的对话历史、工具配对与推理签名延续性。
+protocols: [anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: memory_followup
+path: { anthropic_messages: "+?beta=true" }
+request:
+  max_tokens: 4096
+  stream: true
+  cache_system: true
+  reasoning: { mode: on, effort: medium }
+  system: You are Claude Code, an interactive CLI tool that helps users with software engineering tasks.
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+extra:
+  anthropic_messages:
+    thinking: { display: summarized }
+    context_management: { edits: [{ type: clear_thinking_20251015, keep: all }] }
+headers:
+  anthropic_messages:
+    anthropic-beta: "claude-code-20250219,interleaved-thinking-2025-05-14,context-management-2025-06-27,effort-2025-11-24"
+    x-app: cli
+    user-agent: "claude-cli/2.1.331 (external, cli)"
+agent:
+  max_turns: 6
+  sim:
+    get_weather: { builtin: weather }
+  then:
+    - user: "Which city did you just check? Answer from memory and do not call any tool."
+expect:
+  ok: true
+  turns_min: 3
+  tool_calls_max: 0
+  text_matches: ["Paris"]

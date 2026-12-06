@@ -1,0 +1,9 @@
+{
+  "catalog": "c1d94912468f83d804048f5f7085ae72b0eea30658c56081ab2f398e8d5c267d",
+  "requests": {
+    "anthropic_messages": "95ffd08dfc5b52a5caeb4ba3943cdb4c7a5ae1a5f57058dba47cbc9de60dc4ea",
+    "gemini_generate": "081ae349a1bd4ae279cf4cd4bdb377011d7cd534a47044d552a9e4cae2fe10f6",
+    "openai_chat": "3a5779e6db0a0795d3f517ee15503cf9651424cc8e643e00308e700c38fa4e14",
+    "openai_responses": "ae52b1f3bfd19dee7419c06b76d5e58777d5ea4526912597e4802df76d182f21"
+  }
+}

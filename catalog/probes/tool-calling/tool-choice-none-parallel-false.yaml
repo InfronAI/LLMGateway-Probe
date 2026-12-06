@@ -1,0 +1,29 @@
+id: B4-tool-choice-none-parallel-false
+group: B 控制
+title: tool_choice none 与 parallel_tool_calls false 组合
+description: >
+  复现 new-api #2763：OpenAI 请求同时传入 tool_choice: none 与 parallel_tool_calls: false 时，
+  若网关机械翻译成 Anthropic tool_choice: { type: none, disable_parallel_tool_use: true }，上游会 400 拒绝。
+protocols: [openai_chat, anthropic_messages, openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: single_tool_call
+request:
+  max_tokens: 1024
+  messages:
+    - role: user
+      content: "What is 2 + 2? Answer directly without calling any tool."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+  tool_choice: none
+  parallel_tool_calls: false
+expect:
+  ok: true
+  tool_calls_max: 0

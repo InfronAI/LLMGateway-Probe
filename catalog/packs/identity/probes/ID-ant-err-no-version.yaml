@@ -1,0 +1,13 @@
+id: ID-ant-err-no-version
+group: ID
+title: 缺少 anthropic-version 头
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+headers:
+  anthropic_messages: { anthropic-version: "__delete__" }

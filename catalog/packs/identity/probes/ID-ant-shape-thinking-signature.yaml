@@ -1,0 +1,16 @@
+id: ID-ant-shape-thinking-signature
+group: ID
+title: extended thinking 的 signature 形状
+capability: anthropic.thinking.extended
+cost: low
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "What is 17 * 23? Think briefly." }
+  max_tokens: 2048
+  reasoning: { mode: "on", budget: 1024 }
+signals:
+  - { id: thinking.signature_head, from: body, path: content.0.signature, as: "prefix:4" }
+  - { id: thinking.signature_len, from: body, path: content.0.signature, as: len }
+  - { id: thinking.block_type, from: body, path: content.0.type }

@@ -1,0 +1,20 @@
+id: LIM-max-tokens-legacy
+group: LIM
+title: max_tokens 的上限（Chat 的旧字段名）
+description: max_tokens 从 1024 加到 4,000,000（只要求生成一个词，不会真的生成这么多）。被拒绝时的错误消息通常带着该模型的上限数字，是很强的来源与模型指纹。
+capability: boundary.max_tokens.ceiling
+cost: high
+oracle: [baseline_diff]
+mock_script: text_only
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: "${n}"
+  max_tokens_field: max_tokens
+limit:
+  signal: max_tokens.legacy_max
+  min: 1024
+  max: 4000000
+  start: 8192
+  growth: 2

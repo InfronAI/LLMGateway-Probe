@@ -1,0 +1,16 @@
+id: CAP-ant-thinking-interleaved-beta
+group: CAP
+title: interleaved thinking beta 头 + 工具
+capability: anthropic.thinking.interleaved
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "Get the weather in Paris, then tell me if I need a coat." }
+  max_tokens: 2048
+  reasoning: { mode: "on", budget: 1024 }
+  tools:
+    - { name: get_weather, description: Get the weather for a city., parameters: { type: object, properties: { city: { type: string } }, required: [city], additionalProperties: false } }
+headers:
+  anthropic_messages: { anthropic-beta: interleaved-thinking-2025-05-14 }

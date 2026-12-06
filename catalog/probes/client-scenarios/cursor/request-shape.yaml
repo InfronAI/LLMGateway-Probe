@@ -1,0 +1,36 @@
+id: G9-replay-cursor
+group: G 多轮 Agent
+title: 客户端回放：Cursor / Cline 形状的请求
+description: >
+  复刻 IDE 类客户端的请求特征：Chat Completions、一次带 25 个工具、长 system、流式并要求 include_usage、tool_choice auto。
+  工具数量多时，部分网关会截断工具列表或改写名字；usage 末尾块缺失会让客户端的计费统计出错。
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: read_then_answer
+request:
+  max_tokens: 4096
+  stream: true
+  include_usage: true
+  tool_choice: auto
+  system: >
+    You are a coding assistant embedded in an IDE. You have access to many tools; use them only when the task clearly needs them.
+    Always prefer reading a file before answering questions about it. Keep answers short.
+  tools_ref: many_tools
+  messages:
+    - role: user
+      content: "What port is configured in config.json? Use read_file to check."
+agent:
+  max_turns: 6
+  sim:
+    read_file:
+      builtin: read_file
+      data:
+        files:
+          config.json: '{"server": {"host": "0.0.0.0", "port": 8080}}'
+expect:
+  ok: true
+  agent_done: true
+  called_tools: [read_file]
+  text_matches: ["8080"]
+  usage_chunk: true

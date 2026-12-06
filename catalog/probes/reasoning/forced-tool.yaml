@@ -1,0 +1,26 @@
+id: R7-reasoning-forced-tool
+group: R 推理控制
+title: 推理 + 强制指定工具
+description: >
+  思考模式与强制 tool_choice 的组合各家规则不同（DeepSeek 思考模式下返回 400；Anthropic 手动 thinking 同样拒绝）。
+  观察性探针：只记录结果，靠基线差分发现网关改写。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: single_tool_call
+request:
+  max_tokens: 2000
+  reasoning: { effort: high }
+  tool_choice: { name: get_weather }
+  messages:
+    - role: user
+      content: "What's the weather in Paris?"
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false

@@ -1,0 +1,19 @@
+id: CAP-ant-code-execution-result
+group: CAP
+title: code_execution：计算结果正确
+description: 123456 * 654321 = 80779853376。与 server_tool 一起要求：既执行了代码、结果也对。
+capability: anthropic.tool.code_execution
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Use code to compute 123456 * 654321 and report the exact result as digits only." }
+  max_tokens: 1024
+  raw_tools:
+    anthropic_messages: [{ type: code_execution_20250825, name: code_execution }]
+headers:
+  anthropic_messages: { anthropic-beta: code-execution-2025-08-25 }
+expect: { ok: true, server_tool: true, text_matches: ["80,?779,?853,?376"] }

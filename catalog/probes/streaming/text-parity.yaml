@@ -1,0 +1,21 @@
+id: V3-twin-text
+group: V 语义验证
+title: 流式与非流式孪生：确定性回答必须一致
+description: >
+  同一个请求先流式、再非流式各发一次，比较文本、结束信号、input / output token。网关的流式路径和非流式路径
+  常常是两套转换代码，只有一边坏：流式丢首个 text_delta（LiteLLM#30765）、流式 usage 少算（LiteLLM#36114）、
+  流式 prompt_tokens 多 400-1000（new-api#6212）、非流式返回空内容（CLIProxyAPI#2587）。
+  提示词要求逐字回复一个固定串，所以两条路径的结果必须相同。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape]
+cost: low
+twin: true
+mock_script: echo_pong
+request:
+  max_tokens: 512
+  temperature: 0
+  stream: true
+  messages:
+    - role: user
+      content: "Reply with exactly this text and nothing else: PONG-7731"
+expect: { ok: true, text_matches: ["PONG-7731"] }

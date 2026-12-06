@@ -1,0 +1,578 @@
+# 能力清单：来自 research_notes/评测完整性与边界调研/openai_azure.md（2026-11 的官方文档/SDK 调研）。
+# 这些是"文档声称"，不是实测：status/availability/since 都可能过时。
+# 补充或修正 = 直接改本文件；新增一项只需要一个条目，不需要碰任何代码。
+capabilities:
+  - id: openai.chat.completions
+    title: Chat Completions
+    vendor: openai
+    surface: chat
+    since: gpt-3.5 (2023)
+    status: ga
+    request_fields:
+      - model
+      - messages
+      - stream
+      - stream_options.include_usage
+      - stream_options.include_obfuscation
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py
+  - id: openai.chat.max_completion_tokens
+    title: max_completion_tokens (replaces max_tokens)
+    vendor: openai
+    surface: chat
+    since: o1 (2024-09)
+    status: ga
+    request_fields:
+      - max_completion_tokens
+      - max_tokens
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle
+  - id: openai.chat.developer_role
+    title: developer role message
+    vendor: openai
+    surface: chat
+    since: o1 (2024-12)
+    status: ga
+    request_fields:
+      - messages[
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+  - id: openai.reasoning_effort
+    title: Reasoning effort
+    vendor: openai
+    surface: chat
+    since: o1 / o3-mini (2024-12 Azure api 2024-12-01-preview)
+    status: ga
+    request_fields:
+      - reasoning_effort
+      - reasoning.effort
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+  - id: openai.reasoning.summary
+    title: Reasoning summary
+    vendor: openai
+    surface: responses
+    since: o3/o4-mini (2025-04)
+    status: ga
+    request_fields:
+      - reasoning.summary
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+  - id: openai.reasoning.mode_context
+    title: reasoning.mode pro and reasoning.context all_turns
+    vendor: openai
+    surface: responses
+    since: gpt-5.4 (context) / gpt-5.6 (mode)
+    status: ga
+    request_fields:
+      - reasoning.mode
+      - reasoning.context
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+  - id: openai.verbosity
+    title: Verbosity
+    vendor: openai
+    surface: chat
+    since: gpt-5 (2025-08)
+    status: ga
+    request_fields:
+      - verbosity
+      - text.verbosity
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py
+  - id: openai.structured_outputs.response_format
+    title: Structured outputs (response_format json_schema strict)
+    vendor: openai
+    surface: chat
+    since: gpt-4o-2024-08-06
+    status: ga
+    request_fields:
+      - response_format.type
+      - response_format.json_schema.name
+      - response_format.json_schema.schema
+      - response_format.json_schema.strict
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs
+  - id: openai.structured_outputs.text_format
+    title: Structured outputs in Responses (text.format)
+    vendor: openai
+    surface: responses
+    since: Responses launch 2025-03
+    status: ga
+    request_fields:
+      - text.format.type
+      - text.format.name
+      - text.format.schema
+      - text.format.strict
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs
+  - id: openai.json_mode
+    title: JSON mode
+    vendor: openai
+    surface: chat
+    since: gpt-4-1106
+    status: ga
+    request_fields:
+      - response_format.type=json_object
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py
+  - id: openai.tools.function_strict
+    title: Function tools incl. strict
+    vendor: openai
+    surface: chat
+    since: 2023-11 / strict 2024-08
+    status: ga
+    request_fields:
+      - tools[
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs
+  - id: openai.tools.custom
+    title: Custom tools (freeform text
+    vendor: openai
+    surface: responses
+    since: gpt-5 (2025-08-07)
+    status: ga
+    request_fields:
+      - tools[
+    source: https://developers.openai.com/api/docs/changelog
+  - id: openai.tools.allowed_tools
+    title: tool_choice allowed_tools
+    vendor: openai
+    surface: responses
+    since: gpt-5 (2025-08)
+    status: ga
+    request_fields:
+      - tool_choice.type=allowed_tools
+      - tool_choice.mode
+      - tool_choice.tools
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+  - id: openai.tools.parallel_tool_calls
+    title: parallel_tool_calls
+    vendor: openai
+    surface: chat
+    since: 2023-11 (Azure 2024-09-01-preview)
+    status: ga
+    request_fields:
+      - parallel_tool_calls
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+  - id: openai.tools.web_search
+    title: web_search hosted tool
+    vendor: openai
+    surface: responses
+    since: 2025-03
+    status: ga
+    request_fields:
+      - tools[
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py
+  - id: openai.tools.file_search
+    title: file_search + vector stores
+    vendor: openai
+    surface: responses
+    since: Assistants v2 2024-04 / Responses 2025-03
+    status: ga
+    request_fields:
+      - tools[
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle
+    semantic_blocked: needs a pre-created vector store with files
+  - id: openai.tools.code_interpreter
+    title: code_interpreter + containers
+    vendor: openai
+    surface: responses
+    since: 2025-03
+    status: ga
+    request_fields:
+      - tools[
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses
+  - id: openai.tools.computer_use
+    title: computer use
+    vendor: openai
+    surface: responses
+    since: computer-use-preview 2025-03; built into gpt-5.4 2026-03-05
+    status: ga
+    request_fields:
+      - tools[
+    source: https://developers.openai.com/api/docs/changelog
+    semantic_blocked: needs a live environment loop (screenshots in, actions out)
+  - id: openai.tools.image_generation
+    title: image_generation tool
+    vendor: openai
+    surface: responses
+    since: 2025-04
+    status: ga
+    request_fields:
+      - tools[
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses
+  - id: openai.tools.mcp
+    title: Remote MCP tool and connectors
+    vendor: openai
+    surface: responses
+    since: 2025-05 / connectors 2025-08-21
+    status: ga
+    request_fields:
+      - tools[
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses
+  - id: openai.tools.shell_apply_patch
+    title: Hosted shell
+    vendor: openai
+    surface: responses
+    since: apply_patch/shell gpt-5.1-codex era; hosted shell 2026-02-10
+    status: ga
+    request_fields:
+      - tools[
+    source: https://developers.openai.com/api/docs/changelog
+    semantic_blocked: hosted shell needs a container environment; apply_patch needs a workspace
+  - id: openai.tools.tool_search_ptc
+    title: tool search and programmatic tool calling
+    vendor: openai
+    surface: responses
+    since: gpt-5.4 (2026-03-05) / programmatic gpt-5.6 (2026-07-09)
+    status: ga
+    request_fields:
+      - tools[
+    source: https://developers.openai.com/api/docs/changelog
+  - id: openai.responses.background
+    title: Background mode
+    vendor: openai
+    surface: responses
+    since: 2025-05
+    status: ga
+    request_fields:
+      - background
+      - background_options.completion_window
+      - background_options.continuation_id
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses
+  - id: openai.conversations
+    title: Conversations API
+    vendor: openai
+    surface: other
+    since: 2025-08-20
+    status: ga
+    request_fields:
+      - conversation
+      - /v1/conversations
+    source: https://developers.openai.com/api/docs/changelog
+  - id: openai.responses.previous_response_id_store
+    title: previous_response_id and store
+    vendor: openai
+    surface: responses
+    since: 2025-03
+    status: ga
+    request_fields:
+      - previous_response_id
+      - store
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+  - id: openai.responses.encrypted_reasoning
+    title: Encrypted reasoning items
+    vendor: openai
+    surface: responses
+    since: 2025-05
+    status: ga
+    request_fields:
+      - include=reasoning.encrypted_content
+      - store=false
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses
+  - id: openai.responses.compaction
+    title: Compaction (server-side context_management and /responses/compact)
+    vendor: openai
+    surface: responses
+    since: gpt-5.2 (2025-12-11)
+    status: ga
+    request_fields:
+      - context_management[
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses
+  - id: openai.responses.truncation
+    title: truncation auto|disabled
+    vendor: openai
+    surface: responses
+    since: 2025-03
+    status: ga
+    request_fields:
+      - truncation
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py
+    semantic_blocked: observable only with input beyond the context window (about a million tokens), too costly to run by default
+  - id: openai.responses.include
+    title: include[] options (8)
+    vendor: openai
+    surface: responses
+    since: 2025-03
+    status: ga
+    request_fields:
+      - include
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_includable.py
+  - id: openai.prompt_caching
+    title: Prompt caching (prompt_cache_key
+    vendor: openai
+    surface: chat
+    since: gpt-4o 2024-10
+    status: ga
+    request_fields:
+      - prompt_cache_key
+      - prompt_cache_retention
+      - prompt_cache_options.mode
+      - prompt_cache_options.ttl
+      - prompt_cache_options.prewarm
+      - usage.prompt_tokens_details.cached_tokens
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py
+  - id: openai.service_tier
+    title: service_tier auto/default/flex/scale/priority/fast/ultrafast
+    vendor: openai
+    surface: chat
+    since: flex 2025-04
+    status: ga
+    request_fields:
+      - service_tier
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/flex-processing
+  - id: openai.predicted_outputs
+    title: Predicted outputs
+    vendor: openai
+    surface: chat
+    since: gpt-4o 2024-11 (Azure 2025-01-01-preview)
+    status: ga
+    request_fields:
+      - prediction.type
+      - prediction.content
+      - usage.completion_tokens_details.accepted_prediction_tokens
+      - usage.completion_tokens_details.rejected_prediction_tokens
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle
+  - id: openai.logprobs
+    title: logprobs/top_logprobs
+    vendor: openai
+    surface: chat
+    since: "2023"
+    status: ga
+    request_fields:
+      - logprobs
+      - top_logprobs
+      - include=message.output_text.logprobs
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py
+  - id: openai.audio_in_out
+    title: Audio input/output in chat (gpt-audio)
+    vendor: openai
+    surface: audio
+    since: gpt-4o-audio-preview 2024-10; gpt-audio GA 2025-08-28
+    status: ga
+    request_fields:
+      - modalities
+      - audio.voice
+      - audio.format
+      - messages[
+    source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+  - id: openai.vision_input
+    title: Image input
+    vendor: openai
+    surface: chat
+    since: gpt-4-vision 2023
+    status: ga
+    request_fields:
+      - messages[
+    source: https://developers.openai.com/api/docs/guides/images-vision
+  - id: openai.file_input
+    title: File/PDF input (input_file / file part)
+    vendor: openai
+    surface: responses
+    since: 2025-03; expanded types 2026-02-24
+    status: ga
+    request_fields:
+      - input[
+    source: https://developers.openai.com/api/docs/guides/pdf-files
+  - id: openai.stream_options
+    title: stream_options include_usage / include_obfuscation
+    vendor: openai
+    surface: chat
+    since: include_usage 2024-05; obfuscation 2025-08
+    status: ga
+    request_fields:
+      - stream_options.include_usage
+      - stream_options.include_obfuscation
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py
+  - id: openai.safety_identifier
+    title: safety_identifier (max 128 chars) and prompt_cache_key replace user
+    vendor: openai
+    surface: chat
+    since: 2025-08
+    status: ga
+    request_fields:
+      - safety_identifier
+      - prompt_cache_key
+      - user
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py
+  - id: openai.metadata_store
+    title: metadata and store (stored completions)
+    vendor: openai
+    surface: chat
+    since: 2024-10
+    status: ga
+    request_fields:
+      - metadata
+      - store
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle
+  - id: openai.moderation_param
+    title: Inline moderation parameter
+    vendor: openai
+    surface: chat
+    since: 2026-06-04
+    status: ga
+    request_fields:
+      - moderation.model
+      - moderation.policy.input.mode
+      - moderation.policy.output.mode
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py
+    semantic_blocked: no documented, deterministic observable behaviour for a benign request
+  - id: openai.legacy.params
+    title: Legacy functions/function_call/seed/n/logit_bias/stop/user
+    vendor: openai
+    surface: chat
+    since: "2023"
+    status: deprecated
+    request_fields:
+      - functions
+      - function_call
+      - seed
+      - n
+      - logit_bias
+      - stop
+      - user
+    source: https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py
+  - id: openai.embeddings
+    title: Embeddings
+    vendor: openai
+    surface: embeddings
+    since: text-embedding-3 2024-01
+    status: ga
+    request_fields:
+      - model
+      - input
+      - encoding_format
+      - dimensions
+      - user
+    source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+  - id: openai.images
+    title: Images generations/edits/variations
+    vendor: openai
+    surface: images
+    since: dall-e; gpt-image-1 2025-04; gpt-image-2 2026-04-21; 2.5 2026-09-08; 2.6 2026-11-04
+    status: ga
+    request_fields:
+      - model
+      - prompt
+      - n
+      - size
+      - quality
+      - background
+      - output_format
+    source: https://developers.openai.com/api/docs/changelog
+  - id: openai.audio.speech_transcription
+    title: Audio speech / transcriptions / translations
+    vendor: openai
+    surface: audio
+    since: "2023"
+    status: deprecated
+    request_fields:
+      - model
+      - input
+      - voice
+      - file
+      - response_format
+      - timestamp_granularities
+    source: https://developers.openai.com/api/docs/changelog
+    not_testable: "multipart/form-data upload: the HTTP prober sends JSON bodies only"
+  - id: openai.moderations
+    title: Moderations
+    vendor: openai
+    surface: moderations
+    since: "2022"
+    status: ga
+    request_fields:
+      - model=omni-moderation-latest
+      - input
+    source: https://developers.openai.com/api/docs/changelog
+  - id: openai.batch
+    title: Batch API
+    vendor: openai
+    surface: batch
+    since: 2024-04
+    status: ga
+    request_fields:
+      - input_file_id
+      - endpoint
+      - completion_window
+      - output_expires_after
+    source: https://developers.openai.com/api/docs/guides/batch
+  - id: openai.files
+    title: Files and Uploads
+    vendor: openai
+    surface: files
+    since: "2023"
+    status: ga
+    request_fields:
+      - purpose=assistants|batch|fine-tune|user_data|vision|evals
+      - file
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits
+  - id: openai.realtime
+    title: Realtime API (WebSocket/WebRTC/SIP)
+    vendor: openai
+    surface: realtime
+    since: GA 2025-08-28; realtime-2 2026-05-07; 2.1 2026-07-06
+    status: ga
+    request_fields:
+      - model=gpt-realtime*
+      - session.type
+      - session.audio
+      - session.tools
+    source: https://developers.openai.com/api/docs/changelog
+    not_testable: "WebSocket / WebRTC / SIP transport: gwprobe speaks HTTP + SSE only"
+  - id: openai.models_list
+    title: Models list/retrieve
+    vendor: openai
+    surface: models
+    since: "2020"
+    status: ga
+    request_fields:
+      - GET /v1/models
+      - GET /v1/models/{model}
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle
+  - id: openai.assistants
+    title: Assistants API/threads/runs
+    vendor: openai
+    surface: other
+    since: 2023-11
+    status: deprecated
+    request_fields:
+      - /v1/assistants
+      - /v1/threads
+      - /v1/threads/runs
+    source: https://developers.openai.com/api/docs/changelog
+    not_testable: Deprecated surface being retired in favour of Responses + Conversations
+  - id: openai.evals_finetune_videos
+    title: Evals
+    vendor: openai
+    surface: other
+    since: various
+    status: ga
+    request_fields:
+      - /v1/evals
+      - /v1/fine_tuning/jobs
+      - /v1/videos
+      - /v1/vector_stores
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle
+    not_testable: Management / training endpoints, not request-time model behaviour
+  - id: openai.oss
+    title: gpt-oss-120b / 20b open weights
+    vendor: openai
+    surface: chat
+    since: 2025-08
+    status: ga
+    request_fields:
+      - model=gpt-oss-120b|gpt-oss-20b
+      - reasoning_effort
+    source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+    not_testable: "Open-weights models, not an API capability: use the vLLM / SGLang / llama.cpp targets"
+  - id: azure.content_filter
+    title: Azure content filter annotations
+    vendor: openai
+    surface: chat
+    since: "2023"
+    status: ga
+    request_fields:
+      - prompt_filter_results
+      - choices[
+    source: https://learn.microsoft.com/azure/ai-foundry/openai/concepts/content-filter
+  - id: azure.on_your_data
+    title: Azure OpenAI on your data (data_sources extension)
+    vendor: openai
+    surface: chat
+    since: "2023"
+    status: ga
+    request_fields:
+      - data_sources[
+    source: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs
+    not_testable: Needs an Azure resource with a configured data source; cannot be elicited from other targets

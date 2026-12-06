@@ -1,0 +1,24 @@
+id: T4-anthropic-builtin-client-tool
+group: T 内置工具与搜索
+title: Anthropic 内置客户端工具（bash_20250124）
+description: >
+  bash / text_editor / computer 这类工具只有 type + name，没有 input_schema，schema 是模型内置的。
+  网关转换成别家协议时必须自己补一个 schema；直接丢掉或报错，Claude Code 类客户端就无法执行命令。
+protocols: [anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+scope: platform
+mock_script: builtin_client_tool
+request:
+  max_tokens: 2000
+  messages:
+    - role: user
+      content: "List the files in the current directory using the bash tool."
+  raw_tools:
+    anthropic_messages: [{ type: bash_20250124, name: bash }]
+agent:
+  max_turns: 4
+  sim:
+    bash: { builtin: bash, data: { commands: { "ls -la": "total 8\n-rw-r--r-- 1 u u 42 config.json\n-rw-r--r-- 1 u u 7 notes.txt" } } }
+expect_first: { ok: true, tool_calls_min: 1 }
+expect: { ok: true, agent_done: true }

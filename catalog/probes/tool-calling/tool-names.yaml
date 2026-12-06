@@ -1,0 +1,36 @@
+# 工具名边界：各家的名字规则不同（OpenAI / Anthropic ^[a-zA-Z0-9_-]{1,64|128}$，Gemini 额外允许 . 和 :）。
+# 只做归类（accepted / rejected(状态码) / renamed:新名 / not_called），差异靠基线对比发现；网关把名字清洗后，模型调用的名字也要能还原。
+id: P6-tool-name-${key}
+group: P 特殊逻辑
+title: 工具名 ${key}
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+classify: tool_name
+tolerate: [UPSTREAM_INVALID]
+mock_script: single_tool_call
+request:
+  max_tokens: 500
+  messages:
+    - role: user
+      content: "Call the tool named exactly ${name_hint} with city Paris. You must call it."
+  tools:
+    - name: "${name}"
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+expand:
+  - { key: dot, vars: { name: "get.weather", name_hint: "get.weather" } }
+  - { key: colon, vars: { name: "ns:get_weather", name_hint: "ns:get_weather" } }
+  - { key: hyphen, vars: { name: "get-weather", name_hint: "get-weather" } }
+  - { key: upper, vars: { name: "GetWeather", name_hint: "GetWeather" } }
+  - { key: leading-digit, vars: { name: "1weather", name_hint: "1weather" } }
+  - { key: len64, vars: { name: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww", name_hint: "the only tool available" } }
+  - { key: len65, vars: { name: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww", name_hint: "the only tool available" } }
+  - { key: len128, vars: { name: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww", name_hint: "the only tool available" } }
+  - { key: len129, vars: { name: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww", name_hint: "the only tool available" } }
+  - { key: unicode, vars: { name: "天气查询", name_hint: "天气查询" } }

@@ -1,0 +1,16 @@
+id: EP-oai-files
+group: EP
+title: GET /v1/files 是否存在
+capability: openai.files
+cost: zero
+scope: platform
+oracle: [shape]
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1/files?limit=1
+signals:
+  - { id: ep.oai-files.status, from: status }

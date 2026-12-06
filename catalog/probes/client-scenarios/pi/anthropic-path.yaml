@@ -1,0 +1,41 @@
+id: K-PI5-anthropic-${key}
+group: K Agent 接入
+title: pi / opencode 的 Anthropic 路径：${key}
+description: ${desc}
+protocols: [anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+tolerate: ${tolerate}
+mock_script: ${script}
+request:
+  max_tokens: 4000
+  messages:
+    - role: user
+      content: ${prompt}
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+agent:
+  max_turns: 4
+  sim: { get_weather: { builtin: weather } }
+headers:
+  anthropic_messages:
+    anthropic-beta: "${beta}"
+expand:
+  - key: adaptive-summarized-high
+    vars: { desc: "Claude >=4.6：thinking:{type:adaptive,display:summarized} + output_config.effort=high。", tolerate: [], script: thinking_tool, prompt: "What's the weather in Paris? Use get_weather.", beta: "effort-2025-11-24" }
+    override: { request: { reasoning: { mode: on, effort: high } }, extra: { anthropic_messages: { thinking: { display: summarized } } }, expect: { ok: true, agent_done: true } }
+  - key: enabled-budget-summarized
+    vars: { desc: "老模型：thinking:{type:enabled,budget_tokens:1024,display:summarized}。pi 的默认预算表 minimal 1024 / low 2048 / medium 8192 / high 16384；maxTokens 会被抬到 base+budget。", tolerate: [], script: thinking_tool, prompt: "What's the weather in Paris? Use get_weather.", beta: "interleaved-thinking-2025-05-14" }
+    override: { request: { reasoning: { budget: 1024 } }, extra: { anthropic_messages: { thinking: { display: summarized } } }, expect: { ok: true, agent_done: true } }
+  - key: empty-signature-replay
+    vars: { desc: "pi 的 allowEmptySignature：回放时 thinking 块的 signature 为空串。真正的 Anthropic 会拒绝；放行说明网关/后端不校验签名（DeepSeek V4 经 OpenRouter 的 400 就与此有关）。", tolerate: [UPSTREAM_INVALID, SIGNATURE_FORGED, MISSING], script: thinking_tool, prompt: "What's the weather in Paris? Use get_weather.", beta: "interleaved-thinking-2025-05-14" }
+    override: { request: { reasoning: { mode: on, effort: low } }, agent: { mutate: empty_signature } }
+  - key: fine-grained-beta-header
+    vars: { desc: "legacy beta 头 fine-grained-tool-streaming-2025-05-14（pi 对不支持 eager_input_streaming 的后端回退到它）；流式下工具参数可能是不完整 JSON。", tolerate: [], script: single_tool_call, prompt: "What's the weather in Paris? Use get_weather.", beta: "fine-grained-tool-streaming-2025-05-14" }
+    override: { request: { stream: true }, expect: { ok: true, agent_done: true, stream_valid: true } }

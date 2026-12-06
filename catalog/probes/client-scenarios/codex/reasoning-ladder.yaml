@@ -1,0 +1,39 @@
+# Codex 的 reasoning 控制：model_reasoning_effort → reasoning.effort（none|minimal|low|medium|high|xhigh|max|…，自定义字符串也允许，
+# 数字样子的值会序列化成 JSON 数字）；model_reasoning_summary → reasoning.summary（只有目录声明支持时才发）；model_verbosity → text.verbosity。
+id: K-CX2-reasoning-${key}
+group: K Agent 接入
+title: Codex reasoning：${key}
+description: ${desc}
+protocols: [openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+samples: ${samples}
+mock_script: reasoning_aware
+request:
+  max_tokens: 6000
+  stream: true
+  responses_typed: true
+  messages:
+    - role: user
+      content: "Three boxes are labelled Apples, Oranges and Mixed, but every label is wrong. You may draw one fruit from one box. Which box do you draw from, and how do you deduce the contents of all three? Explain fully."
+extra:
+  openai_responses:
+    store: false
+    include: ["reasoning.encrypted_content"]
+    reasoning: ${reasoning}
+expect: { ok: true, stream_valid: true }
+expand:
+  - { key: effort-none, vars: { desc: "model_reasoning_effort=none", samples: 1, reasoning: { effort: none, summary: auto } } }
+  - { key: effort-minimal, vars: { desc: "minimal", samples: 1, reasoning: { effort: minimal, summary: auto } } }
+  - { key: effort-low, vars: { desc: "low（与 max 比较推理量）", samples: 3, reasoning: { effort: low, summary: auto } } }
+  - { key: effort-medium, vars: { desc: "medium", samples: 1, reasoning: { effort: medium, summary: auto } } }
+  - { key: effort-high, vars: { desc: "high", samples: 1, reasoning: { effort: high, summary: auto } } }
+  - { key: effort-xhigh, vars: { desc: "xhigh", samples: 1, reasoning: { effort: xhigh, summary: auto } } }
+  - key: effort-max
+    vars: { desc: "max：推理量应显著大于 low", samples: 3, reasoning: { effort: max, summary: auto } }
+    override: { compare: { against: K-CX2-reasoning-effort-low, metric: reasoning, expect: greater, min_ratio: 1.25 } }
+  - { key: effort-numeric, vars: { desc: "数字样子的自定义 effort 会被序列化成 JSON 数字（Codex 的自定义档位）。", samples: 1, reasoning: { effort: 4096, summary: auto } }, override: { expect: null, tolerate: [UPSTREAM_INVALID] } }
+  - { key: effort-custom-string, vars: { desc: "自定义字符串档位（如 persistent）。官方对未知枚举返回 400。", samples: 1, reasoning: { effort: persistent, summary: auto } }, override: { expect: null, tolerate: [UPSTREAM_INVALID] } }
+  - { key: summary-concise, vars: { desc: "reasoning.summary=concise", samples: 1, reasoning: { effort: low, summary: concise } } }
+  - { key: summary-detailed, vars: { desc: "reasoning.summary=detailed", samples: 1, reasoning: { effort: low, summary: detailed } } }
+  - { key: summary-omitted, vars: { desc: "summary 被省略（目录不支持 reasoning_summary_parameter 时 Codex 不发）。", samples: 1, reasoning: { effort: low } } }

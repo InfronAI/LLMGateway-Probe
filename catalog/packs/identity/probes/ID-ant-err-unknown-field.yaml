@@ -1,0 +1,13 @@
+id: ID-ant-err-unknown-field
+group: ID
+title: 未知字段的措辞
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  anthropic_messages: { gwprobe_unknown_field: 1 }

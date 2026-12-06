@@ -1,0 +1,34 @@
+id: K-CX5-replay-${key}
+group: K Agent 接入
+title: Codex 无状态回放：${key}
+description: ${desc}
+protocols: [openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: thinking_tool
+request:
+  max_tokens: 3000
+  responses_typed: true
+  reasoning: { effort: low, summary: true }
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+extra:
+  openai_responses: { store: false, include: ["reasoning.encrypted_content"] }
+agent:
+  max_turns: 4
+  sim: { get_weather: { builtin: weather } }
+expect: { ok: true }
+expand:
+  - { key: reasoning-stripped, vars: { desc: "第二轮回放时去掉 reasoning item 的 encrypted_content（Codex 对非 OpenAI 供应商会清掉其它 item 的 encrypted_content，但 reasoning item 保留）。官方无状态模式下该做法可能报错；观察网关/后端的反应。" }, override: { agent: { mutate: drop_signature } } }
+  - { key: reasoning-tampered, vars: { desc: "回放时篡改 encrypted_content。真正校验的上游应返回 400；接受说明网关/后端根本不看这个字段。" }, override: { agent: { mutate: tamper_signature }, expect: { ok: false }, oracle: [should_fail, baseline_diff] } }
+  - { key: output-as-array, vars: { desc: "function_call_output.output 用数组（[{type:input_text,text}]）。OpenRouter 对此返回 invalid_prompt（codex#43740）。" }, override: { agent: { tool_output: array } } }

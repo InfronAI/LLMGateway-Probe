@@ -1,0 +1,35 @@
+# OpenAI 与 Azure OpenAI 的来源档案（文档假设，未实测；见 anthropic.yaml 顶部的说明）。
+# 来源：research_notes/评测完整性与边界调研/openai_azure.md
+profiles:
+  - id: openai-first-party
+    title: OpenAI 官方 API
+    family: openai
+    model_family: gpt
+    rules:
+      - { signal: "*.hdr.openai-organization", op: present, weight: 5, why: "OpenAI 响应头带 openai-organization" }
+      - { signal: "*.hdr.openai-processing-ms", op: present, weight: 4, why: "OpenAI 响应头带 openai-processing-ms" }
+      - { signal: "*.hdr.apim-request-id", op: absent, weight: 2, decisive: true, why: "出现 Azure APIM 头就不是 OpenAI 官方" }
+      - { signal: openai_chat.resp.id_head, op: eq, value: "chatcmpl-", weight: 1, why: "几乎所有兼容实现都用这个前缀，只是弱证据" }
+      - { signal: limit.tools.max, op: eq, value: 128, weight: 3, why: "文档：tools 最多 128 个（实测报错原文 array_above_max_length）" }
+      - { signal: limit.stop.max, op: eq, value: 4, weight: 3, why: "文档：stop 最多 4 个" }
+      - { signal: limit.schema.enum_size, op: eq, value: 1000, weight: 4, why: "文档：structured outputs 的 enum 最多 1000 项" }
+      - { signal: limit.schema.properties, op: eq, value: 5000, weight: 4, why: "文档：属性总数最多 5000" }
+      - { signal: limit.schema.depth, op: eq, value: 10, weight: 4, why: "文档：嵌套最多 10 层" }
+      - { signal: limit.images.max, op: eq, value: 1500, weight: 3, why: "文档：一次最多 1500 张图" }
+      - { signal: limit.temperature.max_x10, op: eq, value: 20, weight: 2, why: "temperature 范围 0–2" }
+  - id: azure-openai
+    title: Azure OpenAI
+    family: azure-openai
+    model_family: gpt
+    rules:
+      - { signal: "*.hdr.apim-request-id", op: present, weight: 5, decisive: true, why: "Azure 的 APIM 网关头" }
+      - { signal: "*.hdr.x-ms-region", op: present, weight: 4, why: "Azure 区域头" }
+      - { signal: "*.hdr.azureml-model-session", op: present, weight: 2, why: "Azure ML 会话头" }
+      - { signal: "*.hdr.openai-organization", op: absent, weight: 3, why: "Azure 不返回 openai-organization" }
+      - { signal: limit.images.max, op: eq, value: 50, weight: 4, why: "Azure 文档：一次最多 50 张图（OpenAI 1500）" }
+      - { signal: limit.schema.properties, op: eq, value: 100, weight: 3, why: "Azure 文档：结构化输出属性数 100（文档可能过时，需实测）" }
+      - { signal: limit.schema.depth, op: eq, value: 5, weight: 3, why: "Azure 文档：嵌套 5 层（文档可能过时，需实测）" }
+      - { signal: limit.messages.max, op: eq, value: 2048, weight: 4, why: "Azure 文档：messages 最多 2048 条" }
+      - { signal: limit.tools.max, op: eq, value: 128, weight: 2, why: "同 OpenAI" }
+      - { signal: limit.stop.max, op: eq, value: 4, weight: 2, why: "同 OpenAI" }
+      - { signal: openai_chat.resp.keys, op: contains, value: prompt_filter_results, weight: 4, why: "Azure 的内容过滤会在响应体里加 prompt_filter_results（OpenAI 官方没有）" }

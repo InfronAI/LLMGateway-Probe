@@ -1,0 +1,164 @@
+# Shared by the CLI and the local web console. Lists match complete probe IDs.
+presets:
+  compatibility:
+    title: 核心兼容（推荐）
+    high: false
+    protocols: []
+  compatibility-full:
+    title: 深度兼容（含边缘与严格校验）
+    high: false
+    protocols: []
+  platform:
+    title: 厂商 1P 平台特性（可选）
+    high: true
+    protocols: []
+  cross-protocol:
+    title: 跨协议转译专项
+    high: false
+    protocols: []
+    probes:
+    - A1-single-tool-roundtrip
+    - A2-parallel-tools
+    - A3-zero-arg-tool
+    - B1-tool-choice-none
+    - B2-parallel-false
+    - B3-forced-named-tool
+    - C1-reasoning-signature-roundtrip
+    - D1-stream-tool-call
+    - D2-stream-include-usage
+    - E4-json-schema-output
+    - E4b-json-schema-nested-nullable
+    - F1-invalid-key
+    - G10-large-tool-result
+    - G2-tool-error-recovery
+    - G2b-empty-tool-result
+    - G3-parallel-reverse-results
+    - P1-stop-sequence
+    - P12-cache-control-effective
+    - P13-temperature-bounds-one
+    - P13-temperature-bounds-zero
+    - P14-top-p-bounds-low
+    - P14-top-p-bounds-one
+    - P2-max-tokens-effect
+    - P2b-max-tokens-zero
+    - P4-developer-role
+    - P5-consecutive-roles
+    - P7b-code-snippet-tool-args
+    - V1-image-readback
+    - V1b-multi-image-readback
+    - V1c-pdf-document-readback
+    - V5-adjacent-assistant-history
+    - V5b-assistant-empty-content-tool-history
+  quick:
+    title: 快速体检
+    high: false
+    protocols: []
+    probes:
+    - A1-single-tool-roundtrip
+    - A2-parallel-tools
+    - B1-tool-choice-none
+    - B2-parallel-false
+    - B3-forced-named-tool
+    - C1-reasoning-signature-roundtrip
+    - D1-stream-tool-call
+    - D2-stream-include-usage
+    - D3-stream-pacing
+    - E1-strict-root-anyof
+    - E4-json-schema-output
+    - F1-invalid-key
+    - F2-malformed-request
+    - G1-research-loop
+    - H1-hidden-prompt-overhead
+    - H2-token-count-linearity
+    - ID-tok-anchor-base
+    - ID-tok-anchor-code
+    - ID-tok-anchor-digits
+    - ID-tok-anchor-unicode
+    - P1-stop-sequence
+    - R2-thinking-off
+  diagnosis:
+    title: 网关五项诊断
+    high: true
+    protocols: []
+  compact:
+    title: 低请求量快测
+    high: false
+    protocols: []
+    probes:
+    - B4-tool-choice-none-parallel-false
+    - C2-reasoning-signature-tamper
+    - D4-stream-thinking-parallel-tools
+    - D5-responses-stream-options-reject
+    - E1-strict-root-anyof
+    - E4-json-schema-output
+    - F1-invalid-key
+    - F2-malformed-request
+    - H1-hidden-prompt-overhead
+    - H2-token-count-linearity
+    - ID-tok-anchor-base
+    - ID-tok-anchor-code
+    - ID-tok-anchor-digits
+    - ID-tok-anchor-unicode
+    - M1-compact-agent-stream
+    - R10-thinking-only-turn-followup
+    - R2-thinking-off
+    - R9-thinking-temperature-conflict
+  agent:claude:
+    title: Claude Code 请求回放
+    high: false
+    protocols:
+    - anthropic_messages
+    pattern: ^(?:K\-CC|KR\-claude\-|G7[a-z]?-|(A1|A2|B2|B4|C1|D1|D3|D4|G6|M1|P1|P10|P11|R2|R9))
+  agent:codex:
+    title: Codex CLI 请求回放
+    high: false
+    protocols:
+    - openai_responses
+    pattern: ^(?:K\-CX|KR\-codex\-|G8[a-z]?-|(A1|A2|B2|B4|C1|D1|D3|D4|D5|E4|M1|T3))
+  agent:opencode:
+    title: opencode 请求回放
+    high: false
+    protocols:
+    - openai_chat
+    pattern: ^(?:K\-OC|KR\-opencode\-|(A1|A2|B2|B4|D1|D2|D3|D4|E1|E2|M1|R1))
+  agent:pi:
+    title: pi 请求回放
+    high: false
+    protocols:
+    - openai_chat
+    - anthropic_messages
+    pattern: ^(?:K\-PI|KR\-pi\-|(A1|A2|C1|D1|D3|D4|M1|P4|P5|R10))
+  agent:cursor:
+    title: Cursor / Cline 请求回放
+    high: false
+    protocols:
+    - openai_chat
+    pattern: ^(?:G9[a-z]?-|(A1|A2|B2|B4|D1|D2|D3|D4|E4|G3|M1))
+  agent:all:
+    title: 全部 Agent 客户端回放与方言
+    high: false
+    protocols: []
+    pattern: ^(?:(?:K-|KR-|G[789][a-z]?-))
+  billing:
+    title: 计费审计
+    high: true
+    protocols: []
+  identity:
+    title: 来源鉴伪
+    high: false
+    protocols: []
+  boundaries:
+    title: 规模边界
+    high: true
+    protocols: []
+  fields:
+    title: 字段与枚举接受度
+    high: false
+    protocols: []
+  all:
+    title: 全部已收录探针（含高成本）
+    high: true
+    protocols: []
+scope_patterns:
+  platform: ^(?:CAP-ant-(?:computer-use|code-execution(?:-result)?|skills|web-fetch|fast-mode|inference-geo|service-tier|context-1m)|CAP-oai-(?:code-interpreter(?:-result)?|image-generation|background|audio-out|predicted-outputs)|CAP-gem-(?:code-execution|google-maps|url-context|image-generation|tts|service-tier|tool-combination)|EP-(?:oai|gem)-|T1-web-search-|T2-pause-turn|T4-anthropic-builtin-client-tool|T5-previous-response-id|T6-previous-response-id-bogus|T7-|T8-search-)
+  edge: ^(?:SM-|P3-|P6-|H[123]-|ID-|LIM-|G5b-|R[12346789]-|R10-|T3-|T9-|CAP-|C2-|D5-|E1[a-z]?-|E2-|E3-|E5-|P1[bc]-|P2b-|P10[a-z]?-|P11-|P12[bc]-|P13[a-z]?-|P14[a-z]?-|P15[a-z]?-|P16[a-z]?-|V1c-|K-(?:CC[2-8]|CX[2-5]|OC[2-6]|PI[2-5])[a-z]?-)

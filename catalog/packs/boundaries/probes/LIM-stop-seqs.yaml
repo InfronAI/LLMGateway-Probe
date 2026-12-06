@@ -1,0 +1,19 @@
+id: LIM-stop-seqs
+group: LIM
+title: stop 序列最多几个
+description: stop 数量从 1 加到 64（OpenAI 4，Gemini 5，Anthropic 文档未写）。
+capability: boundary.stop.count
+cost: high
+oracle: [baseline_diff]
+mock_script: text_only
+protocols: [openai_chat, anthropic_messages, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  stop: { $gen: seq, count: "${n}", prefix: STOP }
+limit:
+  signal: stop.max
+  min: 1
+  max: 64
+  start: 4

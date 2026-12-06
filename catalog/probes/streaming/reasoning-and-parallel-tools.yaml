@@ -1,0 +1,37 @@
+id: D4-stream-thinking-parallel-tools
+group: D 流式
+title: 流式思考 + 正文 + 并行多工具与零参工具切换
+description: >
+  复现 new-api #5483 与 sub2api #9071：同一条 SSE 流内先后产出 thinking、text 与 2 个并行工具调用（含 1 个零参工具），
+  校验 Anthropic content_block index 连续性与开闭配对、OpenAI index 连续性与参数拼装、Responses 片段归约及 include_usage。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: thinking_parallel_tools
+request:
+  max_tokens: 2048
+  stream: true
+  include_usage: true
+  reasoning: { mode: on, effort: medium }
+  messages:
+    - role: user
+      content: "Think briefly in one sentence, write one short sentence of intent, then call get_weather for Paris and zero-argument get_time in parallel."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+    - name: get_time
+      description: Get the current UTC time (takes no parameters).
+      parameters:
+        type: object
+        properties: {}
+        additionalProperties: false
+expect:
+  ok: true
+  stream_valid: true
+  tool_calls_min: 2

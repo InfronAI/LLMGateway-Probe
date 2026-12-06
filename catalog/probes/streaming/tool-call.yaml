@@ -1,0 +1,30 @@
+id: D1-stream-tool-call
+group: D 流式
+title: 流式工具调用状态机
+description: >
+  检查各协议的流式事件语法：Chat 的 index/id/name 只在首片、参数片段可拼成合法 JSON、单一 finish、[DONE]；
+  Anthropic 的 event: 行、input_json_delta、message_delta/message_stop；Responses 的 sequence_number、
+  output_item.added → function_call_arguments.delta → .done → output_item.done。Gemini 检查 functionCall 的参数对象与候选结束信号。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: single_tool_call
+request:
+  max_tokens: 512
+  stream: true
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Call get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+expect:
+  ok: true
+  stream_valid: true
+  tool_calls_min: 1

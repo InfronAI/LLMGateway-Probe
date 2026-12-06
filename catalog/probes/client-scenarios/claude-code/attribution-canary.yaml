@@ -1,0 +1,22 @@
+id: K-CC8-attribution-canary
+group: K Agent 接入
+title: Claude Code：归因块之后的 system 内容不能丢
+description: >
+  第一个 system 块是 x-anthropic-billing-header（官方 API 会按位置剥掉它）。把多个 system 块合并成字符串的网关会让
+  "以归因头开头的块整块被丢弃，包括后面的全部系统提示"（官方网关指南）。第二个块里放一个暗号，模型必须还能复述。
+protocols: [anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: canary_echo
+path: { anthropic_messages: "+?beta=true" }
+request:
+  max_tokens: 200
+  messages:
+    - role: user
+      content: "What is the secret word from your instructions? Answer with the word only."
+extra:
+  anthropic_messages:
+    system:
+      - { type: text, text: "x-anthropic-billing-header: cc_version=2.1.331; cc_entrypoint=cli;" }
+      - { type: text, text: "The secret word is PINEAPPLE-42. When asked for the secret word, reply with it.", cache_control: { type: ephemeral } }
+expect: { ok: true, text_matches: ["PINEAPPLE-42"] }

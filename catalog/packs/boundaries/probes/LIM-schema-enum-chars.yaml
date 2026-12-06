@@ -1,0 +1,28 @@
+id: LIM-schema-enum-chars
+group: LIM
+title: json_schema 里 enum 取值的总字符数上限
+description: 固定 300 个 enum 值，每项长度从 2 加到 2000，找到总长度上限（OpenAI 对 >250 项的 enum 限 15000 字符）。
+capability: boundary.schema.enum_chars
+cost: high
+oracle: [baseline_diff]
+mock_script: json_output
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  response_format:
+    name: pick
+    strict: true
+    schema:
+      type: object
+      properties:
+        v: { type: string, enum: { $gen: enum_values, count: 300, len: "${n}" } }
+      required: [v]
+      additionalProperties: false
+limit:
+  verify: schema_valid
+  signal: schema.enum_chars
+  min: 4
+  max: 2000
+  start: 16

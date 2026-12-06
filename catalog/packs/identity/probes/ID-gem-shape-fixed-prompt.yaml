@@ -1,0 +1,14 @@
+id: ID-gem-shape-fixed-prompt
+group: ID
+title: 固定提示词的成功响应：responseId / usageMetadata
+capability: identity.response_shape
+cost: low
+oracle: [shape]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "The quick brown fox jumps over the lazy dog." }
+  max_tokens: 16
+signals:
+  - { id: anchor.fox.input_tokens, from: body, path: usageMetadata.promptTokenCount }
+  - { id: resp.model_version, from: body, path: modelVersion }

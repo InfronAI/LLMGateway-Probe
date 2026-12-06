@@ -1,0 +1,16 @@
+id: CAP-gem-code-execution
+group: CAP
+title: codeExecution 工具：返回 executableCode / codeExecutionResult
+capability: gemini.code_execution
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+mock_script: search_answer
+request:
+  messages:
+    - { role: user, content: "Use code to compute 123456 * 654321 and report the result." }
+  max_tokens: 1024
+  raw_tools:
+    gemini_generate: [{ codeExecution: {} }]
+expect: { ok: true, server_tool: true }

@@ -1,0 +1,16 @@
+id: P2-max-tokens-effect
+group: P 特殊逻辑
+title: max_tokens 真的限制了输出
+description: >
+  max_tokens=16 并要求长文：应得到 length / max_tokens / MAX_TOKENS，且正文很短。
+  结束信号被网关改成 stop，或输出长度远超限制，说明限制被抬高或被忽略。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: length_cut
+request:
+  max_tokens: 16
+  messages:
+    - role: user
+      content: "Write a detailed 300-word essay about API gateways."
+expect: { ok: true, finish: [length], text_max_chars: 200 }

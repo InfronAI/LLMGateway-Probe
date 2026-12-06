@@ -1,0 +1,38 @@
+id: E5-gemini-${key}
+group: E Schema
+title: ${title}
+protocols: [gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: ${script}
+request:
+  max_tokens: 256
+  messages: [{ role: user, content: "Return the requested format for the colour red." }]
+extra: { gemini_generate: { generationConfig: '${config}' } }
+expect: ${expect}
+expand:
+  - key: openapi-key-order
+    vars:
+      title: 旧版 responseSchema 按 propertyOrdering 返回键
+      script: json_output
+      config:
+        responseMimeType: application/json
+        responseSchema:
+          type: OBJECT
+          properties: { a: { type: STRING }, z: { type: STRING } }
+          required: [a, z]
+          propertyOrdering: [z, a]
+      expect: { ok: true, schema_valid: true, schema_key_order: true }
+  - key: plain-enum
+    vars:
+      title: text/x.enum 返回一个不带 JSON 引号的枚举值
+      script: enum_ok
+      config: { responseMimeType: text/x.enum, responseSchema: { type: STRING, enum: [red, green] } }
+      expect: { ok: true, text_matches: ['^(red|green)$'] }
+  - key: conflicting-schema
+    vars:
+      title: responseSchema 和 responseJsonSchema 互斥
+      script: text_only
+      config: { responseMimeType: application/json, responseSchema: { type: OBJECT }, responseJsonSchema: { type: object } }
+      expect: { ok: false, status: [400] }
+    override: { oracle: [should_fail, baseline_diff] }

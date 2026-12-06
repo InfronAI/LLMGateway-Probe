@@ -1,0 +1,16 @@
+id: CAP-oai-code-interpreter-result
+group: CAP
+title: code_interpreter：计算结果正确
+capability: openai.tools.code_interpreter
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [openai_responses]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Use the python tool to compute 123456 * 654321 and report the exact result as digits only." }
+  max_tokens: 1024
+  raw_tools:
+    openai_responses: [{ type: code_interpreter, container: { type: auto } }]
+expect: { ok: true, server_tool: true, text_matches: ["80,?779,?853,?376"] }

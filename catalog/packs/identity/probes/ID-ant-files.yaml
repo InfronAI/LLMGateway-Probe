@@ -1,0 +1,16 @@
+id: ID-ant-files
+group: ID
+title: GET /v1/files 是否存在（需要 files beta 头）
+capability: identity.endpoints
+cost: zero
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1/files?limit=1
+  headers: { anthropic-beta: files-api-2025-04-14 }
+signals:
+  - { id: ep.ant-files.status, from: status }

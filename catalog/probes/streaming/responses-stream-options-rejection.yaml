@@ -1,0 +1,22 @@
+id: D5-responses-stream-options-reject
+group: D 流式
+title: Responses 误传 stream_options.include_usage 应被拒
+description: >
+  复现 litellm #19777/#28553：OpenAI Responses API 不支持 Chat 的 stream_options.include_usage，
+  透传或未清洗该字段应按官方规则返回 400。
+protocols: [openai_responses]
+oracle: [should_fail]
+cost: zero
+request:
+  max_tokens: 64
+  stream: true
+  messages:
+    - role: user
+      content: "Say OK."
+extra:
+  openai_responses:
+    stream_options:
+      include_usage: true
+expect:
+  ok: false
+  status: [400]

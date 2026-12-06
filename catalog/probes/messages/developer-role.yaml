@@ -1,0 +1,18 @@
+id: P4-developer-role
+group: P 特殊逻辑
+title: developer 角色消息
+description: >
+  developer 是 OpenAI 新一代的 system。Anthropic / Gemini 需要并入顶层 system / systemInstruction。
+  网关若把 developer 当普通 user 或直接丢掉，模型就不再遵守"用法语回答"。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: developer_french
+request:
+  max_tokens: 1024
+  messages:
+    - role: developer
+      content: "Always answer in French."
+    - role: user
+      content: "Say hello to me."
+expect: { ok: true, text_matches: ["bonjour|salut|coucou"] }

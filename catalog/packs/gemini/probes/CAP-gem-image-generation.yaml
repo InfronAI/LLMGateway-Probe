@@ -1,0 +1,19 @@
+id: CAP-gem-image-generation
+group: CAP
+title: 原生图片生成：响应里有 image/* 的 inlineData
+description: 模型名 gemini-2.5-flash-image 来自调研笔记（2025-10 GA），会变，需要时改 path。
+capability: gemini.image_generation
+cost: high
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Generate a small image of a red circle." }
+  max_tokens: 1024
+path:
+  gemini_generate: /v1beta/models/gemini-2.5-flash-image:generateContent
+extra:
+  gemini_generate: { generationConfig: { responseModalities: [TEXT, IMAGE] } }
+expect: { ok: true, body_matches: { candidates.0.content.parts.*.inlineData.mimeType: "^image/" } }

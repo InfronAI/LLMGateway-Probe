@@ -1,0 +1,18 @@
+id: CAP-ant-fast-mode
+group: CAP
+title: speed=fast：响应 usage.speed 回显
+capability: anthropic.fast_mode
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  anthropic_messages: { speed: fast }
+headers:
+  anthropic_messages: { anthropic-beta: fast-mode-2026-02-01 }
+expect: { ok: true, body_matches: { usage.speed: "^fast$" } }

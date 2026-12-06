@@ -1,0 +1,58 @@
+# A literal product name in the HTTP Server header is self-reported evidence only.
+# These profiles make no assumption that any deployment sends this header.
+profiles:
+  - id: declared-openrouter
+    title: OpenRouter (Server header)
+    family: OpenRouter
+    layer: gateway
+    verified: false
+    rules:
+      - signal: "*.hdr.server"
+        op: regex
+        value: '(?i)^openrouter(?:/|$)'
+        weight: 4
+        why: HTTP Server 头显式声明该软件，仅作为自报线索。
+  - id: declared-one-api
+    title: one-api (Server header)
+    family: one-api
+    layer: gateway
+    verified: false
+    rules:
+      - signal: "*.hdr.server"
+        op: regex
+        value: '(?i)^one-api(?:/|$)'
+        weight: 4
+        why: HTTP Server 头显式声明该软件，仅作为自报线索。
+  - id: declared-vllm
+    title: vLLM (Server header)
+    family: vLLM
+    layer: gateway
+    verified: false
+    rules:
+      - signal: "*.hdr.server"
+        op: regex
+        value: '(?i)^vllm(?:/|$)'
+        weight: 4
+        why: HTTP Server 头显式声明该软件，仅作为自报线索。
+  - id: declared-sglang
+    title: SGLang (Server header)
+    family: SGLang
+    layer: gateway
+    verified: false
+    rules:
+      - signal: "*.hdr.server"
+        op: regex
+        value: '(?i)^sglang(?:/|$)'
+        weight: 4
+        why: HTTP Server 头显式声明该软件，仅作为自报线索。
+  - id: declared-llama-cpp
+    title: llama.cpp (Server header)
+    family: llama.cpp
+    layer: gateway
+    verified: false
+    rules:
+      - signal: "*.hdr.server"
+        op: regex
+        value: '(?i)^llama\.cpp(?:/|$)'
+        weight: 4
+        why: HTTP Server 头显式声明该软件，仅作为自报线索。

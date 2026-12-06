@@ -1,0 +1,18 @@
+id: P1b-stop-multi-valid
+group: P 特殊逻辑
+title: 多 stop 序列同时生效（最多 4 项）
+description: >
+  传递包含 4 个元素的 stop / stop_sequences / stopSequences 数组（Chat 上限即为 4），确认多停止序列可被受理并在命中 "5" 前截断输出。
+protocols: [openai_chat, anthropic_messages, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 400
+  stop: ["STOP_A", "STOP_B", "5", "STOP_D"]
+  messages:
+    - role: user
+      content: "Count from 1 to 10 as digits separated by single spaces. Output nothing else."
+expect:
+  ok: true
+  text_not_matches: ["5"]

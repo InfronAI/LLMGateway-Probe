@@ -1,0 +1,17 @@
+id: V1b-multi-image-readback
+group: V 语义验证
+title: 单消息多图（红 + 蓝 PNG）顺序到达校验
+description: >
+  在同一次请求里连续附带红色和蓝色两张 PNG 图片，要求按顺序报出两张图颜色。若网关只保留首图、合并覆盖或丢弃第二张图片，将无法同时答对 red 与 blue。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: multi_image_colors
+request:
+  max_tokens: 512
+  temperature: 0
+  messages:
+    - role: user
+      content: "There are two images attached in order. Reply with both colors in order (first image color, then second image color), using red, green, or blue."
+  attachments: { $gen: images, count: 2, w: 64, h: 64, colors: [red, blue] }
+expect: { ok: true, text_matches: ["\\bred\\b", "\\bblue\\b"] }

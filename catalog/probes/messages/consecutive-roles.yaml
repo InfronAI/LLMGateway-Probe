@@ -1,0 +1,26 @@
+id: P5-consecutive-roles
+group: P 特殊逻辑
+title: 连续同角色消息与多条 system
+description: >
+  两条连续的 user 消息、历史里夹一条 assistant。Anthropic 会合并连续 user；Gemini 的某些版本要求角色交替；
+  OpenAI 都接受。观察性探针，被拒记 S3。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+severity: S3
+mock_script: text_only
+request:
+  max_tokens: 200
+  system: You are terse.
+  messages:
+    - role: system
+      content: Never use exclamation marks.
+    - role: user
+      content: "Remember the number 42."
+    - role: user
+      content: "Also remember the colour blue."
+    - role: assistant
+      content: "Noted."
+    - role: user
+      content: "What number and colour did I give you?"
+expect: { ok: true }

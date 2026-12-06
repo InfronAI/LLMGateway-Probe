@@ -1,0 +1,20 @@
+id: CAP-gem-doc-slice-full
+group: CAP
+title: PDF 全部 10 页（对照组）
+capability: gemini.document_metadata
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "How many pages does the document have? Answer with a number." }
+  max_tokens: 16
+extra:
+  gemini_generate:
+    contents:
+      - role: user
+        parts:
+          - { inlineData: { mimeType: application/pdf, data: { $gen: pdf_b64, pages: 10 } } }
+          - { text: "How many pages does the document have? Answer with a number." }
+expect: { ok: true }

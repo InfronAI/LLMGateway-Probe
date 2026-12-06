@@ -1,0 +1,23 @@
+# reasoning effort 是否真的生效：同一道题分别用 low / high 各采样 3 次，比较推理量。
+# high 的推理量应显著大于 low；比例不到 1.25 倍记为 PARAM_IGNORED（设置被接受但没有效果）。
+id: R1-effort-${key}
+group: R 推理控制
+title: reasoning effort=${key} 的推理量
+description: 同一道题分别用 low / high 各采样 3 次，用推理 token（没有则用推理文本长度）比较。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, stat]
+cost: low
+samples: 3
+mock_script: reasoning_aware
+request:
+  max_tokens: 4000
+  reasoning: { effort: "${key}" }
+  messages:
+    - role: user
+      content: "Three boxes are labelled Apples, Oranges and Mixed, but every label is wrong. You may draw one fruit from one box. Which box do you draw from, and how do you deduce the contents of all three? Explain fully."
+expect: { ok: true }
+expand:
+  - { key: low }
+  - key: high
+    override:
+      compare: { against: R1-effort-low, metric: reasoning, expect: greater, min_ratio: 1.25 }

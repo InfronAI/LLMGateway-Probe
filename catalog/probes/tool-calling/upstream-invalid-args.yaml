@@ -1,0 +1,30 @@
+id: A4-upstream-invalid-args
+group: A 形状
+title: 上游吐出非法 JSON 参数时网关是否静默修复
+description: >
+  仅在 mock 模式下有意义：mock 返回截断的 '{"city": "Par'。忠实的网关应原样透传（客户端自己处理），
+  静默改成 {} 或其它值会被标为 RESPONSE_REWRITE（调研报告指出 CLIProxyAPI 会把非法参数改成 {}）。
+  实测模式下它只是一次普通工具调用。
+protocols: [openai_chat, openai_responses]
+oracle: [shape]
+cost: low
+mock_only: true
+mock_script: invalid_json_args
+tolerate: [SEMANTIC_DEGRADED]
+request:
+  max_tokens: 256
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Call get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+expect:
+  ok: true
+  tool_calls_min: 1

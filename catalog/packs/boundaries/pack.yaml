@@ -1,0 +1,3 @@
+name: boundaries
+vendor: generic
+description: 边界搜索：各类请求规模上限（枚举项数、属性数、嵌套深度、工具数、图片数……）。上限本身就是来源指纹。

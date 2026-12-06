@@ -1,0 +1,16 @@
+id: CAP-ant-service-tier
+group: CAP
+title: service_tier=standard_only：响应 usage.service_tier 回显
+capability: anthropic.service_tier_priority
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  anthropic_messages: { service_tier: standard_only }
+expect: { ok: true, body_matches: { usage.service_tier: "^standard$" } }

@@ -1,0 +1,15 @@
+id: ID-oai-models
+group: ID
+title: GET /v1/models 是否存在
+capability: identity.endpoints
+cost: zero
+oracle: [shape]
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1/models
+signals:
+  - { id: ep.oai-models.status, from: status }

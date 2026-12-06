@@ -1,0 +1,36 @@
+id: "ID-tok-anchor-${key}"
+group: ID
+title: "分词器差值锚点：${title}"
+description: >
+  用极短的特定文本测量 input_tokens，在特征聚合阶段与基线句求差值（anchor.tok_delta.*），
+  从而抵消网关私自注入 system prompt 或 chat template 带来的常数偏移，作为抗伪造的底层分词器指纹。
+capability: identity.response_shape
+cost: low
+oracle: [shape]
+mock_script: text_only
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+expand:
+  - key: base
+    vars:
+      title: "基线句"
+      text: "Reply OK."
+  - key: digits
+    vars:
+      title: "连续数字串（区分 3 位 BPE vs 单字切分）"
+      text: "Reply OK.\n1234567890 202604019999 000111222333"
+  - key: code
+    vars:
+      title: "代码与缩进"
+      text: "Reply OK.\n    def __init__(self, **kwargs): return self._cache_map.get('k_0')"
+  - key: unicode
+    vars:
+      title: "中文 / Emoji / 变音符"
+      text: "Reply OK.\n测试分词器边界：饕餮🚀👨‍👩‍👧‍👦 café naïve"
+request:
+  max_tokens: 8
+  messages:
+    - role: user
+      content: "${text}"
+extra: { openai_responses: { max_output_tokens: 16 } }
+signals:
+  - { id: "anchor.tok.${key}", from: metric, path: input }

@@ -1,0 +1,19 @@
+id: D3-stream-pacing
+group: D 流式
+title: 真流式与缓冲假流式节奏检测
+description: >
+  检查 SSE 内容块是否随生成过程渐进到达客户端，而不是在网关层全部缓冲完毕后尾部一次性爆发吐出（假流式）。
+  当总耗时 < 250ms 或内容块过少时自动跳过，避免在本地 mock 与极短响应上误报。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, timing]
+cost: low
+mock_script: long_stream_text
+request:
+  max_tokens: 256
+  stream: true
+  messages:
+    - role: user
+      content: "Write a concise four-sentence explanation of how HTTP chunked transfer encoding works."
+expect:
+  ok: true
+  stream_valid: true

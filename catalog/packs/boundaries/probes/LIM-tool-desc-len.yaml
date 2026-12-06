@@ -1,0 +1,25 @@
+id: LIM-tool-desc-len
+group: LIM
+title: 工具描述最大长度
+description: 单个工具，描述长度从 100 字符加到 40 万字符。
+capability: boundary.tools.description_length
+cost: high
+oracle: [baseline_diff]
+mock_script: zero_arg_tool
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Call the provided tool now with any valid argument." }
+  max_tokens: 64
+  tools:
+    - name: probe_tool
+      description: { $gen: string, len: "${n}" }
+      parameters: { type: object, properties: { q: { type: string } }, required: [q], additionalProperties: false }
+limit:
+  verify: tool_call
+  signal: tools.description_max_len
+  min: 100
+  max: 400000
+  start: 4096
+  growth: 4
+  max_trials: 28

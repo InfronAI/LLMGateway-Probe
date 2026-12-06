@@ -1,0 +1,14 @@
+id: CAP-ant-top-level-cache-control
+group: CAP
+title: 顶层 cache_control（自动缓存）
+capability: anthropic.prompt_caching.automatic
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+request:
+  system: "You are a helpful assistant."
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  anthropic_messages: { cache_control: { type: ephemeral } }

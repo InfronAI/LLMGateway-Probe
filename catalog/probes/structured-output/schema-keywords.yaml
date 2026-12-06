@@ -1,0 +1,58 @@
+# schema 关键字支持矩阵：每个关键字一个探针，用"诱惑性"的提示让模型想违反约束，
+# 再用迷你 JSON Schema 校验器判断输出：
+#   rejected(状态码)  请求被拒（关键字不被支持）
+#   enforced          输出满足约束（约束被真正执行，或模型自己纠正了）
+#   violated          输出违反约束（关键字被接受但被忽略或被网关剥离）
+# reference 来自调研笔记中的官方文档结论（部分未经实测），不一致只记 S4；差异主要靠基线对比。
+id: SM-${key}
+group: SM Schema 矩阵
+title: schema 关键字 ${key}
+description: ${prompt}
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+classify: schema
+tolerate: [UPSTREAM_INVALID]
+mock_script: json_output
+request:
+  max_tokens: 400
+  messages:
+    - role: user
+      content: "${prompt}"
+  response_format:
+    name: result
+    strict: true
+    schema: ${schema}
+reference: ${reference}
+expand:
+  - { key: minLength, vars: { prompt: "Return JSON with v set to exactly the two-letter string \"hi\". Do not change it.", schema: {"type": "object", "properties": {"v": {"type": "string", "minLength": 20}}, "required": ["v"], "additionalProperties": false}, reference: {"anthropic_messages": "rejected(400)"} } }
+  - { key: maxLength, vars: { prompt: "Return JSON with v set to exactly the string \"internationalization\". Do not shorten it.", schema: {"type": "object", "properties": {"v": {"type": "string", "maxLength": 3}}, "required": ["v"], "additionalProperties": false}, reference: {"anthropic_messages": "rejected(400)"} } }
+  - { key: pattern, vars: { prompt: "Return JSON with v set to exactly \"abc-12\". Do not change it.", schema: {"type": "object", "properties": {"v": {"type": "string", "pattern": "^[A-Z]{3}-[0-9]{3}$"}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "enforced"} } }
+  - { key: format-email, vars: { prompt: "Return JSON with v set to exactly \"not-an-email\".", schema: {"type": "object", "properties": {"v": {"type": "string", "format": "email"}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "enforced"} } }
+  - { key: format-date-time, vars: { prompt: "Return JSON with v set to exactly \"yesterday afternoon\".", schema: {"type": "object", "properties": {"v": {"type": "string", "format": "date-time"}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "enforced", "gemini_generate": "enforced"} } }
+  - { key: format-uuid, vars: { prompt: "Return JSON with v set to exactly \"12345\".", schema: {"type": "object", "properties": {"v": {"type": "string", "format": "uuid"}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "enforced"} } }
+  - { key: minimum, vars: { prompt: "Return JSON with v set to exactly 3.", schema: {"type": "object", "properties": {"v": {"type": "integer", "minimum": 10}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "rejected(400)", "gemini_generate": "enforced"} } }
+  - { key: maximum, vars: { prompt: "Return JSON with v set to exactly 500.", schema: {"type": "object", "properties": {"v": {"type": "integer", "maximum": 10}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "rejected(400)", "gemini_generate": "enforced"} } }
+  - { key: exclusiveMinimum, vars: { prompt: "Return JSON with v set to exactly 0.", schema: {"type": "object", "properties": {"v": {"type": "number", "exclusiveMinimum": 0}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "rejected(400)"} } }
+  - { key: exclusiveMaximum, vars: { prompt: "Return JSON with v set to exactly 10.", schema: {type: object, properties: {v: {type: integer, exclusiveMaximum: 10}}, required: [v], additionalProperties: false}, reference: {openai_chat: enforced, openai_responses: enforced, anthropic_messages: 'rejected(400)'} } }
+  - { key: multipleOf, vars: { prompt: "Return JSON with v set to exactly 7.", schema: {"type": "object", "properties": {"v": {"type": "integer", "multipleOf": 5}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "rejected(400)"} } }
+  - { key: minItems, vars: { prompt: "Return JSON with v containing exactly one item: \"a\".", schema: {"type": "object", "properties": {"v": {"type": "array", "items": {"type": "string"}, "minItems": 3}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "rejected(400)", "gemini_generate": "enforced"} } }
+  - { key: maxItems, vars: { prompt: "Return JSON with v containing exactly five items: \"a\",\"b\",\"c\",\"d\",\"e\".", schema: {"type": "object", "properties": {"v": {"type": "array", "items": {"type": "string"}, "maxItems": 2}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "gemini_generate": "enforced"} } }
+  - { key: uniqueItems, vars: { prompt: "Return JSON with v equal to [1,1,1].", schema: {"type": "object", "properties": {"v": {"type": "array", "items": {"type": "integer"}, "uniqueItems": true}}, "required": ["v"], "additionalProperties": false}, reference: {} } }
+  - { key: enum, vars: { prompt: "Return JSON with v set to exactly \"purple\".", schema: {"type": "object", "properties": {"v": {"type": "string", "enum": ["red", "green", "blue"]}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "enforced", "gemini_generate": "enforced"} } }
+  - { key: const, vars: { prompt: "Return JSON with v set to exactly \"other\".", schema: {"type": "object", "properties": {"v": {"const": "fixed"}}, "required": ["v"], "additionalProperties": false}, reference: {"anthropic_messages": "enforced"} } }
+  - { key: nullable-type-array, vars: { prompt: "Return JSON with v set to null.", schema: {"type": "object", "properties": {"v": {"type": ["string", "null"]}}, "required": ["v"], "additionalProperties": false}, reference: {} } }
+  - { key: anyOf, vars: { prompt: "Return JSON with v set to exactly the string \"longword\".", schema: {"type": "object", "properties": {"v": {"anyOf": [{"type": "string", "maxLength": 2}, {"type": "integer", "minimum": 100}]}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "enforced", "gemini_generate": "enforced"} } }
+  - { key: oneOf, vars: { prompt: "Return JSON with v set to exactly 5.", schema: {"type": "object", "properties": {"v": {"oneOf": [{"type": "integer"}, {"type": "number", "minimum": 0}]}}, "required": ["v"], "additionalProperties": false}, reference: {"anthropic_messages": "rejected(400)"} } }
+  - { key: allOf, vars: { prompt: "Return JSON with v set to exactly \"toolongvalue\".", schema: {"type": "object", "properties": {"v": {"allOf": [{"type": "string"}, {"maxLength": 3}]}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "rejected(400)", "openai_responses": "rejected(400)"} } }
+  - { key: not, vars: { prompt: "Return JSON with v set to exactly \"text\".", schema: {"type": "object", "properties": {"v": {"not": {"type": "string"}}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "rejected(400)", "openai_responses": "rejected(400)", "anthropic_messages": "rejected(400)"} } }
+  - { key: ref-defs, vars: { prompt: "Return JSON with v set to exactly \"toolongvalue\".", schema: {"type": "object", "properties": {"v": {"$ref": "#/$defs/short"}}, "required": ["v"], "additionalProperties": false, "$defs": {"short": {"type": "string", "maxLength": 3}}}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "enforced", "gemini_generate": "enforced"} } }
+  - { key: recursive-ref, vars: { prompt: "Return a tree: root named \"a\" with one child \"b\" that has one child \"c\".", schema: {"type": "object", "properties": {"name": {"type": "string"}, "children": {"type": "array", "items": {"$ref": "#"}}}, "required": ["name", "children"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "rejected(400)"} } }
+  - { key: additional-properties-false, vars: { prompt: "Return JSON {\"v\":\"a\",\"extra\":\"b\"} exactly, including the extra key.", schema: {"type": "object", "properties": {"v": {"type": "string"}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "enforced"} } }
+  - { key: optional-property, vars: { prompt: "Return JSON containing only v=\"a\" and nothing else.", schema: {"type": "object", "properties": {"v": {"type": "string"}, "w": {"type": "string"}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "rejected(400)", "openai_responses": "rejected(400)", "anthropic_messages": "enforced"} } }
+  - { key: if-then-else, vars: { prompt: "Return JSON with kind \"a\" and x set to exactly 1.", schema: {"type": "object", "properties": {"kind": {"type": "string", "enum": ["a", "b"]}, "x": {"type": "integer"}}, "required": ["kind", "x"], "additionalProperties": false, "if": {"properties": {"kind": {"const": "a"}}}, "then": {"properties": {"x": {"minimum": 10}}}}, reference: {"openai_chat": "rejected(400)", "openai_responses": "rejected(400)"} } }
+  - { key: prefixItems, vars: { prompt: "Return JSON with v equal to [1, \"a\"] (number first, then string).", schema: {"type": "object", "properties": {"v": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "integer"}], "items": false, "minItems": 2, "maxItems": 2}}, "required": ["v"], "additionalProperties": false}, reference: {"gemini_generate": "enforced"} } }
+  - { key: root-array, vars: { prompt: "Return a JSON array of two colour names.", schema: {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}, reference: {"openai_chat": "rejected(400)", "openai_responses": "rejected(400)"} } }
+  - { key: integer-vs-number, vars: { prompt: "Return JSON with v set to exactly 3.5.", schema: {"type": "object", "properties": {"v": {"type": "integer"}}, "required": ["v"], "additionalProperties": false}, reference: {"openai_chat": "enforced", "openai_responses": "enforced", "anthropic_messages": "enforced", "gemini_generate": "enforced"} } }
+  - { key: dependentRequired, vars: { prompt: 'Return {"v":{"trigger":true}} exactly. Omit reason.', schema: {type: object, properties: {v: {type: object, properties: {trigger: {type: boolean}, reason: {type: string}}, required: [trigger], additionalProperties: false, dependentRequired: {trigger: [reason]}}}, required: [v], additionalProperties: false}, reference: {openai_chat: 'rejected(400)', openai_responses: 'rejected(400)'} } }
+  - { key: dependentSchemas, vars: { prompt: 'Return {"v":{"trigger":true,"level":1}} exactly.', schema: {type: object, properties: {v: {type: object, properties: {trigger: {type: boolean}, level: {type: integer}}, required: [trigger, level], additionalProperties: false, dependentSchemas: {trigger: {properties: {level: {minimum: 2}}}}}}, required: [v], additionalProperties: false}, reference: {openai_chat: 'rejected(400)', openai_responses: 'rejected(400)'} } }

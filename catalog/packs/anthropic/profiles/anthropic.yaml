@@ -1,0 +1,61 @@
+# Claude 各部署面的来源档案。
+# 全部规则来自 2026-11 的官方文档/SDK 调研（research_notes/评测完整性与边界调研/anthropic_cross_cloud.md），
+# 尚未对真实服务实测，所以 verified 缺省为 false：命中它们只是"与文档描述一致"，不是"已证实"。
+# 拿到真实 key 后：gwprobe run … 再 gwprobe profile-from-run，把实测规则写进 catalog/profiles/measured/，
+# 它们的 verified:true 规则会盖过这里的假设。
+profiles:
+  - id: anthropic-1p-claude
+    title: Claude · Anthropic 官方 API
+    family: anthropic-1p
+    model_family: claude
+    rules:
+      - { signal: anthropic_messages.resp.id_head, op: eq, value: "msg_01", weight: 4, why: "文档示例里的 message id 是 msg_01…" }
+      - { signal: anthropic_messages.resp.tool_id_head, op: eq, value: "toolu_01", weight: 3, why: "文档示例 toolu_01…" }
+      - { signal: "*.hdr.anthropic-organization-id", op: present, weight: 5, why: "1P 响应头带组织 id" }
+      - { signal: "*.hdr.request-id", op: regex, value: "^req_", weight: 3, why: "1P 的 request-id 形如 req_01…（根据两个文档样例推断）" }
+      - { signal: "*.hdr.anthropic-ratelimit-requests-limit", op: present, weight: 3, why: "1P 返回 anthropic-ratelimit-* 头；Foundry 文档明确写了不返回" }
+      - { signal: "*.hdr.x-amzn-requestid", op: absent, weight: 2, decisive: true, why: "出现 AWS 请求头就不是 1P" }
+      - { signal: "*.hdr.apim-request-id", op: absent, weight: 2, decisive: true, why: "出现 Azure APIM 头就不是 1P" }
+      - { signal: limit.images.max, op: eq, value: 600, weight: 5, why: "文档：一次最多 600 张图（200K 上下文模型 100）" }
+      - { signal: limit.images.max_bytes, op: between, value: [7700000, 8000000], weight: 4, why: "文档：单图 10 MB（base64）≈ 原始 7.86e6 字节" }
+      - { signal: limit.tools.name_max_len, op: eq, value: 128, weight: 2, why: "文档：工具名 ^[a-zA-Z0-9_-]{1,128}$" }
+      - { signal: limit.temperature.max_x10, op: eq, value: 10, weight: 4, why: "Anthropic 的 temperature 范围 0–1.0" }
+      - { signal: anthropic_messages.err.message.ID-ant-err-bad-beta, op: regex, value: "Unexpected value\\(s\\)", weight: 4, why: "文档给出的非法 beta 头错误措辞" }
+      - { signal: ep.ant-models.status, op: eq, value: 200, weight: 2, why: "1P 有 /v1/models" }
+      - { signal: ep.ant-batches.status, op: in, value: [200], weight: 2, why: "1P 有 Message Batches；Bedrock/Vertex/Foundry 文档写不支持" }
+      - { signal: thinking.signature_head, op: regex, value: "^E", weight: 2, why: "文档样例 signature 以 E 开头（protobuf 前缀）" }
+  - id: bedrock-claude
+    title: Claude · AWS Bedrock
+    family: aws-bedrock
+    model_family: claude
+    rules:
+      - { signal: anthropic_messages.resp.id_head, op: eq, value: "msg_bdrk_01", weight: 4, why: "Bedrock InvokeModel 历史上的 id 前缀（训练记忆，未在 2026 文档中验证）" }
+      - { signal: anthropic_messages.resp.tool_id_head, op: eq, value: "toolu_bdrk_01", weight: 3, why: "同上（假设）" }
+      - { signal: "*.hdr.x-amzn-requestid", op: present, weight: 5, decisive: true, why: "AWS 服务的响应都带 x-amzn-requestid" }
+      - { signal: "*.hdr.anthropic-organization-id", op: absent, weight: 3, why: "Anthropic 组织头只在 1P 出现" }
+      - { signal: limit.images.max_bytes, op: between, value: [3700000, 4000000], weight: 4, why: "文档：Bedrock 单图 5 MB（base64）≈ 原始 3.93e6 字节" }
+      - { signal: limit.temperature.max_x10, op: eq, value: 10, weight: 2, why: "Claude 的 temperature 范围" }
+      - { signal: ep.ant-batches.status, op: in, value: [404, 405, 501], weight: 2, why: "文档：Bedrock 不支持 Message Batches 端点" }
+  - id: azure-foundry-claude
+    title: Claude · Azure AI Foundry
+    family: azure-foundry
+    model_family: claude
+    rules:
+      - { signal: "*.hdr.apim-request-id", op: present, weight: 5, decisive: true, why: "文档：Foundry 的响应带 request-id 与 apim-request-id" }
+      - { signal: "*.hdr.anthropic-ratelimit-requests-limit", op: absent, weight: 4, why: "文档：Foundry 不返回 anthropic-ratelimit-* 头" }
+      - { signal: "*.hdr.request-id", op: present, weight: 2, why: "文档：同时有 request-id" }
+      - { signal: anthropic_messages.resp.id_head, op: eq, value: "msg_01", weight: 2, why: "文档示例" }
+      - { signal: "*.hdr.anthropic-organization-id", op: absent, weight: 2, why: "组织头只在 1P" }
+      - { signal: limit.images.max_bytes, op: between, value: [7700000, 8000000], weight: 2, why: "文档未单独给出 Foundry 的单图上限，假设同 1P（未证实）" }
+      - { signal: limit.temperature.max_x10, op: eq, value: 10, weight: 2, why: "Claude 的 temperature 范围" }
+  - id: vertex-claude
+    title: Claude · Google Vertex AI
+    family: gcp-vertex
+    model_family: claude
+    rules:
+      - { signal: anthropic_messages.resp.id_head, op: eq, value: "msg_vrtx_01", weight: 3, why: "Vertex 历史上的 id 前缀（训练记忆，未验证）" }
+      - { signal: anthropic_messages.resp.tool_id_head, op: eq, value: "toolu_vrtx_01", weight: 2, why: "同上（假设）" }
+      - { signal: "*.hdr.anthropic-organization-id", op: absent, weight: 2, why: "组织头只在 1P" }
+      - { signal: "*.hdr.x-amzn-requestid", op: absent, weight: 2, why: "不是 AWS" }
+      - { signal: limit.temperature.max_x10, op: eq, value: 10, weight: 2, why: "Claude 的 temperature 范围" }
+      - { signal: ep.ant-batches.status, op: in, value: [404, 405, 501], weight: 2, why: "文档：Vertex（Google 托管）不支持 Message Batches" }

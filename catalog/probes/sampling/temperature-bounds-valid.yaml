@@ -1,0 +1,18 @@
+id: P13-temperature-bounds-${key}
+group: P 特殊逻辑
+title: temperature 合法边界：${key}
+description: ${desc}
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 32
+  temperature: ${val}
+  messages:
+    - role: user
+      content: "Reply with OK."
+expect: { ok: true }
+expand:
+  - { key: zero, vars: { val: 0, desc: "temperature=0（确定性下限）跨四大协议均应被正常受理并生成。" } }
+  - { key: one, vars: { val: 1, desc: "temperature=1（Anthropic 上限 / 通用基准值）跨四大协议均应被正常受理并生成。" } }

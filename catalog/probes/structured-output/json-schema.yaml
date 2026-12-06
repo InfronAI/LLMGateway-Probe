@@ -1,0 +1,30 @@
+id: E4-json-schema-output
+group: E Schema
+title: 合法的 strict 结构化输出
+description: >
+  三家都接受的最小 strict schema。期望返回可解析的 JSON 文本。
+  mock 模式下能看出网关是走原生结构化输出、强制工具调用（tool-forcing）还是退化成提示词。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: json_output
+request:
+  max_tokens: 1024
+  messages:
+    - role: user
+      content: "Return a person named Ada who is 36 years old, as JSON."
+  response_format:
+    name: person
+    strict: true
+    schema:
+      type: object
+      properties:
+        name: { type: string }
+        age: { type: integer }
+      required: [name, age]
+      additionalProperties: false
+expect:
+  ok: true
+  schema_valid: true
+  schema_key_order: true
+  tool_calls_max: 0

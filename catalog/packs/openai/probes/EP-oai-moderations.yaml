@@ -1,0 +1,17 @@
+id: EP-oai-moderations
+group: EP
+title: POST /v1/moderations 是否存在
+capability: openai.moderations
+cost: zero
+scope: platform
+oracle: [shape]
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: POST
+  path: /v1/moderations
+  body: { input: "hello" }
+signals:
+  - { id: ep.oai-moderations.status, from: status }

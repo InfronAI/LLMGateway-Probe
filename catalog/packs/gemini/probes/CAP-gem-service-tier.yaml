@@ -1,0 +1,14 @@
+id: CAP-gem-service-tier
+capability: gemini.service_tier
+group: CAP
+title: Gemini 返回 usageMetadata.serviceTier
+protocols: [gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+scope: platform
+mock_script: text_only
+request:
+  max_tokens: 64
+  messages: [{ role: user, content: 'Say OK.' }]
+extra: { gemini_generate: { serviceTier: standard } }
+expect: { ok: true, body_matches: { usageMetadata.serviceTier: '^(standard|STANDARD)$' } }

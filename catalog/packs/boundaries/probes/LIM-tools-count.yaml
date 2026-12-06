@@ -1,0 +1,21 @@
+id: LIM-tools-count
+group: LIM
+title: 一次请求最多接受多少个工具
+description: 工具数从 1 加到 2048（OpenAI 文档为 128）。
+capability: boundary.tools.count
+cost: high
+oracle: [baseline_diff]
+mock_script: zero_arg_tool
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Call tool_0 now with q set to hello." }
+  max_tokens: 64
+  tools: { $gen: tools, count: "${n}", desc: "Call this tool to answer the user. It takes one string argument q." }
+limit:
+  verify: tool_call
+  signal: tools.max
+  min: 1
+  max: 2048
+  start: 16
+  max_trials: 24

@@ -1,0 +1,380 @@
+{
+  "text_only": [
+    {
+      "text": "Hello from the gwprobe mock upstream."
+    }
+  ],
+  "long_stream_text": [
+    {
+      "text": "HTTP chunked transfer encoding allows a server to send response data in multiple self-contained chunks without knowing the total content length in advance. Each chunk carries its hexadecimal byte size followed by the payload and a terminating zero-length chunk."
+    }
+  ],
+  "thinking_text": [
+    {
+      "text": "17 * 23 = 391.",
+      "thinking": "17 * 20 = 340, 17 * 3 = 51, 340 + 51 = 391."
+    }
+  ],
+  "json_ok": [
+    {
+      "text": "{\"ok\":true}"
+    }
+  ],
+  "schema_refusal": [
+    {
+      "refusal": "I can’t answer this request."
+    }
+  ],
+  "schema_truncated": [
+    {
+      "text": "{\"answer\":",
+      "finish": "length"
+    }
+  ],
+  "single_tool_call": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "city": "Paris"
+          }
+        }
+      ]
+    },
+    {
+      "text": "It is 21°C and sunny in Paris."
+    }
+  ],
+  "parallel_tool_calls": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "city": "Paris"
+          }
+        },
+        {
+          "tool": 0,
+          "args": {
+            "city": "Tokyo"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Paris is sunny, Tokyo is rainy."
+    }
+  ],
+  "zero_arg_tool": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "args": {}
+        }
+      ]
+    },
+    {
+      "text": "Done."
+    }
+  ],
+  "invalid_json_args": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "raw_args": "{\"city\": \"Par"
+        }
+      ]
+    },
+    {
+      "text": "Done."
+    }
+  ],
+  "thinking_tool": [
+    {
+      "thinking": "I should call the weather tool for Paris.",
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "city": "Paris"
+          }
+        }
+      ]
+    },
+    {
+      "thinking": "The tool says it is sunny.",
+      "text": "It is sunny in Paris."
+    }
+  ],
+  "length_cut": [
+    {
+      "text": "This answer is cut off because",
+      "finish": "length"
+    }
+  ],
+  "upstream_400": [
+    {
+      "error": {
+        "status": 400,
+        "message": "mock upstream rejected the request"
+      }
+    }
+  ],
+  "agent_research": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "query": "gateway thought signature drop rate"
+          }
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "tool": 1,
+          "args": {
+            "id": "doc-1"
+          }
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "tool": 2,
+          "args": {
+            "expression": "38 * 2"
+          }
+        }
+      ]
+    },
+    {
+      "text": "According to [doc-1], 38% of gateways drop signatures; doubled that is 76."
+    }
+  ],
+  "tool_error_recovery": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "key": "region"
+          }
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "key": "region"
+          }
+        }
+      ]
+    },
+    {
+      "text": "The region is eu-west-1 (recovered after one retry)."
+    }
+  ],
+  "code_snippet_tool": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "path": "src/demo.ts",
+            "code": "const msg = \"你好 🌍 \\\"quoted\\\"\\nline2\\\\end\";\nconsole.log(msg);"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Snippet written to src/demo.ts."
+    }
+  ],
+  "empty_tool_result": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "scope": "all"
+          }
+        }
+      ]
+    },
+    {
+      "text": "No warnings found."
+    }
+  ],
+  "echo_pong": [
+    {
+      "text": "PONG-7731"
+    }
+  ],
+  "grammar_call": [
+    {
+      "calls": [
+        {
+          "name": "validate_code",
+          "custom": "CODE:431"
+        }
+      ]
+    },
+    {
+      "text": "Code validated."
+    }
+  ],
+  "choose_other_tool": [
+    {
+      "calls": [
+        {
+          "tool": 1,
+          "args": {
+            "city": "Paris"
+          }
+        }
+      ]
+    }
+  ],
+  "custom_tool_call": [
+    {
+      "calls": [
+        {
+          "name": "apply_patch",
+          "custom": "*** Begin Patch\n*** Add File: hello.txt\n+hello\n*** End Patch"
+        }
+      ]
+    },
+    {
+      "text": "Patch applied."
+    }
+  ],
+  "builtin_client_tool": [
+    {
+      "calls": [
+        {
+          "name": "bash",
+          "args": {
+            "command": "ls -la"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Listed."
+    }
+  ],
+  "edge_args": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "text": "héllo 🌍 世界 \u0000 \" \\ \n\t end",
+            "nested": {
+              "a": {
+                "b": {
+                  "c": {
+                    "d": {
+                      "e": {
+                        "f": {
+                          "g": [
+                            1,
+                            2,
+                            {
+                              "h": "deep"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "big": "12345678901234567890",
+            "empty_list": [],
+            "flag": false
+          }
+        }
+      ]
+    },
+    {
+      "text": "Echoed."
+    }
+  ],
+  "truncated_tool_call": [
+    {
+      "calls": [
+        {
+          "tool": 0,
+          "raw_args": "{\"path\": \"/tmp/a-very-long-file-na"
+        }
+      ],
+      "finish": "length"
+    }
+  ],
+  "rate_limit": [
+    {
+      "error": {
+        "status": 429,
+        "message": "mock rate limit exceeded",
+        "headers": {
+          "retry-after": "7"
+        }
+      }
+    }
+  ],
+  "overloaded": [
+    {
+      "error": {
+        "status": 529,
+        "message": "mock overloaded"
+      }
+    }
+  ],
+  "server_error_html": [
+    {
+      "error": {
+        "status": 502,
+        "message": "Bad Gateway",
+        "html": true
+      }
+    }
+  ],
+  "stream_error": [
+    {
+      "stream_error": true
+    }
+  ],
+  "thinking_parallel_tools": [
+    {
+      "thinking": "I need both the Paris weather and the current UTC time.",
+      "text": "Checking weather and time now.",
+      "calls": [
+        {
+          "tool": 0,
+          "args": {
+            "city": "Paris"
+          }
+        },
+        {
+          "tool": 1,
+          "args": {}
+        }
+      ]
+    },
+    {
+      "text": "Paris is sunny and the UTC time has been fetched."
+    }
+  ]
+}

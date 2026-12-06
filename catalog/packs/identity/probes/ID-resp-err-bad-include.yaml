@@ -1,0 +1,13 @@
+id: ID-resp-err-bad-include
+group: ID
+title: Responses：include 取非法值
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [openai_responses]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  openai_responses: { include: [gwprobe.bogus] }

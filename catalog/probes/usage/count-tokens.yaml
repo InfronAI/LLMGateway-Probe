@@ -1,0 +1,28 @@
+id: P11-count-tokens
+group: P 特殊逻辑
+title: /v1/messages/count_tokens
+description: >
+  Anthropic 的 token 计数端点：不带 max_tokens，响应是 {input_tokens}。许多网关不实现、或直接返回 404。
+  带工具时计数里包含固定的工具系统提示开销。
+protocols: [anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: zero
+mock_script: text_only
+path: { anthropic_messages: "+/count_tokens" }
+request:
+  max_tokens: 1
+  messages:
+    - role: user
+      content: "How many tokens is this message?"
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+omit: { anthropic_messages: [max_tokens] }
+# 带一个工具的请求，真实计数远大于 30；返回 1 / 0 这类占位数的网关（sub2api#657 曾伪造 200）会被抓到
+expect: { ok: true, body_has: [input_tokens], body_matches: { input_tokens: "^([3-9][0-9]|[1-9][0-9]{2,})$" } }

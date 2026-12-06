@@ -1,0 +1,47 @@
+id: V5-adjacent-assistant-history
+group: V 语义验证
+title: 相邻 assistant 消息（文本 + 工具调用）回放不丢工具调用
+description: >
+  Agent 压缩 / 重放后的历史里常见"assistant 文本"紧跟"assistant 工具调用"。把相邻同角色消息合并的网关
+  可能丢掉后一条的 tool_calls（new-api#7920），于是后面的 tool 结果成了孤儿，上游返回 400；
+  或者静默改写成一条消息。官方 OpenAI / Anthropic 都接受这种历史。
+protocols: [openai_chat, anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 100
+  messages:
+    - role: user
+      content: "placeholder"
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+extra:
+  openai_chat:
+    messages:
+      - { role: user, content: "What is the weather in Paris? Use the tool." }
+      - { role: assistant, content: "Let me check that for you." }
+      - role: assistant
+        content: null
+        tool_calls:
+          - { id: call_v5adjacentaaaaaaaaaaaa, type: function, function: { name: get_weather, arguments: "{\"city\":\"Paris\"}" } }
+      - { role: tool, tool_call_id: call_v5adjacentaaaaaaaaaaaa, content: "{\"temperature_c\":21,\"condition\":\"sunny\"}" }
+      - { role: user, content: "Thanks. Summarize that in one short sentence." }
+  anthropic_messages:
+    messages:
+      - { role: user, content: "What is the weather in Paris? Use the tool." }
+      - { role: assistant, content: [{ type: text, text: "Let me check that for you." }] }
+      - role: assistant
+        content: [{ type: tool_use, id: toolu_v5adjacentaaaaaaaaaaaa, name: get_weather, input: { city: Paris } }]
+      - role: user
+        content:
+          - { type: tool_result, tool_use_id: toolu_v5adjacentaaaaaaaaaaaa, content: "{\"temperature_c\":21,\"condition\":\"sunny\"}" }
+          - { type: text, text: "Thanks. Summarize that in one short sentence." }
+expect: { ok: true }

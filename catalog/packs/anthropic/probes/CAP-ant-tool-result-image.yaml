@@ -1,0 +1,26 @@
+id: CAP-ant-tool-result-image
+group: CAP
+title: tool_result 里带图片块
+description: 历史里伪造一次工具调用与带图片的工具结果。把 tool_result 里的图片块丢掉或报错的网关会在这里暴露。
+capability: catalog.20.multimodal_tool_results
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+mock_script: text_only
+request:
+  messages:
+    - { role: user, content: "placeholder" }
+  max_tokens: 256
+  reasoning: { mode: "off" }
+extra:
+  anthropic_messages:
+    tools: [{ name: get_chart, description: Return a chart image., input_schema: { type: object, properties: {} } }]
+    messages:
+      - { role: user, content: "Call get_chart and describe what it returned." }
+      - { role: assistant, content: [{ type: tool_use, id: toolu_01gwprobe0000000000000, name: get_chart, input: {} }] }
+      - role: user
+        content:
+          - type: tool_result
+            tool_use_id: toolu_01gwprobe0000000000000
+            content: [{ type: image, source: { type: base64, media_type: image/png, data: { $gen: png_b64, w: 16, h: 16 } } }]
+expect: { ok: true }

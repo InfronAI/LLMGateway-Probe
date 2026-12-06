@@ -1,0 +1,21 @@
+id: CAP-ant-skills
+group: CAP
+title: Agent Skills：container.skills + code_execution
+capability: anthropic.skills
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Create a one-sheet spreadsheet with the numbers 1 to 3 in column A." }
+  max_tokens: 2048
+  raw_tools:
+    anthropic_messages: [{ type: code_execution_20250825, name: code_execution }]
+extra:
+  anthropic_messages:
+    container: { skills: [{ type: anthropic, skill_id: xlsx, version: latest }] }
+headers:
+  anthropic_messages: { anthropic-beta: "code-execution-2025-08-25,skills-2025-10-02" }
+expect: { ok: true, server_tool: true }

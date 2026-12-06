@@ -1,0 +1,15 @@
+id: CAP-gem-include-thoughts
+group: CAP
+title: thinkingConfig.includeThoughts：响应里出现 thought:true 的 part
+capability: gemini.include_thoughts
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+mock_script: thinking_text
+request:
+  messages:
+    - { role: user, content: "What is 17 * 23? Think briefly." }
+  max_tokens: 1024
+extra:
+  gemini_generate: { generationConfig: { thinkingConfig: { includeThoughts: true } } }
+expect: { ok: true, body_matches: { candidates.0.content.parts.*.thought: "^true$" } }

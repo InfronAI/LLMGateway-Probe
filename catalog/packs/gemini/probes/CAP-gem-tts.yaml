@@ -1,0 +1,22 @@
+id: CAP-gem-tts
+group: CAP
+title: TTS：响应里有 audio/* 的 inlineData
+description: 模型名 gemini-2.5-flash-preview-tts 来自调研笔记，会变，需要时改 path。
+capability: gemini.tts
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Say cheerfully: have a wonderful day." }
+  max_tokens: 1024
+path:
+  gemini_generate: /v1beta/models/gemini-2.5-flash-preview-tts:generateContent
+extra:
+  gemini_generate:
+    generationConfig:
+      responseModalities: [AUDIO]
+      speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: Kore } } }
+expect: { ok: true, body_matches: { candidates.0.content.parts.*.inlineData.mimeType: "^audio/" } }

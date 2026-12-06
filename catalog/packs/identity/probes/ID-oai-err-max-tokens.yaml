@@ -1,0 +1,13 @@
+id: ID-oai-err-max-tokens
+group: ID
+title: max_tokens / max_completion_tokens 超大
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  openai_chat: { max_completion_tokens: 999999999 }

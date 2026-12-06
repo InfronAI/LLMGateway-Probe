@@ -1,0 +1,73 @@
+# 自动生成（gwprobe spec-gen）。不要手改。
+id: AUTO-tool-gem-${key}
+group: AUTO
+title: auto
+description: 由 gwprobe spec-gen 从 specs/gemini.json Tool 自动生成：声明这一种工具类型，看目标是接受、丢弃还是拒绝（与基线对照）。不证明工具真的执行。
+cost: low
+oracle:
+  - baseline_diff
+protocols:
+  - gemini_generate
+request:
+  messages:
+    - role: user
+      content: Reply with the single word OK.
+  max_tokens: 16
+expand:
+  - key: codeExecution
+    override:
+      title: gemini_generate 工具声明 codeExecution
+      request:
+        raw_tools:
+          gemini_generate:
+            - codeExecution: {}
+  - key: googleSearch
+    override:
+      title: gemini_generate 工具声明 googleSearch
+      request:
+        raw_tools:
+          gemini_generate:
+            - googleSearch: {}
+  - key: fileSearch
+    override:
+      title: gemini_generate 工具声明 fileSearch
+      request:
+        raw_tools:
+          gemini_generate:
+            - fileSearch: {}
+  - key: googleMaps
+    override:
+      title: gemini_generate 工具声明 googleMaps
+      request:
+        raw_tools:
+          gemini_generate:
+            - googleMaps: {}
+  - key: mcpServers
+    override:
+      title: gemini_generate 工具声明 mcpServers
+      request:
+        raw_tools:
+          gemini_generate:
+            - mcpServers:
+                - {}
+  - key: computerUse
+    override:
+      title: gemini_generate 工具声明 computerUse
+      request:
+        raw_tools:
+          gemini_generate:
+            - computerUse: {}
+  - key: urlContext
+    override:
+      title: gemini_generate 工具声明 urlContext
+      request:
+        raw_tools:
+          gemini_generate:
+            - urlContext: {}
+  - key: googleSearchRetrieval
+    override:
+      title: gemini_generate 工具声明 googleSearchRetrieval
+      request:
+        raw_tools:
+          gemini_generate:
+            - googleSearchRetrieval: {}

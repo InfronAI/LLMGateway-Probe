@@ -1,0 +1,28 @@
+id: E2-strict-tool-missing-ap
+group: E Schema
+title: strict 工具缺 additionalProperties:false（应失败）
+description: >
+  OpenAI strict 函数要求每个 object 都有 additionalProperties:false 且所有属性都在 required 里。
+  Responses 显式 strict:true 而 schema 不合规会 400；Chat 同理。
+protocols: [openai_chat, openai_responses]
+oracle: [should_fail]
+cost: zero
+mock_script: single_tool_call
+request:
+  max_tokens: 128
+  messages:
+    - role: user
+      content: "Call get_weather for Paris."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      strict: true
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+          unit: { type: string }
+        required: [city]
+expect:
+  ok: false
+  status: [400]

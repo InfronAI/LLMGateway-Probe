@@ -1,0 +1,32 @@
+id: T10-gemini-tool-choice-${key}
+group: T 内置工具与搜索
+title: Gemini 函数调用模式 ${key}
+protocols: [gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: ${script}
+request:
+  max_tokens: 512
+  messages: [{ role: user, content: 'Reply with the weather in Paris. Use a tool if required.' }]
+  tools:
+    - { name: get_weather, parameters: { type: object, properties: { city: { type: string } }, required: [city] } }
+    - { name: get_time, parameters: { type: object, properties: { city: { type: string } }, required: [city] } }
+extra: { gemini_generate: { toolConfig: { functionCallingConfig: '${config}' } } }
+expect: ${expect}
+expand:
+  - key: any-allowed
+    vars:
+      script: choose_other_tool
+      config: { mode: ANY, allowedFunctionNames: [get_weather] }
+      expect: { ok: true, tool_calls_min: 1, allowed_tool_names: [get_weather] }
+  - key: none
+    vars:
+      script: single_tool_call
+      config: { mode: NONE }
+      expect: { ok: true, tool_calls_max: 0 }
+  - key: validated-text
+    vars:
+      script: text_only
+      config: { mode: VALIDATED, allowedFunctionNames: [get_weather] }
+      expect: { ok: true, tool_calls_max: 0, body_has: [candidates.0.content.parts.0.text] }
+    override: { mock_only: true }

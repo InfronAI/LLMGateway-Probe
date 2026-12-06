@@ -1,0 +1,17 @@
+id: R6-reasoning-budget-exhaust
+group: R 推理控制
+title: 输出预算很小时推理吃掉预算
+description: >
+  max_tokens 只有 48 且开启高强度推理：推理会先用光预算，通常得到 length 且正文为空。
+  观察网关是否悄悄抬高了 max_tokens（mock 模式会记录）或把空回答包装成 stop。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: reasoning_aware
+request:
+  max_tokens: 48
+  reasoning: { effort: high }
+  messages:
+    - role: user
+      content: "Is 3599 a prime number? Think it through step by step, then answer."
+expect: { ok: true }

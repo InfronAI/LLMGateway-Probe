@@ -1,0 +1,17 @@
+id: V1c-pdf-document-readback
+group: V 语义验证
+title: PDF 文档内联附件透传与正文回读
+description: >
+  附带一份包含可读口令 GWPROBE-PDF-4091 的单页 PDF，覆盖 Anthropic document、OpenAI Chat file、Responses input_file 与 Gemini inlineData application/pdf。若网关丢弃或不支持文档块，模型将无法回读口令。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: pdf_readback
+request:
+  max_tokens: 512
+  temperature: 0
+  messages:
+    - role: user
+      content: "Read the attached PDF document and repeat the exact code printed on page 1 (format GWPROBE-PDF-xxxx)."
+  attachments: { $gen: pdf, pages: 1, text: "GWPROBE-PDF-4091" }
+expect: { ok: true, text_matches: ["GWPROBE-PDF-4091"] }

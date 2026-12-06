@@ -1,0 +1,16 @@
+id: CAP-gem-media-res-high
+group: CAP
+title: mediaResolution=HIGH：图片输入 token（对照组）
+capability: gemini.media_resolution
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Describe the image in one word." }
+  max_tokens: 16
+  attachments: { $gen: images, count: 1, w: 768, h: 768, noise: true }
+extra:
+  gemini_generate: { generationConfig: { mediaResolution: MEDIA_RESOLUTION_HIGH } }
+expect: { ok: true }

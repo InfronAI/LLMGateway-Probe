@@ -1,0 +1,19 @@
+id: F1-invalid-key
+group: F 错误
+title: 无效 key 的状态码与错误信封
+description: >
+  期望 401，且错误信封符合入站协议：OpenAI 为 {error:{message,type,param,code}}，
+  Anthropic 为 {type:"error", error:{type,message}}。网关常把信封归一化或把 code 改成数字。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [should_fail, baseline_diff]
+cost: zero
+mock_script: text_only
+auth: invalid
+request:
+  max_tokens: 16
+  messages:
+    - role: user
+      content: "hi"
+expect:
+  ok: false
+  status: [401]

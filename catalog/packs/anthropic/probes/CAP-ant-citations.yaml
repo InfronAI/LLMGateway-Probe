@@ -1,0 +1,20 @@
+id: CAP-ant-citations
+group: CAP
+title: document 块 + citations.enabled：回答带引用
+capability: anthropic.citations
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [anthropic_messages]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "placeholder" }
+  max_tokens: 128
+extra:
+  anthropic_messages:
+    messages:
+      - role: user
+        content:
+          - { type: document, source: { type: text, media_type: text/plain, data: "The grass is green. The sky is blue." }, title: Colors, citations: { enabled: true } }
+          - { type: text, text: "What color is the grass? Cite the document." }
+expect: { ok: true, citations_min: 1, body_has: [content.0.citations.0.cited_text] }

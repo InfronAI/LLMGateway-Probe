@@ -1,0 +1,88 @@
+id: gateway-litellm
+title: gateway-litellm
+family: gateway-litellm
+verified: true
+layer: gateway
+notes: learned from target "litellm-oai,litellm-anth" at
+  2026-11-27T04:10:08.167Z, minus the baseline "deepseek"
+rules:
+  - id: err.wrapper.litellm
+    signal: "*.err.wrapper"
+    op: eq
+    value: litellm
+    weight: 4
+    verified: true
+    why: gateway error wrapper observed in error responses (survives header
+      stripping)
+  - id: hdr.x-litellm-attempted-fallbacks
+    signal: "*.hdr.x-litellm-attempted-fallbacks"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-attempted-retries
+    signal: "*.hdr.x-litellm-attempted-retries"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-call-id
+    signal: "*.hdr.x-litellm-call-id"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-key-spend
+    signal: "*.hdr.x-litellm-key-spend"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-model-group
+    signal: "*.hdr.x-litellm-model-group"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-model-id
+    signal: "*.hdr.x-litellm-model-id"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-model-name
+    signal: "*.hdr.x-litellm-model-name"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-overhead-duration-ms
+    signal: "*.hdr.x-litellm-overhead-duration-ms"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-response-cost
+    signal: "*.hdr.x-litellm-response-cost"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-response-duration-ms
+    signal: "*.hdr.x-litellm-response-duration-ms"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-timeout
+    signal: "*.hdr.x-litellm-timeout"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-litellm-version
+    signal: "*.hdr.x-litellm-version"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source

@@ -1,0 +1,24 @@
+id: CAP-gem-structured-with-tools
+group: CAP
+title: 先执行函数，再按 schema 返回最终答案
+capability: gemini.structured_output_with_tools
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+mock_script: structured_tool_answer
+request:
+  messages:
+    - { role: user, content: "Call get_weather for Paris. After the result return JSON with the answer string containing the reading code supplied by the tool." }
+  max_tokens: 512
+  tools:
+    - { name: get_weather, description: Get the weather for a city., parameters: { type: object, properties: { city: { type: string } }, required: [city] } }
+extra:
+  gemini_generate:
+    generationConfig:
+      responseMimeType: application/json
+      responseJsonSchema: { type: object, properties: { answer: { type: string } }, required: [answer] }
+agent:
+  max_turns: 3
+  sim: { get_weather: { result: { city: Paris, code: WX-431 } } }
+expect_first: { ok: true, tool_calls_min: 1, allowed_tool_names: [get_weather] }
+expect: { ok: true, agent_done: true, turns_min: 2, tool_calls_max: 0, schema_valid: true, text_matches: [WX-431] }

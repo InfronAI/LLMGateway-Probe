@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gwprobe"
+version = "0.1.0"
+description = "Black-box compatibility measurements for LLM API gateways"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["PyYAML>=6.0.1,<7", "jsonschema>=4.18,<5"]
+
+[project.scripts]
+gwprobe = "gwprobe.cli:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/gwprobe", "catalog", "specs/ignore.yaml", "specs/baseline.json"]
+sources = {"src/gwprobe" = "gwprobe", "catalog" = "gwprobe/data/catalog", "specs" = "gwprobe/data/specs"}
+dev-mode-dirs = ["src"]
+exclude = [
+  "catalog/probes/client-replays/claude-code/**",
+  "catalog/probes/K_real/KR-claude-*",
+]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "catalog/probes/client-replays/claude-code/**",
+  "catalog/probes/K_real/KR-claude-*",
+]
+include = [
+  "/src/gwprobe", "/catalog", "/specs/baseline.json", "/specs/ignore.yaml", "/specs/fetch.py",
+  "/tests", "/examples/config", "/examples/results",
+  "/docs", "/README.md", "/README.en.md", "/LICENSE",
+]

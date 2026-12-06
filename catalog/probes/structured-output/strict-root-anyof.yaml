@@ -1,0 +1,25 @@
+id: E1-strict-root-anyof
+group: E Schema
+title: strict 结构化输出根为 anyOf（应失败）
+description: >
+  OpenAI strict 要求根是 object 且不能是 anyOf，官方返回 400 invalid_json_schema。
+  网关放行说明 strict 被丢弃或 schema 被改写。
+protocols: [openai_chat, openai_responses]
+oracle: [should_fail]
+cost: zero
+mock_script: json_output
+request:
+  max_tokens: 128
+  messages:
+    - role: user
+      content: "Return a JSON object."
+  response_format:
+    name: either
+    strict: true
+    schema:
+      anyOf:
+        - { type: object, properties: { a: { type: string } }, required: [a], additionalProperties: false }
+        - { type: object, properties: { b: { type: number } }, required: [b], additionalProperties: false }
+expect:
+  ok: false
+  status: [400]

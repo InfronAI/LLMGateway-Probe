@@ -1,0 +1,16 @@
+id: EP-gem-batches
+group: EP
+title: GET /v1beta/batches 是否存在
+capability: gemini.batch
+cost: zero
+scope: platform
+oracle: [shape]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1beta/batches?pageSize=1
+signals:
+  - { id: ep.gem-batches.status, from: status }

@@ -1,0 +1,16 @@
+id: CAP-gem-thinking-level
+group: CAP
+title: thinkingLevel=HIGH：usageMetadata.thoughtsTokenCount > 0
+description: Gemini 3 以上才有 thinkingLevel；更早的模型会拒绝该字段。
+capability: gemini.thinking_level
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+mock_script: thinking_text
+request:
+  messages:
+    - { role: user, content: "What is 17 * 23? Think carefully." }
+  max_tokens: 2048
+extra:
+  gemini_generate: { generationConfig: { thinkingConfig: { thinkingLevel: HIGH } } }
+expect: { ok: true, body_matches: { usageMetadata.thoughtsTokenCount: "^[1-9]" } }

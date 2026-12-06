@@ -1,0 +1,16 @@
+# Each question selects existing probes. A probe can supply evidence for several questions.
+wire_changes:
+  title: 请求与响应改写
+  probes: [A1-single-tool-roundtrip, A2-parallel-tools, A5-response-fields, B1-tool-choice-none, B2-parallel-false, B3-forced-named-tool, C1-reasoning-signature-roundtrip, D1-stream-tool-call, D2-stream-include-usage, D3-stream-pacing, E4-json-schema-output, F1-invalid-key, F2-malformed-request, R2-thinking-off, H1-hidden-prompt-overhead, H2-token-count-linearity]
+limits:
+  title: 参数规模边界
+  probes: [LIM-schema-enum-size, LIM-images-count, LIM-tools-count, LIM-stop-seqs, LIM-tool-name-len]
+upstream:
+  title: 上游供应商与模型家族
+  probes: [ID-ant-*, ID-gem-*, ID-oai-*, ID-resp-*, ID-tok-*]
+gateway:
+  title: 网关与服务框架
+  probes: [ID-ant-shape-fixed-prompt, ID-gem-shape-fixed-prompt, ID-oai-shape-fixed-prompt, F1-invalid-key, F2-malformed-request]
+compatibility:
+  title: 兼容性问题
+  probes: [A1-single-tool-roundtrip, A5-response-fields, D1-stream-tool-call, E1-strict-root-anyof, E4-json-schema-output, G1-research-loop, P1-stop-sequence, R2-thinking-off]

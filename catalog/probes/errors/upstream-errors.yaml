@@ -1,0 +1,46 @@
+id: P9-upstream-${key}
+group: P 特殊逻辑
+title: 上游错误的透传（${key}）
+description: ${desc}
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [should_fail]
+cost: zero
+mock_only: true
+mock_script: ${script}
+tolerate: ${tolerate}
+request:
+  max_tokens: 64
+  stream: "${stream}"
+  messages:
+    - role: user
+      content: "hi"
+expect: ${expect}
+expand:
+  - key: rate-limit
+    vars:
+      script: rate_limit
+      stream: false
+      tolerate: []
+      expect: { ok: false, status: [429], headers_equal: { retry-after: '7' } }
+      desc: 上游 429 + retry-after:7。状态码要保持 429，retry-after 头不能丢，否则客户端无法退避。
+  - key: overloaded
+    vars:
+      script: overloaded
+      stream: false
+      tolerate: []
+      expect: { ok: false, status: [529, 503] }
+      desc: 上游过载（Anthropic 529，其它 503）。网关不应把它变成 400 / 500，也不应变成 200。
+  - key: html-502
+    vars:
+      script: server_error_html
+      stream: false
+      tolerate: [TYPE_CHANGED]
+      expect: { ok: false, status: [502] }
+      desc: 上游返回 HTML 的 502。状态码应保持；错误体是不是被转成 JSON 信封由静态检查单独记录。
+  - key: stream-error
+    vars:
+      script: stream_error
+      stream: true
+      tolerate: [STREAM_GRAMMAR]
+      expect: { ok: false, status: [200], stream_error: true }
+      desc: 流到一半上游出错。错误必须以错误事件送达客户端，不能被吞掉后悄悄结束流。

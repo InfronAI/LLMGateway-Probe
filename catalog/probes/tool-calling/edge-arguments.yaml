@@ -1,0 +1,33 @@
+id: P7-edge-arguments
+group: P 特殊逻辑
+title: 边界参数的原样往返
+description: >
+  仅 mock 模式：上游吐出带 emoji、中文、NUL、引号、反斜杠、换行、8 层嵌套、空数组、20 位数字字符串的参数。
+  经网关后内容必须一致（RESPONSE_REWRITE）；内容一致但字节不同（转义或空白被重排）记 S4。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape]
+cost: zero
+mock_only: true
+mock_script: edge_args
+request:
+  max_tokens: 500
+  messages:
+    - role: user
+      content: "Call the echo tool."
+  tools:
+    - name: echo
+      description: Echo the arguments back.
+      parameters:
+        type: object
+        properties:
+          text: { type: string }
+          nested: { type: object }
+          big: { type: string }
+          empty_list: { type: array, items: {} }
+          flag: { type: boolean }
+        additionalProperties: false
+agent:
+  max_turns: 3
+  sim:
+    echo: { builtin: echo }
+expect_first: { ok: true, tool_calls_min: 1 }

@@ -1,0 +1,26 @@
+id: K-CC6-cache-breakpoints-over-limit
+group: K Agent 接入
+title: Claude Code：5 个 cache_control 断点（应失败探针）
+description: >
+  Anthropic 最多允许 4 个 cache_control 断点，超过返回 400。返回 200 说明网关把 cache_control 整个剥掉了
+  （缓存失效但请求"成功"），或上游根本不校验。mock 模式下 cache_control 被剥掉会被单独记为 REQUEST_REWRITE。
+protocols: [anthropic_messages]
+oracle: [should_fail, baseline_diff]
+cost: zero
+mock_script: text_only
+severity: S3
+path: { anthropic_messages: "+?beta=true" }
+request:
+  max_tokens: 64
+  messages:
+    - role: user
+      content: "hi"
+extra:
+  anthropic_messages:
+    system:
+      - { type: text, text: "Block one.", cache_control: { type: ephemeral } }
+      - { type: text, text: "Block two.", cache_control: { type: ephemeral } }
+      - { type: text, text: "Block three.", cache_control: { type: ephemeral } }
+      - { type: text, text: "Block four.", cache_control: { type: ephemeral } }
+      - { type: text, text: "Block five.", cache_control: { type: ephemeral } }
+expect: { ok: false }

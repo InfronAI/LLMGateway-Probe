@@ -1,0 +1,19 @@
+# Gemini 的来源档案（文档/错误路径观察，未用有效 key 实测）。
+# 来源：research_notes/评测完整性与边界调研/gemini_vertex_and_catalog.md。调研者只有无效 key，所以成功路径的头与 responseId 形状没有观察到。
+profiles:
+  - id: gemini-ai-studio
+    title: Gemini · AI Studio（generativelanguage.googleapis.com）
+    family: gemini-ai-studio
+    model_family: gemini
+    rules:
+      - { signal: gemini_generate.hdr.server, op: eq, value: "scaffolding on HT", weight: 4, why: "观察（错误路径）：server: scaffolding on HTTPServer2；值只取前 16 字符" }
+      - { signal: gemini_generate.hdr.server-timing, op: present, weight: 3, why: "观察（错误路径）：AI Studio 带 server-timing，Vertex 没有" }
+      - { signal: gemini_generate.err.envelope, op: eq, value: google, weight: 2, why: "Google 错误信封 {error:{code,message,status}}" }
+      - { signal: limit.temperature.max_x10, op: eq, value: 20, weight: 1, why: "discovery 文档：0–2（与排障页的 0–1 有冲突，需实测）" }
+  - id: gemini-vertex
+    title: Gemini · Vertex AI
+    family: gcp-vertex-gemini
+    model_family: gemini
+    rules:
+      - { signal: gemini_generate.err.envelope, op: eq, value: google, weight: 2, why: "Google 错误信封" }
+      - { signal: gemini_generate.hdr.server-timing, op: absent, weight: 3, why: "观察（错误路径）：Vertex 不带 server-timing" }

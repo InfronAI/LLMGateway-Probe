@@ -1,0 +1,29 @@
+id: K-PI3-shape-${key}
+group: K Agent 接入
+title: pi 的消息形状兼容开关：${key}
+description: ${desc}
+protocols: ${protocols}
+oracle: [shape, baseline_diff]
+cost: low
+severity: S3
+mock_script: text_only
+request:
+  max_tokens: 300
+  messages: ${messages}
+expect: { ok: true }
+expand:
+  - key: developer-role
+    vars:
+      desc: "supportsDeveloperRole：第一条消息是 developer（OpenAI 新一代 system）。不支持的后端会 400（codex#9392）。"
+      protocols: [openai_chat, openai_responses]
+      messages: [{ role: developer, content: "Always answer tersely." }, { role: user, content: "Reply with the single word OK." }]
+  - key: two-system
+    vars:
+      desc: "supportsMultipleSystemMessages：开头两条连续的 system。很多模板只允许一条。"
+      protocols: [openai_chat, openai_responses, anthropic_messages, gemini_generate]
+      messages: [{ role: system, content: "You are terse." }, { role: system, content: "Never use exclamation marks." }, { role: user, content: "Reply with the single word OK." }]
+  - key: mid-conversation-system
+    vars:
+      desc: "supportsMidConvoSystemMessages：对话中间夹一条 system。Anthropic / 多数本地模板会拒绝或要求折叠。"
+      protocols: [openai_chat, openai_responses, anthropic_messages, gemini_generate]
+      messages: [{ role: user, content: "Hello." }, { role: assistant, content: "Hi." }, { role: system, content: "From now on answer in capital letters." }, { role: user, content: "Reply with the single word OK." }]

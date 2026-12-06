@@ -1,0 +1,18 @@
+id: CAP-gem-response-json-schema
+group: CAP
+title: generationConfig.responseJsonSchema（标准 JSON Schema 子集）
+capability: gemini.response_json_schema
+cost: low
+oracle: [shape, baseline_diff]
+mock_script: json_ok
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Return an object with ok=true." }
+  max_tokens: 64
+extra:
+  gemini_generate:
+    generationConfig:
+      responseMimeType: application/json
+      responseJsonSchema: { type: object, properties: { ok: { type: boolean } }, required: [ok], additionalProperties: false }
+expect: { ok: true, schema_valid: true }

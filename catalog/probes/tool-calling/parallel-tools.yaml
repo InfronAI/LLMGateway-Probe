@@ -1,0 +1,32 @@
+id: A2-parallel-tools
+group: A 形状
+title: 并行双调用与多结果回传
+description: >
+  一轮内两个工具调用。OpenAI 的 index 应从 0 连续；Anthropic 是多个 tool_use 块；
+  第二轮的多个 tool_result 必须全部放在紧随其后的 user 消息最前面。
+protocols: [openai_chat, anthropic_messages, openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: parallel_tool_calls
+request:
+  max_tokens: 512
+  messages:
+    - role: user
+      content: "Get the current weather for Paris and for Tokyo. Call get_weather once per city, in parallel, in a single turn."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+followup:
+  tool_results:
+    "*": { condition: sunny }
+expect_first:
+  ok: true
+  tool_calls_min: 2
+expect:
+  ok: true

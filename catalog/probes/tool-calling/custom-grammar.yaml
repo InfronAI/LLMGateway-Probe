@@ -1,0 +1,19 @@
+id: T9-custom-grammar
+group: T 内置工具与搜索
+title: Responses 自定义 grammar 工具的流式输入与结果回填
+protocols: [openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: grammar_call
+request:
+  max_tokens: 256
+  stream: true
+  messages: [{ role: user, content: "Call validate_code with the literal CODE:431, then confirm it was validated." }]
+  raw_tools:
+    openai_responses:
+      - { type: custom, name: validate_code, format: { type: grammar, syntax: regex, definition: 'CODE:[0-9]{3}' } }
+agent:
+  max_turns: 3
+  sim: { validate_code: { result: 'Code validated.' } }
+expect_first: { ok: true, stream_valid: true, allowed_tool_names: [validate_code], tool_calls_min: 1, body_matches: { output.*.input: '^CODE:431$' } }
+expect: { ok: true, agent_done: true, turns_min: 2, text_matches: [validated] }

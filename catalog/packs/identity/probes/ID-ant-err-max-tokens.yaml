@@ -1,0 +1,13 @@
+id: ID-ant-err-max-tokens
+group: ID
+title: max_tokens 超大：错误里常带着该模型的输出上限
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  anthropic_messages: { max_tokens: 99999999 }

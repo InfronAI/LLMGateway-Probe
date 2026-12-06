@@ -1,0 +1,43 @@
+id: V5b-assistant-empty-content-tool-history
+group: V 语义验证
+title: assistant 空文本 + tool_calls 历史消息回放兼容
+description: >
+  工具调用轮常见的历史形态：OpenAI Chat 的 assistant 消息为 content="" + tool_calls；Anthropic 的 assistant 内容仅含 tool_use 而无文本块。转译或清洗历史消息失败的网关会丢弃消息或报 400。
+protocols: [openai_chat, anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 100
+  messages:
+    - role: user
+      content: "placeholder"
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+extra:
+  openai_chat:
+    messages:
+      - { role: user, content: "What is the weather in Tokyo?" }
+      - role: assistant
+        content: ""
+        tool_calls:
+          - { id: call_v5bemptycontentaaaaaaaaa, type: function, function: { name: get_weather, arguments: "{\"city\":\"Tokyo\"}" } }
+      - { role: tool, tool_call_id: call_v5bemptycontentaaaaaaaaa, content: "{\"temperature_c\":19,\"condition\":\"cloudy\"}" }
+      - { role: user, content: "Summarize the result in one short sentence." }
+  anthropic_messages:
+    messages:
+      - { role: user, content: "What is the weather in Tokyo?" }
+      - role: assistant
+        content: [{ type: tool_use, id: toolu_v5bemptycontentaaaaaaaaa, name: get_weather, input: { city: Tokyo } }]
+      - role: user
+        content:
+          - { type: tool_result, tool_use_id: toolu_v5bemptycontentaaaaaaaaa, content: "{\"temperature_c\":19,\"condition\":\"cloudy\"}" }
+          - { type: text, text: "Summarize the result in one short sentence." }
+expect: { ok: true }

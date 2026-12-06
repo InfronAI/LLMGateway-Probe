@@ -1,0 +1,17 @@
+id: P2b-max-tokens-zero
+group: P 特殊逻辑
+title: max_tokens=0 边界越界校验（应失败）
+description: >
+  部分网关代码用 `req.max_tokens || 32000` 判空，导致传入 max_tokens=0 时不但不拒绝反而被静默放大成默认值。传 0 应返回 HTTP 400/422。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [should_fail]
+cost: zero
+mock_script: text_only
+request:
+  max_tokens: 0
+  messages:
+    - role: user
+      content: "Reply with OK."
+expect:
+  ok: false
+  status: [400, 422]

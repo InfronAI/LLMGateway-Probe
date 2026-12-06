@@ -1,0 +1,26 @@
+out/
+dist/
+.env
+targets.yaml
+targets.mock.yaml
+.DS_Store
+# 本机运行产物与第三方 spec 副本（用 specs/fetch.py 重新获取，用 gwprobe baseline 重新生成）
+baselines/
+specs/*
+!specs/fetch.py
+!specs/baseline.json
+!specs/ignore.yaml
+# Claude Code 的流量回放探针含其专有系统提示词，不随仓库分发
+catalog/probes/client-replays/claude-code/
+catalog/probes/K_real/KR-claude-*
+# 早期版本在此保存可能包含私有流量的本地记录
+eval/results/
+targets.live.yaml
+
+# Python development and build artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/

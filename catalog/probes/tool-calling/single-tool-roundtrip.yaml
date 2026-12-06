@@ -1,0 +1,35 @@
+id: A1-single-tool-roundtrip
+group: A 形状
+title: 单工具调用往返（非流式）
+description: >
+  最基础的 agent 循环：第一轮触发一次工具调用，第二轮回传结果。
+  检查调用标识、参数类型和结束信号，并验证回传工具结果后模型能继续回复。Gemini 回传 functionResponse。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: single_tool_call
+request:
+  max_tokens: 512
+  messages:
+    - role: user
+      content: "What's the weather in Paris right now? You must call the get_weather tool."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string, description: City name }
+        required: [city]
+        additionalProperties: false
+  tool_choice: auto
+followup:
+  tool_results:
+    get_weather: { temperature_c: 21, condition: sunny }
+expect_first:
+  ok: true
+  tool_calls_min: 1
+  finish: [tool_call]
+expect:
+  ok: true
+  tool_calls_max: 0

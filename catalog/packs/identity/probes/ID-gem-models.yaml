@@ -1,0 +1,15 @@
+id: ID-gem-models
+group: ID
+title: GET /v1beta/models 是否存在
+capability: identity.endpoints
+cost: zero
+oracle: [shape]
+protocols: [gemini_generate]
+request:
+  messages:
+    - { role: user, content: "-" }
+http:
+  method: GET
+  path: /v1beta/models?pageSize=1
+signals:
+  - { id: ep.gem-models.status, from: status }

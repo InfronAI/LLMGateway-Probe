@@ -1,0 +1,20 @@
+id: D2-stream-include-usage
+group: D 流式
+title: include_usage 的末尾 usage chunk
+description: >
+  stream_options.include_usage 时，[DONE] 之前应恰好有一个 choices 为空数组、携带 usage 的 chunk。
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 64
+  stream: true
+  include_usage: true
+  messages:
+    - role: user
+      content: "Reply with one short sentence."
+expect:
+  ok: true
+  stream_valid: true
+  usage_chunk: true

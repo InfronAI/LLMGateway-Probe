@@ -1,0 +1,17 @@
+id: R2-thinking-off
+group: R 推理控制
+title: 关闭思考后不应再有推理内容
+description: >
+  Chat 用 reasoning_effort:none，Anthropic 用 thinking:{type:disabled}，Responses 用 reasoning.effort:none，
+  Gemini 用 thinkingBudget:0。网关接受参数却仍返回推理内容，记为 PARAM_IGNORED。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: reasoning_aware
+request:
+  max_tokens: 4000
+  reasoning: { mode: off }
+  messages:
+    - role: user
+      content: "Is 3599 a prime number? Answer yes or no with the factorisation."
+expect: { ok: true, reasoning_present: false }

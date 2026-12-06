@@ -1,0 +1,16 @@
+id: ID-oai-shape-fixed-prompt
+group: ID
+title: 固定提示词的成功响应：id / usage 字段集 / input_tokens 锚点
+capability: identity.response_shape
+cost: low
+oracle: [shape]
+protocols: [openai_chat, openai_responses]
+request:
+  system: "You are a helpful assistant."
+  messages:
+    - { role: user, content: "The quick brown fox jumps over the lazy dog." }
+  max_tokens: 16
+signals:
+  - { id: anchor.fox.input_tokens.chat, from: body, path: usage.prompt_tokens }
+  - { id: anchor.fox.input_tokens.responses, from: body, path: usage.input_tokens }
+  - { id: resp.service_tier, from: body, path: service_tier }

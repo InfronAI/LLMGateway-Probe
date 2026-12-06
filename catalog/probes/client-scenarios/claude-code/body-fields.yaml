@@ -1,0 +1,48 @@
+id: K-CC4-body-${key}
+group: K Agent 接入
+title: Claude Code 的新增请求体字段：${key}
+description: ${desc}
+protocols: [anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+path: { anthropic_messages: "+?beta=true" }
+request:
+  max_tokens: 2000
+  reasoning: { mode: on, effort: low }
+  messages:
+    - role: user
+      content: "Reply with the single word OK."
+headers:
+  anthropic_messages:
+    anthropic-beta: "${beta}"
+    x-app: cli
+extra:
+  anthropic_messages: ${extra}
+expect: { ok: true }
+expand:
+  - key: context-management
+    vars:
+      beta: "claude-code-20250219,context-management-2025-06-27"
+      extra: { context_management: { edits: [{ type: clear_thinking_20251015, keep: all }, { type: clear_tool_uses_20250919 }] } }
+      desc: "context_management 编辑策略。new-api 一类的 Go DTO 网关会直接丢掉未知字段；LiteLLM 会因 allowlist 丢字段。mock 模式下同协议透传的字段差异会被逐个列出。"
+  - key: block-binding
+    vars:
+      beta: "claude-code-20250219,thinking-binding-controls-2026-08-01"
+      extra: { thinking: { type: adaptive, display: summarized, block_binding: { prefix_mismatch_behavior: drop_block } } }
+      desc: "thinking.block_binding：字段被网关丢掉后，system / tools 变化时会出现 'bound to a different conversation' 的 400（new-api#7731）。"
+  - key: diagnostics
+    vars:
+      beta: "claude-code-20250219"
+      extra: { diagnostics: { previous_message_id: msg_01ABCDEFGHIJKLMNOPQRSTUV } }
+      desc: "diagnostics.previous_message_id（必须是此前响应里的 msg_ id）。返回非 msg_ 格式 id 的网关会在切回官方后把会话搞坏（claude-code#96916）。"
+  - key: thinking-display-omitted
+    vars:
+      beta: "claude-code-20250219"
+      extra: { thinking: { type: adaptive, display: omitted } }
+      desc: "thinking.display=omitted（非交互输出）。不认识 display 字段的上游会 400（Claude Code 会去掉该字段重试）。"
+  - key: metadata-user-id
+    vars:
+      beta: "claude-code-20250219"
+      extra: { metadata: { user_id: "{\"device_id\":\"d3f0c1a2\",\"account_uuid\":\"\",\"session_id\":\"7c1e5b9a-0000-4000-8000-000000000001\"}" } }
+      desc: "metadata.user_id 是 JSON 编码的字符串（2.1.331）；老版本是 user_<hash>_account_<uuid>_session_<uuid>。"

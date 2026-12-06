@@ -1,0 +1,22 @@
+id: P12b-cache-control-ttl-1h
+group: P 特殊逻辑
+title: cache_control 1h TTL 块级缓存断点受理
+description: >
+  测试 Anthropic Messages 块级 cache_control 附带 ttl:"1h" 扩展字段时，网关与端点能否正确透传并受理，
+  避免代理校验器将合法扩展字段误拒或静默剥离。
+protocols: [anthropic_messages]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 32
+  messages:
+    - role: user
+      content: "Reply with the single word OK."
+extra:
+  anthropic_messages:
+    system:
+      - type: text
+        text: "You are a concise assistant."
+        cache_control: { type: ephemeral, ttl: "1h" }
+expect: { ok: true }

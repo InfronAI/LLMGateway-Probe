@@ -1,0 +1,26 @@
+id: K-CX4-tooltype-${key}
+group: K Agent 接入
+title: Codex 的工具类型：${key}
+description: >
+  Codex 除函数工具外还发 custom（apply_patch，Lark 语法）、托管 web_search、namespace / tool_search（MCP 与应用工具）。
+  OpenRouter 对 namespace 返回 "No endpoints found that support the native namespace tool type"（codex#32318）。
+  这里每种类型单独发一次，只看是否被接受、被丢弃（mock 模式会记 "built-in tool did not reach the upstream"）还是被拒。
+protocols: [openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 300
+  responses_typed: true
+  messages:
+    - role: user
+      content: "Reply with the single word OK."
+  raw_tools:
+    openai_responses: ${tool}
+expect: { ok: true }
+expand:
+  - { key: custom-lark-grammar, vars: { tool: [{ type: custom, name: apply_patch, description: "Edit files with a patch.", format: { type: grammar, syntax: lark, definition: "start: /.+/" } }] } }
+  - { key: custom-regex-grammar, vars: { tool: [{ type: custom, name: run_code, description: "Run code.", format: { type: grammar, syntax: regex, definition: "[a-z ]+" } }] } }
+  - { key: web-search-hosted, vars: { tool: [{ type: web_search, external_web_access: true }] } }
+  - { key: namespace-mcp, vars: { tool: [{ type: namespace, name: mcp__github, description: "GitHub tools", tools: [{ type: function, name: create_issue, description: "Create an issue", strict: false, parameters: { type: object, properties: { title: { type: string } }, required: [title], additionalProperties: false } }] }] } }
+  - { key: tool-search, vars: { tool: [{ type: tool_search, execution: client, description: "Search deferred tools", parameters: { type: object, properties: { query: { type: string } }, required: [query], additionalProperties: false } }] } }

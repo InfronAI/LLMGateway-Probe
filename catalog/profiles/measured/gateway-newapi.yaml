@@ -1,0 +1,26 @@
+id: gateway-newapi
+title: gateway-newapi
+family: gateway-newapi
+verified: true
+layer: gateway
+notes: learned from target "newapi-oai,newapi-anth" at 2026-11-27T04:09:50.993Z,
+  minus the baseline "deepseek"
+rules:
+  - id: hdr.cache-version
+    signal: "*.hdr.cache-version"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-new-api-version
+    signal: "*.hdr.x-new-api-version"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source
+  - id: hdr.x-oneapi-request-id
+    signal: "*.hdr.x-oneapi-request-id"
+    op: present
+    weight: 3
+    verified: true
+    why: header observed in a response of this source

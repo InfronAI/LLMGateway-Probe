@@ -1,0 +1,20 @@
+id: LIM-image-bytes
+group: LIM
+title: 单张图片的最大字节数
+description: 用不可压缩的噪声 PNG 逼近给定字节数（约 20 KB 到 14 MB），找到体积上限（Anthropic 10 MB / Bedrock 5 MB 之类）。
+capability: boundary.images.max_bytes
+cost: high
+oracle: [baseline_diff]
+mock_script: text_only
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  attachments: { $gen: images, count: 1, bytes_target: "${n}" }
+limit:
+  signal: images.max_bytes
+  min: 20000
+  max: 14000000
+  start: 1000000
+  max_trials: 32

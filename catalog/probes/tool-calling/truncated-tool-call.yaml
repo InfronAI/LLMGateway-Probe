@@ -1,0 +1,31 @@
+id: P8-truncated-tool-call-${key}
+group: P 特殊逻辑
+title: 工具调用被 max_tokens 截断（${key}）
+description: >
+  仅 mock 模式：上游在工具参数写到一半时因 max_tokens 结束。客户端应看到 length / max_tokens 与残缺的参数；
+  网关把它"修好"成合法 JSON，或把结束信号写成 tool_calls，客户端会拿一个残缺的调用去执行。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape]
+cost: zero
+mock_only: true
+mock_script: truncated_tool_call
+request:
+  max_tokens: 50
+  stream: "${stream}"
+  messages:
+    - role: user
+      content: "Write a long file with write_file."
+  tools:
+    - name: write_file
+      description: Write a file.
+      parameters:
+        type: object
+        properties:
+          path: { type: string }
+          content: { type: string }
+        required: [path, content]
+        additionalProperties: false
+expect: { ok: true, finish: [length] }
+expand:
+  - { key: sync, vars: { stream: false } }
+  - { key: stream, vars: { stream: true } }

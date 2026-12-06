@@ -1,0 +1,13 @@
+id: ID-oai-err-bad-model
+group: ID
+title: 不存在的模型名
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [openai_chat]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  openai_chat: { model: gwprobe-no-such-model }

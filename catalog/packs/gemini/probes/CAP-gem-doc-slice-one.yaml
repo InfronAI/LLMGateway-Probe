@@ -1,0 +1,22 @@
+id: CAP-gem-doc-slice-one
+group: CAP
+title: documentMetadata 只取第 1 页：输入 token 应远少于全部 10 页
+description: 10 页空白 PDF；切成 1 页后输入 token 应明显减少。比例 2 是保守假设，非文档数值。
+capability: gemini.document_metadata
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "How many pages does the document have? Answer with a number." }
+  max_tokens: 16
+extra:
+  gemini_generate:
+    contents:
+      - role: user
+        parts:
+          - { inlineData: { mimeType: application/pdf, data: { $gen: pdf_b64, pages: 10 } }, documentMetadata: { startPage: 1, endPage: 1 } }
+          - { text: "How many pages does the document have? Answer with a number." }
+compare: { against: CAP-gem-doc-slice-full, metric: input_tokens, expect: less, min_ratio: 2 }
+expect: { ok: true }

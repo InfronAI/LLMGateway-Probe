@@ -1,0 +1,17 @@
+id: CAP-gem-response-format
+group: CAP
+title: generationConfig.responseFormat（2026 的统一输出配置）：JSON 输出
+capability: gemini.response_format
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+mock_script: json_ok
+request:
+  messages:
+    - { role: user, content: "Return an object with ok=true." }
+  max_tokens: 64
+extra:
+  gemini_generate:
+    generationConfig:
+      responseFormat: { text: { mimeType: APPLICATION_JSON, schema: { type: object, properties: { ok: { type: boolean } }, required: [ok] } } }
+expect: { ok: true, schema_valid: true }

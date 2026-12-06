@@ -1,0 +1,250 @@
+# 自动生成（gwprobe spec-gen）。不要手改。
+id: AUTO-tool-ant-${key}
+group: AUTO
+title: auto
+description: 由 gwprobe spec-gen 从 specs/anthropic-sdk-types BetaToolUnionParam 自动生成：声明这一种工具类型，看目标是接受、丢弃还是拒绝（与基线对照）。不证明工具真的执行。多数服务端工具需要对应的 anthropic-beta 头才会被官方接受。
+cost: low
+oracle:
+  - baseline_diff
+protocols:
+  - anthropic_messages
+request:
+  messages:
+    - role: user
+      content: Reply with the single word OK.
+  max_tokens: 16
+expand:
+  - key: custom
+    override:
+      title: anthropic_messages 工具声明 custom
+      request:
+        raw_tools:
+          anthropic_messages:
+            - input_schema:
+                type: object
+              name: gwprobe
+              type: custom
+  - key: bash-20241022
+    override:
+      title: anthropic_messages 工具声明 bash_20241022
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: bash
+              type: bash_20241022
+  - key: bash-20250124
+    override:
+      title: anthropic_messages 工具声明 bash_20250124
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: bash
+              type: bash_20250124
+  - key: code-execution-20250522
+    override:
+      title: anthropic_messages 工具声明 code_execution_20250522
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: code_execution
+              type: code_execution_20250522
+  - key: code-execution-20250825
+    override:
+      title: anthropic_messages 工具声明 code_execution_20250825
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: code_execution
+              type: code_execution_20250825
+  - key: code-execution-20260120
+    override:
+      title: anthropic_messages 工具声明 code_execution_20260120
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: code_execution
+              type: code_execution_20260120
+  - key: code-execution-20260521
+    override:
+      title: anthropic_messages 工具声明 code_execution_20260521
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: code_execution
+              type: code_execution_20260521
+  - key: browser-toolset-20260801
+    override:
+      title: anthropic_messages 工具声明 browser_toolset_20260801
+      request:
+        raw_tools:
+          anthropic_messages:
+            - type: browser_toolset_20260801
+  - key: computer-20241022
+    override:
+      title: anthropic_messages 工具声明 computer_20241022
+      request:
+        raw_tools:
+          anthropic_messages:
+            - display_height_px: 1
+              display_width_px: 1
+              name: computer
+              type: computer_20241022
+  - key: memory-20250818
+    override:
+      title: anthropic_messages 工具声明 memory_20250818
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: memory
+              type: memory_20250818
+  - key: computer-20250124
+    override:
+      title: anthropic_messages 工具声明 computer_20250124
+      request:
+        raw_tools:
+          anthropic_messages:
+            - display_height_px: 1
+              display_width_px: 1
+              name: computer
+              type: computer_20250124
+  - key: text-editor-20241022
+    override:
+      title: anthropic_messages 工具声明 text_editor_20241022
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: str_replace_editor
+              type: text_editor_20241022
+  - key: computer-20251124
+    override:
+      title: anthropic_messages 工具声明 computer_20251124
+      request:
+        raw_tools:
+          anthropic_messages:
+            - display_height_px: 1
+              display_width_px: 1
+              name: computer
+              type: computer_20251124
+  - key: computer-toolset-20260801
+    override:
+      title: anthropic_messages 工具声明 computer_toolset_20260801
+      request:
+        raw_tools:
+          anthropic_messages:
+            - type: computer_toolset_20260801
+  - key: text-editor-20250124
+    override:
+      title: anthropic_messages 工具声明 text_editor_20250124
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: str_replace_editor
+              type: text_editor_20250124
+  - key: text-editor-20250429
+    override:
+      title: anthropic_messages 工具声明 text_editor_20250429
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: str_replace_based_edit_tool
+              type: text_editor_20250429
+  - key: text-editor-20250728
+    override:
+      title: anthropic_messages 工具声明 text_editor_20250728
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: str_replace_based_edit_tool
+              type: text_editor_20250728
+  - key: web-search-20250305
+    override:
+      title: anthropic_messages 工具声明 web_search_20250305
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: web_search
+              type: web_search_20250305
+  - key: web-fetch-20250910
+    override:
+      title: anthropic_messages 工具声明 web_fetch_20250910
+      headers:
+        anthropic_messages:
+          anthropic-beta: web-fetch-2025-09-10
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: web_fetch
+              type: web_fetch_20250910
+  - key: web-search-20260209
+    override:
+      title: anthropic_messages 工具声明 web_search_20260209
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: web_search
+              type: web_search_20260209
+  - key: web-fetch-20260209
+    override:
+      title: anthropic_messages 工具声明 web_fetch_20260209
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: web_fetch
+              type: web_fetch_20260209
+  - key: web-fetch-20260309
+    override:
+      title: anthropic_messages 工具声明 web_fetch_20260309
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: web_fetch
+              type: web_fetch_20260309
+  - key: web-search-20260318
+    override:
+      title: anthropic_messages 工具声明 web_search_20260318
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: web_search
+              type: web_search_20260318
+  - key: web-fetch-20260318
+    override:
+      title: anthropic_messages 工具声明 web_fetch_20260318
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: web_fetch
+              type: web_fetch_20260318
+  - key: advisor-20260301
+    override:
+      title: anthropic_messages 工具声明 advisor_20260301
+      request:
+        raw_tools:
+          anthropic_messages:
+            - model: claude-fable-5-2
+              name: advisor
+              type: advisor_20260301
+  - key: tool-search-tool-bm25-20251119
+    override:
+      title: anthropic_messages 工具声明 tool_search_tool_bm25_20251119
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: tool_search_tool_bm25
+              type: tool_search_tool_bm25_20251119
+  - key: tool-search-tool-regex-20251119
+    override:
+      title: anthropic_messages 工具声明 tool_search_tool_regex_20251119
+      request:
+        raw_tools:
+          anthropic_messages:
+            - name: tool_search_tool_regex
+              type: tool_search_tool_regex_20251119
+  - key: mcp-toolset
+    override:
+      title: anthropic_messages 工具声明 mcp_toolset
+      request:
+        raw_tools:
+          anthropic_messages:
+            - mcp_server_name: gwprobe
+              type: mcp_toolset

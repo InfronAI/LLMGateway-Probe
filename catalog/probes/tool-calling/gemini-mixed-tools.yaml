@@ -1,0 +1,53 @@
+id: T7-gemini-mixed-tools
+group: T 内置工具与搜索
+title: 服务端搜索和客户端函数同轮出现后的回填
+description: >
+  Gemini 3+ 允许 googleSearch 与 functionDeclarations 同时出现（需要 includeServerSideToolInvocations）。
+  网关常常只保留其中一类。本探针同时声明两者，要求模型调用自定义函数。
+protocols: ${protocols}
+oracle: [shape, baseline_diff]
+cost: low
+scope: platform
+mock_script: mixed_tool_answer
+request:
+  max_tokens: 2000
+  messages:
+    - role: user
+      content: "Search the web for background on Paris and call get_weather for Paris in the same turn. Then include the reading code returned by the function."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+        additionalProperties: false
+  raw_tools:
+    gemini_generate: [{ googleSearch: {} }]
+    anthropic_messages: [{ type: web_search_20250305, name: web_search, max_uses: 2 }]
+extra:
+  gemini_generate: { toolConfig: { includeServerSideToolInvocations: true } }
+agent:
+  max_turns: 4
+  sim:
+    get_weather: { result: { code: WX-431 } }
+expect_first: ${first}
+expect: { ok: true, agent_done: true, turns_min: 2, text_matches: [WX-431] }
+expand:
+  - key: gemini
+    vars:
+      protocols: [gemini_generate]
+      first:
+        ok: true
+        server_tool: true
+        tool_calls_min: 1
+        allowed_tool_names: [get_weather]
+        body_matches:
+          candidates.0.content.parts.*.toolCall.toolType: '^GOOGLE_SEARCH_WEB$'
+          candidates.0.content.parts.*.toolResponse.toolType: '^GOOGLE_SEARCH_WEB$'
+  - key: anthropic
+    vars:
+      protocols: [anthropic_messages]
+      first: { ok: true, server_tool: true, tool_calls_min: 1, allowed_tool_names: [get_weather] }
+    override: { id: T7-anthropic-mixed-tools }

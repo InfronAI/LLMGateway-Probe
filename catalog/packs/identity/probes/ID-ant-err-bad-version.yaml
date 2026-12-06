@@ -1,0 +1,13 @@
+id: ID-ant-err-bad-version
+group: ID
+title: anthropic-version 取非法值
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [anthropic_messages]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+headers:
+  anthropic_messages: { anthropic-version: "1999-01-01" }

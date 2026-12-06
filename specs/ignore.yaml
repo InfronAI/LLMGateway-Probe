@@ -1,0 +1,215 @@
+# spec-diff 的排除清单。vendor / owner / name 支持 * 通配；内置噪音规则（model 名单枚举、响应侧结构、UNSPECIFIED 零值）见 src/gwprobe/catalog/specifications.py。
+ignore:
+  # embedContent / batchEmbedContents 是嵌入面：请求体不是生成消息形状，AUTO 接受度探针的形态（messages + max_tokens 合并）测不了。
+  # 嵌入面的网关兼容差异（维度、批量大小）如果需要，应写成手写探针而不是字段接受度探针。
+  - vendor: gemini
+    owner: EmbedContent*
+    reason: 嵌入端点的请求面；AUTO 生成探针的形态不适用，需要手写嵌入专用探针
+  # batches.* 批处理端点：网关转发的是同步请求；批处理状态机、内联包装与列表查询参数不在黑盒探测范围
+  - vendor: gemini
+    owner: "*Batch*"
+    reason: 批处理对象的面
+  - vendor: gemini
+    owner: ModelStatus
+    reason: 批处理/模型管理对象的嵌套结构，非 generate 请求面
+  - vendor: gemini
+    owner: list.query
+    reason: 批处理列表的查询参数，非生成面
+  - vendor: gemini
+    owner: Inlined*
+    reason: 批处理内联请求/响应的包装结构
+  - vendor: gemini
+    owner: ContentEmbedding
+    reason: 嵌入响应结构
+  - vendor: gemini
+    owner: EmbeddingUsageMetadata
+    reason: 嵌入响应结构
+  - vendor: gemini
+    owner: ModalityTokenCount*
+    reason: 批处理 usage 结构
+  - vendor: gemini
+    owner: CountTokensRequest
+    reason: countTokens 的请求包装（内容即 generateContent 请求本身，由 P11/ID-count-tokens 手写探针覆盖）
+  - vendor: gemini
+    owner: InputEmbedContentConfig
+    reason: 批处理嵌入输入包装
+  - vendor: gemini
+    owner: InputConfig
+    reason: 批处理输入包装
+  # 响应侧结构（grounding/attribution/maps 元数据）：由 generateContent 面可达但属响应对象，不是请求面
+  - vendor: gemini
+    owner: Grounding*
+    reason: 响应侧的 grounding 元数据结构
+  - vendor: gemini
+    owner: AttributionSourceId
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: RetrievalMetadata
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: RetrievedContext*
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: Image
+    reason: 响应侧的 image search chunk
+  - vendor: gemini
+    owner: Maps
+    reason: 响应侧的 grounding chunk
+  - vendor: gemini
+    owner: PlaceAnswerSources
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: SearchEntryPoint
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: AudioTranscriptionConfig
+    name: languageAuto
+    reason: 已弃用且类型为无字段的 $ref 对象（spec 自身的噪音）
+  - vendor: gemini
+    owner: GoogleAiGenerativelanguage*
+    reason: 响应侧 grounding 结构（proto 全限定名变体）
+  - vendor: gemini
+    owner: UrlMetadata
+    reason: 响应侧结构（url context 的检索结果）
+  - vendor: gemini
+    owner: SafetyRating
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: Citation*
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: GenerationConfig
+    name: _responseJsonSchema
+    reason: responseJsonSchema 的内部别名，随主字段覆盖
+  - vendor: gemini
+    owner: UrlMetadata*
+    reason: 响应侧结构（含内联枚举子键）
+  - vendor: gemini
+    owner: SafetyRating*
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: LogprobsResult*
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: PromptFeedback*
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: UsageMetadata
+    reason: 响应侧结构
+  - vendor: gemini
+    owner: CachedContent*
+    reason: cachedContents 管理对象的面，非 generate 请求面
+  - vendor: gemini
+    owner: patch.query
+    reason: 批处理更新的查询参数，非生成面
+  - vendor: anthropic
+    owner: MessageCreateParamsBase
+    name: betas
+    reason: beta 头名单由 header 注入的 AUTO 探针覆盖（anthropic-beta 头）
+  # 非聊天生成面：普通网关不代理这些端点（Live 实时会话、微调管理、文件上传、答案合成、auth tokens、file search store、environments）。
+  # 黑盒探测的范围是经网关转发的 generateContent 聊天流量；这些端点的兼容差异需要另行手写探针。
+  - vendor: gemini
+    owner: RealtimeInputConfig*
+    reason: Live 实时会话的配置（WebSocket 面），非 generateContent
+  - vendor: gemini
+    owner: AutomaticActivityDetection*
+    reason: Live 实时会话配置
+  - vendor: gemini
+    owner: BidiGenerateContentSetup*
+    reason: Live 实时会话配置
+  - vendor: gemini
+    owner: SessionResumptionConfig*
+    reason: Live 实时会话配置
+  - vendor: gemini
+    owner: ContextWindowCompressionConfig*
+    reason: Live 实时会话配置
+  - vendor: gemini
+    owner: ProactivityConfig*
+    reason: Live 实时会话配置
+  - vendor: gemini
+    owner: AuthToken*
+    reason: auth_tokens 端点
+  - vendor: gemini
+    owner: TunedModel*
+    reason: tunedModels 微调管理端点
+  - vendor: gemini
+    owner: Hyperparameters*
+    reason: 微调管理
+  - vendor: gemini
+    owner: Dataset*
+    reason: 微调管理
+  - vendor: gemini
+    owner: Permission*
+    reason: 权限管理端点
+  - vendor: gemini
+    owner: File
+    reason: media.upload / files 管理端点
+  - vendor: gemini
+    owner: FileSearchStore*
+    reason: file search store 管理端点
+  - vendor: gemini
+    owner: Chunk*
+    reason: file search store 的文档分块
+  - vendor: gemini
+    owner: CustomLongRunningOperation*
+    reason: file search store 导入的异步操作对象
+  - vendor: gemini
+    owner: ImportFileRequest*
+    reason: file search store 导入
+  - vendor: gemini
+    owner: GenerateAnswerRequest*
+    reason: generateAnswer 答案合成端点，非 generateContent
+  - vendor: gemini
+    owner: Answer*
+    reason: generateAnswer 端点
+  - vendor: gemini
+    owner: SemanticRetrieverChunk*
+    reason: generateAnswer 端点
+  - vendor: gemini
+    owner: GroundingPassage*
+    reason: generateAnswer 端点
+  - vendor: gemini
+    owner: AttributedSourceId*
+    reason: generateAnswer 端点
+  - vendor: gemini
+    owner: Environment*
+    reason: environments 端点（code execution 环境管理）
+  - vendor: gemini
+    owner: CreateEnvironmentRequest*
+    reason: environments 端点
+  - vendor: gemini
+    owner: EnvironmentOperation*
+    reason: environments 端点
+  - vendor: gemini
+    owner: Condition
+    reason: IAM 条件对象（权限管理）
+  - vendor: gemini
+    owner: Condition.operation
+    reason: IAM 条件对象
+  - vendor: gemini
+    owner: HistoryConfig*
+    reason: Live 实时会话的历史配置
+  - vendor: gemini
+    owner: SlidingWindow*
+    reason: Live 实时会话配置
+  - vendor: gemini
+    owner: HttpBody
+    reason: 通用 HTTP 包装（file search 的内部载体）
+  - vendor: gemini
+    owner: RegisterFilesRequest*
+    reason: file search store 注册
+  - vendor: gemini
+    owner: CustomMetadata*
+    reason: file search store 的文档元数据
+  - vendor: gemini
+    owner: StringList*
+    reason: file search store 的元数据载体
+  - vendor: gemini
+    owner: Interval*
+    reason: IAM 条件的时间区间载体
+  - vendor: gemini
+    owner: ContentFilter*
+    reason: generateAnswer 的内容过滤配置
+  - vendor: gemini
+    owner: InputText*
+    reason: generateAnswer 端点

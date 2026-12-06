@@ -1,0 +1,35 @@
+id: K-PI1-replay
+group: K Agent 接入
+title: pi：完整请求形状回放（openai-completions 工具循环）
+description: >
+  按 pi-ai 的 openai-completions 复刻：stream:true + stream_options.include_usage、max_completion_tokens、reasoning_effort、
+  工具是 read / write / edit（edits 数组）/ bash / grep / find / ls，schema 里没有 additionalProperties:false。
+  工具循环里 pi 会把推理字段名记下来，回放时写回同一个字段（reasoning_content / reasoning / reasoning_text）。
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: read_then_answer
+request:
+  max_tokens: 16384
+  stream: true
+  include_usage: true
+  reasoning: { effort: medium }
+  tools_ref: pi
+  system: You are an expert coding assistant operating inside pi, a coding agent harness. Use the read tool to inspect files before answering.
+  messages:
+    - role: user
+      content: "Which port does config.json configure? Read it first."
+agent:
+  max_turns: 6
+  sim:
+    read:
+      builtin: read_file
+      data:
+        files:
+          config.json: '{"server": {"host": "0.0.0.0", "port": 8080}}'
+expect:
+  ok: true
+  agent_done: true
+  called_tools: [read]
+  text_matches: ["8080"]
+  usage_chunk: true

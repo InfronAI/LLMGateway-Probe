@@ -1,0 +1,19 @@
+id: CAP-oai-allowed-tools
+group: CAP
+title: tool_choice=allowed_tools：只允许其中一个工具
+capability: openai.tools.allowed_tools
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [openai_chat, openai_responses]
+mock_script: choose_other_tool
+request:
+  messages:
+    - { role: user, content: "Use a tool to get the weather in Paris." }
+  max_tokens: 128
+  tools:
+    - { name: get_weather, description: Get the weather for a city., parameters: { type: object, properties: { city: { type: string } }, required: [city], additionalProperties: false } }
+    - { name: get_time, description: Get the time for a city., parameters: { type: object, properties: { city: { type: string } }, required: [city], additionalProperties: false } }
+extra:
+  openai_chat: { tool_choice: { type: allowed_tools, allowed_tools: { mode: required, tools: [{ type: function, function: { name: get_weather } }] } } }
+  openai_responses: { tool_choice: { type: allowed_tools, mode: required, tools: [{ type: function, name: get_weather }] } }
+expect: { ok: true, tool_calls_min: 1, allowed_tool_names: [get_weather] }

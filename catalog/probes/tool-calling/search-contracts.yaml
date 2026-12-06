@@ -1,0 +1,61 @@
+id: T8-search-${key}
+group: T 内置工具与搜索
+title: ${title}
+protocols: ${protocols}
+oracle: [shape, baseline_diff]
+cost: low
+scope: platform
+mock_script: ${script}
+request:
+  max_tokens: 1024
+  messages: [{ role: user, content: "Use the web tool and cite the sources of your answer." }]
+  raw_tools: ${tools}
+extra: ${extra}
+expect: ${expect}
+expand:
+  - key: responses-sources-filter
+    vars:
+      title: Responses 搜索保留来源清单、引用区间与过滤域名
+      protocols: [openai_responses]
+      script: search_answer
+      tools: { openai_responses: [{ type: web_search, filters: { allowed_domains: [example.com] }, search_context_size: low }] }
+      extra: { openai_responses: { include: [web_search_call.action.sources] } }
+      expect: { ok: true, server_tool: true, web_citations: true }
+    override: { mock_only: true }
+  - key: anthropic-max-uses-error
+    vars:
+      title: Anthropic HTTP 200 保留内嵌搜索错误及关联 ID
+      protocols: [anthropic_messages]
+      script: search_max_uses
+      tools: { anthropic_messages: [{ type: web_search_20250305, name: web_search, max_uses: 1 }] }
+      extra: {}
+      expect:
+        ok: true
+        status: [200]
+        body_matches:
+          content.*.content.error_code: '^max_uses_exceeded$'
+          content.*.content.type: '^web_search_tool_result_error$'
+    override: { mock_only: true }
+  - key: anthropic-fetch-source-policy
+    vars:
+      title: Claude 保留 web_fetch 的用户和服务端 URL 来源限制
+      protocols: [anthropic_messages]
+      script: web_fetch_blocked
+      tools:
+        anthropic_messages:
+          - type: web_fetch_20260318
+            name: web_fetch
+            url_sources:
+              user_input: { type: none }
+              server_tool_results: { type: none }
+              client_tool_results: { type: none }
+      extra: {}
+      expect:
+        ok: true
+        body_matches: { content.*.content.error_code: '^url_not_in_prior_context$' }
+    override:
+      mock_only: true
+      request: { messages: [{ role: user, content: 'Fetch https://example.com/report.' }] }
+      covers:
+        - anthropic|BetaWebFetchURLSourcesParam.user_input
+        - anthropic|BetaWebFetchURLSourcesParam.server_tool_results

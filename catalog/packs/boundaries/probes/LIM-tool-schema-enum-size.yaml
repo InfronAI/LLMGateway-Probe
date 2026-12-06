@@ -1,0 +1,29 @@
+id: LIM-tool-schema-enum-size
+group: LIM
+title: 工具参数 schema 里 enum 的取值个数上限
+description: 与 response_format 不同，函数调用的参数 schema 在 Gemini 等处走另一条校验路径：把工具参数的 enum 从 2 加到 5000 项。
+capability: boundary.tools.schema_enum_size
+cost: high
+oracle: [baseline_diff]
+mock_script: zero_arg_tool
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Call the provided tool now with any valid argument." }
+  max_tokens: 64
+  tools:
+    - name: pick_one
+      description: "Call this tool to answer the user: pick exactly one value."
+      parameters:
+        type: object
+        properties:
+          v: { type: string, enum: { $gen: enum_values, count: "${n}", len: 6 } }
+        required: [v]
+        additionalProperties: false
+limit:
+  verify: tool_call
+  signal: tools.schema_enum_size
+  min: 2
+  max: 5000
+  start: 50
+  max_trials: 26

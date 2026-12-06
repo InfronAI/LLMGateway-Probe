@@ -1,0 +1,40 @@
+id: G1-research-loop
+group: G 多轮 Agent
+title: 三步研究循环（搜索 → 读页面 → 计算 → 带引用回答）
+description: >
+  客户端侧搜索 agent：模型要连续调用 3 个工具（每步依赖上一步的结果），最后给出带 [doc-1] 引用的答案。
+  检查：整个循环能自行结束、工具 id 跨轮不重复、input tokens 随对话增长、每轮结束信号合法、答案里引用了来源。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: agent_research
+request:
+  max_tokens: 2000
+  tools_ref: research
+  messages:
+    - role: user
+      content: >
+        Answer using the tools, in this order. (1) search_docs: find what percentage of API gateways dropped thought signatures.
+        (2) read_page: read the best matching document to confirm. (3) calculator: double that percentage.
+        Finish with one sentence containing the doubled number and the document id in square brackets, like [doc-1].
+agent:
+  max_turns: 8
+  sim:
+    search_docs:
+      builtin: search
+      data:
+        docs:
+          - { id: doc-1, title: Gateway signature report, url: "https://example.com/report", text: "In 2026, 38 percent of surveyed API gateways dropped thought signatures when replaying tool calls." }
+          - { id: doc-2, title: Prompt caching notes, url: "https://example.com/cache", text: "Prompt caching can reduce input cost by up to 90 percent for long prompts." }
+    read_page:
+      builtin: fetch
+      data:
+        pages:
+          doc-1: "Gateway signature report. Survey of 120 API gateways: 38 percent dropped thought signatures when replaying tool calls; 12 percent rewrote tool call ids."
+          doc-2: "Prompt caching notes. Cached input tokens are billed at a lower rate."
+    calculator: { builtin: calculator }
+expect:
+  ok: true
+  agent_done: true
+  called_tools: [search_docs, calculator]
+  text_matches: ["76", "\\[doc-1\\]"]

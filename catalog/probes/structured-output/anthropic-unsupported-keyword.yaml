@@ -1,0 +1,27 @@
+id: E3-anthropic-unsupported-keyword
+group: E Schema
+title: Anthropic 结构化输出含 minimum（应失败）
+description: >
+  Anthropic 结构化输出不支持数值与长度约束，原始 API 返回 400（SDK 会在客户端把约束挪进 description）。
+  网关放行说明关键字被剥离，或结构化输出被降级成了提示词。
+protocols: [anthropic_messages]
+oracle: [should_fail]
+cost: zero
+mock_script: json_output
+request:
+  max_tokens: 128
+  messages:
+    - role: user
+      content: "Return a person as JSON."
+  response_format:
+    name: person
+    schema:
+      type: object
+      properties:
+        name: { type: string }
+        age: { type: integer, minimum: 0 }
+      required: [name, age]
+      additionalProperties: false
+expect:
+  ok: false
+  status: [400]

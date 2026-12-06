@@ -1,0 +1,56 @@
+id: G8-replay-codex
+group: G 多轮 Agent
+title: 客户端回放：Codex CLI 形状的请求
+description: >
+  复刻 Codex CLI 的请求特征：Responses API、store:false、include reasoning.encrypted_content、reasoning effort + summary、
+  parallel_tool_calls、一个 shell 函数工具，外加一个 apply_patch 自定义（语法约束）工具。
+  无状态回放要求网关把加密推理 item 原样带回去；自定义工具若被网关静默丢弃，补丁类任务就做不了。
+protocols: [openai_responses]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: read_then_answer
+request:
+  max_tokens: 4000
+  parallel_tool_calls: true
+  reasoning: { effort: medium, summary: true }
+  system: You are a coding agent running in a terminal. Use the shell tool to inspect files. Be concise.
+  tools:
+    - name: shell
+      description: Runs a shell command and returns its output.
+      parameters:
+        type: object
+        properties:
+          command: { type: array, items: { type: string }, description: The command to execute as an argv list }
+          workdir: { type: string }
+          timeout_ms: { type: integer }
+        required: [command]
+        additionalProperties: false
+  raw_tools:
+    openai_responses:
+      - type: custom
+        name: apply_patch
+        description: Use the apply_patch tool to edit files.
+        format:
+          type: grammar
+          syntax: lark
+          definition: "start: begin_patch hunk+ end_patch\nbegin_patch: \"*** Begin Patch\" LF\nend_patch: \"*** End Patch\" LF?\nhunk: /.+/ LF\nLF: /\\n/"
+  messages:
+    - role: user
+      content: "Show config.json with the shell tool (cat config.json) and tell me which port it configures."
+extra:
+  openai_responses:
+    store: false
+    include: ["reasoning.encrypted_content"]
+agent:
+  max_turns: 6
+  sim:
+    shell:
+      builtin: bash
+      data:
+        files:
+          config.json: '{"server": {"host": "0.0.0.0", "port": 8080}, "debug": false}'
+expect:
+  ok: true
+  agent_done: true
+  called_tools: [shell]
+  text_matches: ["8080"]

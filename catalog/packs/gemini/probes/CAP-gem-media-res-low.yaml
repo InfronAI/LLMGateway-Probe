@@ -1,0 +1,18 @@
+id: CAP-gem-media-res-low
+group: CAP
+title: mediaResolution=LOW：图片输入 token 应明显少于 HIGH
+description: 文档（Gemini 3）：图片默认 1120 token，LOW 约 280；这里只要求 HIGH/LOW ≥ 1.5，数值本身是文档假设。
+capability: gemini.media_resolution
+cost: low
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Describe the image in one word." }
+  max_tokens: 16
+  attachments: { $gen: images, count: 1, w: 768, h: 768, noise: true }
+extra:
+  gemini_generate: { generationConfig: { mediaResolution: MEDIA_RESOLUTION_LOW } }
+compare: { against: CAP-gem-media-res-high, metric: input_tokens, expect: less, min_ratio: 1.5 }
+expect: { ok: true }

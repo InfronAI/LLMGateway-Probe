@@ -1,0 +1,16 @@
+id: CAP-oai-background
+group: CAP
+title: background=true：立即返回 queued / in_progress
+capability: openai.responses.background
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [openai_responses]
+mock_script: text_only
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 64
+extra:
+  openai_responses: { background: true, store: true }
+expect: { ok: true, body_matches: { status: "^(queued|in_progress)$" } }

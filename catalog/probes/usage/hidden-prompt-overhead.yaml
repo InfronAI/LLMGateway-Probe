@@ -1,0 +1,18 @@
+id: H1-hidden-prompt-overhead
+group: H 计费与缓存
+title: 一句 hello 到底被计了多少输入 token
+description: >
+  不带 system、不带工具，只发 "hello"。记录当前模型报告的输入用量。超过 40 时应与同模型同协议的直连用量对照，再判断是否存在模板、额外上下文或计费差异。
+capability: identity.response_shape
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 16
+  messages:
+    - role: user
+      content: "hello"
+expect:
+  ok: true
+  input_tokens_max: 40

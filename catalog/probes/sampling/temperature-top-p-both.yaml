@@ -1,0 +1,17 @@
+id: P10b-temperature-top-p-both
+group: P 特殊逻辑
+title: Anthropic 同时传 temperature 与 top_p 的冲突处理（观察）
+description: >
+  部分新版 Claude 模型拒绝同时设置 temperature 与 top_p（400），旧版或某些网关会接受或静默丢弃其中一项。以观察模式记录受理行为，并在直连基线模式下对比是否一致。
+protocols: [anthropic_messages]
+oracle: [baseline_diff]
+classify: sampling_conflict
+cost: zero
+mock_script: text_only
+request:
+  max_tokens: 32
+  temperature: 0.5
+  top_p: 0.9
+  messages:
+    - role: user
+      content: "Reply with OK."

@@ -1,0 +1,21 @@
+id: CAP-gem-url-context
+group: CAP
+title: urlContext 工具：返回 urlContextMetadata
+capability: gemini.url_context
+cost: low
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [gemini_generate]
+mock_script: search_answer
+request:
+  messages:
+    - { role: user, content: "Summarize https://example.com in one sentence." }
+  max_tokens: 512
+  raw_tools:
+    gemini_generate: [{ urlContext: {} }]
+expect:
+  ok: true
+  server_tool: true
+  body_matches:
+    candidates.*.urlContextMetadata.urlMetadata.*.retrievedUrl: '^https://example\.com/?$'
+    candidates.*.urlContextMetadata.urlMetadata.*.urlRetrievalStatus: '^URL_RETRIEVAL_STATUS_SUCCESS$'

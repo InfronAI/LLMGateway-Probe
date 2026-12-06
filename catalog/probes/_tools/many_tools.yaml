@@ -1,0 +1,202 @@
+# 一次带 25 个工具：测网关对工具数量、名称和参数的处理
+tools:
+  - name: read_file
+    description: Tool read file. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        path: { type: string, description: Relative path of the file }
+      required: [path]
+      additionalProperties: false
+  - name: list_directory
+    description: Tool list directory. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: search_files
+    description: Tool search files. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: write_to_file
+    description: Tool write to file. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: replace_in_file
+    description: Tool replace in file. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: execute_command
+    description: Tool execute command. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: browser_action
+    description: Tool browser action. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: ask_followup_question
+    description: Tool ask followup question. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: attempt_completion
+    description: Tool attempt completion. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: new_task
+    description: Tool new task. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: switch_mode
+    description: Tool switch mode. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: fetch_instructions
+    description: Tool fetch instructions. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: use_mcp_tool
+    description: Tool use mcp tool. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: access_mcp_resource
+    description: Tool access mcp resource. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: codebase_search
+    description: Tool codebase search. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: run_terminal_cmd
+    description: Tool run terminal cmd. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: delete_file
+    description: Tool delete file. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: file_search
+    description: Tool file search. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: grep_search
+    description: Tool grep search. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: edit_notebook
+    description: Tool edit notebook. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: web_search
+    description: Tool web search. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: read_lints
+    description: Tool read lints. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: create_diagram
+    description: Tool create diagram. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: todo_write
+    description: Tool todo write. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false
+  - name: update_memory
+    description: Tool update memory. Use it only when the task clearly needs it.
+    parameters:
+      type: object
+      properties:
+        input: { type: string, description: Free-form input for this tool }
+      required: [input]
+      additionalProperties: false

@@ -1,0 +1,28 @@
+# pi 的 compat.thinkingFormat：同一个思考档位在不同后端上要换不同的方言（models.json 里按后端配置）。
+# 逐种发送，看哪种让推理内容出现/消失，就知道该后端该配哪个 thinkingFormat。
+id: K-PI2-format-${key}
+group: K Agent 接入
+title: pi 的 thinkingFormat：${key}
+description: ${desc}
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: reasoning_aware
+request:
+  max_tokens: 4000
+  messages:
+    - role: user
+      content: "Is 3599 a prime number? Think step by step, then answer yes or no."
+extra:
+  openai_chat: ${extra}
+expand:
+  - { key: zai-enabled, vars: { desc: "zai：thinking:{type:enabled,clear_thinking:false}。", extra: { thinking: { type: enabled, clear_thinking: false } } } }
+  - { key: zai-disabled, vars: { desc: "zai 关闭：thinking:{type:disabled}。", extra: { thinking: { type: disabled } } }, override: { expect: { ok: true, reasoning_present: false } } }
+  - { key: qwen-enable_thinking-true, vars: { desc: "qwen：顶层 enable_thinking:true（DashScope）。", extra: { enable_thinking: true } } }
+  - { key: qwen-enable_thinking-false, vars: { desc: "qwen 关闭：顶层 enable_thinking:false。", extra: { enable_thinking: false } }, override: { expect: { ok: true, reasoning_present: false } } }
+  - { key: qwen-chat-template, vars: { desc: "qwen-chat-template：chat_template_kwargs:{enable_thinking:true,preserve_thinking:true}（vLLM / SGLang / llama.cpp 上的 Qwen3.6+）。", extra: { chat_template_kwargs: { enable_thinking: true, preserve_thinking: true } } } }
+  - { key: together, vars: { desc: "together：reasoning:{enabled:true} + reasoning_effort。", extra: { reasoning: { enabled: true }, reasoning_effort: medium } } }
+  - { key: string-thinking-low, vars: { desc: "string-thinking：thinking:\"low\"（与 high 作推理量阶梯对照）。", extra: { thinking: low } }, override: { samples: 3 } }
+  - { key: string-thinking-high, vars: { desc: "string-thinking：thinking:\"high\"（字符串档位），与 low 比较推理量。", extra: { thinking: high } }, override: { samples: 3, compare: { against: K-PI2-format-string-thinking-low, metric: reasoning, expect: greater, min_ratio: 1.25 } } }
+  - { key: string-thinking-none, vars: { desc: "string-thinking 关闭：thinking:\"none\"。", extra: { thinking: none } }, override: { expect: { ok: true, reasoning_present: false } } }
+  - { key: budget-thinking_budget_tokens, vars: { desc: "thinkingTokenBudgetField=thinking_budget_tokens（llama.cpp）。", extra: { reasoning_effort: medium, thinking_budget_tokens: 256 } } }

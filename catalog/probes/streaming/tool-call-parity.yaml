@@ -1,0 +1,29 @@
+id: V4-twin-tool
+group: V 语义验证
+title: 流式与非流式孪生：工具调用必须一致
+description: >
+  要求调用同一个工具（tool_choice 用 auto：部分模型的思考模式不允许强制），比较流式与非流式两条路径拿到的工具名与参数。覆盖"只有流式丢 tool_use.input"
+  （LiteLLM#25390 #45348）、并行参数丢失、Responses 流的 arguments 类型不一致（new-api#4432）。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape]
+cost: low
+twin: true
+mock_script: single_tool_call
+request:
+  max_tokens: 200
+  temperature: 0
+  stream: true
+  messages:
+    - role: user
+      content: "What's the weather in Paris right now? You must call the get_weather tool with city Paris."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string, description: City name }
+        required: [city]
+        additionalProperties: false
+  tool_choice: auto
+expect: { ok: true, tool_calls_min: 1 }

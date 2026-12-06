@@ -1,0 +1,13 @@
+id: ID-resp-err-unknown-param
+group: ID
+title: Responses：未知参数的措辞
+capability: identity.error_wording
+cost: low
+oracle: [shape]
+protocols: [openai_responses]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+extra:
+  openai_responses: { gwprobe_unknown_param: 1 }

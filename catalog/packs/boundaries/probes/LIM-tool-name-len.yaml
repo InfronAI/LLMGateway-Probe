@@ -1,0 +1,23 @@
+id: LIM-tool-name-len
+group: LIM
+title: 工具名最大长度
+description: 单个工具，名字长度从 8 加到 512。
+capability: boundary.tools.name_length
+cost: high
+oracle: [baseline_diff]
+mock_script: zero_arg_tool
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Call the provided tool now with any valid argument." }
+  max_tokens: 64
+  tools:
+    - name: { $gen: tool_name, len: "${n}" }
+      description: "Call this tool to answer the user. It takes one string argument q."
+      parameters: { type: object, properties: { q: { type: string } }, required: [q], additionalProperties: false }
+limit:
+  verify: tool_call
+  signal: tools.name_max_len
+  min: 8
+  max: 512
+  start: 64

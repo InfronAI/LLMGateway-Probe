@@ -1,0 +1,27 @@
+id: K-PI3b-tool-result-name
+group: K Agent 接入
+title: pi：tool 消息带 name 字段（requiresToolResultName）
+description: 一部分后端（Mistral 系等）要求 tool 结果消息带 name；严格的 OpenAI 兼容端点则不认识这个字段。观察性探针。
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+severity: S3
+mock_script: single_tool_call
+request:
+  max_tokens: 1500
+  messages:
+    - role: user
+      content: "What's the weather in Paris? Use get_weather."
+  tools:
+    - name: get_weather
+      description: Get the current weather for a city.
+      parameters:
+        type: object
+        properties:
+          city: { type: string }
+        required: [city]
+agent:
+  max_turns: 4
+  tool_result_name: true
+  sim: { get_weather: { builtin: weather } }
+expect: { ok: true, agent_done: true }

@@ -1,0 +1,17 @@
+id: CAP-oai-image-generation
+group: CAP
+title: image_generation 内置工具：出现 image_generation_call
+description: 会产生图片生成费用，所以标 high。
+capability: openai.tools.image_generation
+cost: high
+scope: platform
+oracle: [shape, baseline_diff]
+protocols: [openai_responses]
+real_only: true
+request:
+  messages:
+    - { role: user, content: "Generate a small image of a red circle." }
+  max_tokens: 1024
+  raw_tools:
+    openai_responses: [{ type: image_generation, quality: low, size: 1024x1024 }]
+expect: { ok: true, server_tool: true }

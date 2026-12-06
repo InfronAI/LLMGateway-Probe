@@ -1,0 +1,22 @@
+id: R10-thinking-only-turn-followup
+group: R 推理控制
+title: 首轮预算耗尽仅产思考块后的多轮续写
+description: >
+  复现 sub2api #8019：首轮小 max_tokens 配高思考强度只输出 thinking（无最终 text）后，
+  第二轮追加用户消息时网关是否能安全处理而不报 final block cannot be thinking。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: thinking_only_then_answer
+request:
+  max_tokens: 48
+  reasoning: { mode: on, effort: high }
+  messages:
+    - role: user
+      content: "Is 3599 a prime number? Think step by step."
+agent:
+  max_turns: 3
+  then:
+    - user: "Now simply reply OK."
+expect_first:
+  ok: true

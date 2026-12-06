@@ -1,0 +1,35 @@
+id: G2-tool-error-recovery
+group: G 多轮 Agent
+title: 工具第一次报错后模型应重试
+description: >
+  工具第一次返回 is_error（Anthropic 的 is_error / Gemini 的 response.error / 其余协议的错误 JSON），
+  模型应重试并最终给出正确结果。网关若吞掉错误标记或把结果改写成成功，这个循环会失败。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: tool_error_recovery
+request:
+  max_tokens: 1500
+  system: If a tool call fails, retry it once before giving up.
+  messages:
+    - role: user
+      content: "What is the value of the config key 'region'? Use the get_config tool."
+  tools:
+    - name: get_config
+      description: Look up a configuration value by key.
+      parameters:
+        type: object
+        properties:
+          key: { type: string }
+        required: [key]
+        additionalProperties: false
+agent:
+  max_turns: 6
+  sim:
+    get_config: { builtin: flaky, result: { key: region, value: eu-west-1 } }
+expect:
+  ok: true
+  agent_done: true
+  called_tools: [get_config]
+  turns_min: 3
+  text_matches: ["eu-west-1"]

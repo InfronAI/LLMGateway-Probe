@@ -1,0 +1,19 @@
+id: P15b-top-k-out-of-range
+group: P 特殊逻辑
+title: top_k=0 越界校验（应失败）
+description: >
+  Anthropic 与 Gemini 原生要求 top_k 为 ≥ 1 的正整数，传入 top_k=0 期望返回 HTTP 400/422；
+  若被 200 放行，说明网关未传递或擅自改写了 top_k。
+protocols: [anthropic_messages, gemini_generate]
+oracle: [should_fail]
+cost: zero
+mock_script: text_only
+request:
+  max_tokens: 32
+  top_k: 0
+  messages:
+    - role: user
+      content: "Reply with OK."
+expect:
+  ok: false
+  status: [400, 422]

@@ -1,0 +1,28 @@
+id: LIM-schema-properties
+group: LIM
+title: json_schema 里对象的属性个数上限
+description: 一个 object 的属性数从 1 加到 6000（OpenAI 文档 5000，Azure 文档可能是 100）。
+capability: boundary.schema.properties
+cost: high
+oracle: [baseline_diff]
+mock_script: json_output
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+request:
+  messages:
+    - { role: user, content: "Reply with the single word OK." }
+  max_tokens: 16
+  response_format:
+    name: pick
+    strict: true
+    schema:
+      type: object
+      properties: { $gen: props, count: "${n}", type: string }
+      required: { $gen: names, count: "${n}" }
+      additionalProperties: false
+limit:
+  verify: schema_valid
+  signal: schema.properties
+  min: 1
+  max: 6000
+  start: 50
+  max_trials: 26

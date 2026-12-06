@@ -1,0 +1,32 @@
+id: G9c-cursor-json-schema
+group: G 多轮 Agent
+title: 客户端回放：Cursor / Cline 结构化输出与流末尾用量
+description: >
+  复刻 IDE 客户端在 OpenAI Chat Completions 下启用 stream + include_usage + strict JSON Schema，
+  检验结构化解码与流末尾 usage 统计是否同时满足原生要求。
+protocols: [openai_chat]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: json_output
+request:
+  max_tokens: 512
+  stream: true
+  include_usage: true
+  messages:
+    - role: user
+      content: "Return a person named Ada who is 36 years old, as JSON."
+  response_format:
+    name: person
+    strict: true
+    schema:
+      type: object
+      properties:
+        name: { type: string }
+        age: { type: integer }
+      required: [name, age]
+      additionalProperties: false
+expect:
+  ok: true
+  schema_valid: true
+  usage_chunk: true
+  tool_calls_max: 0

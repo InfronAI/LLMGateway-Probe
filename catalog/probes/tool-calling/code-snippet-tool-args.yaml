@@ -1,0 +1,41 @@
+id: P7b-code-snippet-tool-args
+group: P 特殊逻辑
+title: 复杂转义/多行/Unicode 工具参数流式往返（真实模型可测）
+description: >
+  要求模型流式调用 write_snippet，参数中包含双引号、反斜杠、换行、中文和 emoji。检验网关流式 JSON 拼接与转义透传是否完整且合法。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: code_snippet_tool
+request:
+  stream: true
+  max_tokens: 1024
+  temperature: 0
+  messages:
+    - role: user
+      content: |
+        Call the write_snippet tool with path="src/demo.ts" and code set to this exact two-line snippet (preserving quotes, backslashes, Chinese, and emoji):
+        const msg = "你好 🌍 \"quoted\"\nline2\\end";
+        console.log(msg);
+        Then briefly confirm once the tool returns.
+  tools:
+    - name: write_snippet
+      description: Write a code snippet to a path.
+      parameters:
+        type: object
+        properties:
+          path: { type: string }
+          code: { type: string }
+        required: [path, code]
+        additionalProperties: false
+agent:
+  max_turns: 4
+  sim:
+    write_snippet: { builtin: echo }
+expect_first:
+  ok: true
+  tool_calls_min: 1
+expect:
+  ok: true
+  agent_done: true
+  called_tools: [write_snippet]

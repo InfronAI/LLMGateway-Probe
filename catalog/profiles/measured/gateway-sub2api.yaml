@@ -1,0 +1,32 @@
+id: gateway-sub2api
+title: gateway-sub2api
+family: gateway-sub2api
+verified: true
+layer: gateway
+notes: >
+  Measured on one instance (xixiapi.cc) at 2026-11-27, upstream = a ChatGPT/Codex-style GPT channel.
+  Hand-curated: the first auto-learned version used only generic response headers (x-request-id, referrer-policy…)
+  that new-api also sends, so it matched new-api at 100%. Only features absent from a measured new-api instance
+  and from DeepSeek direct are kept. Deployment-specific headers (server: Caddy) are deliberately excluded.
+rules:
+  - id: stream.foreign_events.codex
+    signal: "*.stream.foreign_events"
+    op: contains
+    value: codex.rate_limits
+    weight: 4
+    verified: true
+    why: the Responses stream forwards the upstream's internal codex.* events (account plan / quota) before response.created
+  - id: err.type.upstream_error
+    signal: "*.err.type"
+    op: eq
+    value: upstream_error
+    weight: 3
+    verified: true
+    why: upstream failures are reported as type "upstream_error" (502 "Upstream service temporarily unavailable")
+  - id: err.bad-model.group-account
+    signal: "*.err.message.ID-oai-err-bad-model"
+    op: contains
+    value: is not supported by any configured account in this group
+    weight: 4
+    verified: true
+    why: unknown-model wording that refers to the gateway's account pool and group

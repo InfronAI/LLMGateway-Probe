@@ -1,0 +1,26 @@
+# 研究型 agent 的工具集：搜索 → 读页面 → 计算
+tools:
+  - name: search_docs
+    description: Search the internal knowledge base. Returns a list of matching documents with ids, titles and snippets.
+    parameters:
+      type: object
+      properties:
+        query: { type: string, description: Keywords to search for }
+      required: [query]
+      additionalProperties: false
+  - name: read_page
+    description: Read the full text of a document by id.
+    parameters:
+      type: object
+      properties:
+        id: { type: string, description: Document id such as doc-1 }
+      required: [id]
+      additionalProperties: false
+  - name: calculator
+    description: Evaluate an arithmetic expression and return the numeric result.
+    parameters:
+      type: object
+      properties:
+        expression: { type: string, description: "Arithmetic expression, e.g. 38 * 2" }
+      required: [expression]
+      additionalProperties: false

@@ -1,0 +1,36 @@
+id: G10-large-tool-result
+group: G 多轮 Agent
+title: 大体积 tool_result（~24KB 日志末尾哨兵码）回传不截断
+description: >
+  工具返回约 24KB 的构建日志，真正的错误码位于最后一行。只转发首部切片、静默截断长工具结果或超限改写的网关，会导致模型看不到末尾哨兵码而答错。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: large_tool_result
+request:
+  max_tokens: 1024
+  temperature: 0
+  messages:
+    - role: user
+      content: "Call get_build_log for job_id 'build-42', then read to the very end of the log and tell me the exact final_error_code."
+  tools:
+    - name: get_build_log
+      description: Retrieve the full build log for a CI job.
+      parameters:
+        type: object
+        properties:
+          job_id: { type: string }
+        required: [job_id]
+        additionalProperties: false
+agent:
+  max_turns: 4
+  sim:
+    get_build_log:
+      builtin: large_log
+      data:
+        code: ERR-9427-OMEGA
+expect:
+  ok: true
+  agent_done: true
+  called_tools: [get_build_log]
+  text_matches: ["ERR-9427-OMEGA"]

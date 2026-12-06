@@ -1,0 +1,41 @@
+id: E4b-json-schema-nested-nullable
+group: E Schema
+title: 复杂嵌套对象与可空联合类型 JSON Schema
+description: >
+  测试嵌套 object + array + enum + nullable anyOf（无 type 并列）的通用 strict JSON Schema。
+  检验网关或转换层在处理嵌套对象、枚举与可空属性时是否保持结构完整并受模型遵守。
+protocols: [openai_chat, anthropic_messages, openai_responses, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: json_output
+request:
+  max_tokens: 512
+  messages:
+    - role: user
+      content: "Return a JSON status report: status 'ok', tags ['api', 'gateway'], meta with retries 1 and note null."
+  response_format:
+    name: nested_report
+    strict: true
+    schema:
+      type: object
+      properties:
+        status: { type: string, enum: ["ok", "warn"] }
+        tags:
+          type: array
+          items: { type: string }
+        meta:
+          type: object
+          properties:
+            retries: { type: integer }
+            note:
+              anyOf:
+                - { type: string }
+                - { type: "null" }
+          required: [retries, note]
+          additionalProperties: false
+      required: [status, tags, meta]
+      additionalProperties: false
+expect:
+  ok: true
+  schema_valid: true
+  tool_calls_max: 0

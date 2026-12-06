@@ -1,0 +1,17 @@
+id: P1-stop-sequence
+group: P 特殊逻辑
+title: stop 序列真的生效
+description: >
+  stop=["5"] 让模型数到 5 之前就停。参数被接受却不生效（正文里仍出现 5）记为 PARAM_IGNORED；
+  mock 模式下网关把 stop / stop_sequences / stopSequences 丢掉会被记为 REQUEST_REWRITE。Responses API 没有 stop 参数，不测。
+protocols: [openai_chat, anthropic_messages, gemini_generate]
+oracle: [shape, baseline_diff]
+cost: low
+mock_script: text_only
+request:
+  max_tokens: 400
+  stop: ["5"]
+  messages:
+    - role: user
+      content: "Count from 1 to 10 as digits separated by single spaces. Output nothing else."
+expect: { ok: true, text_not_matches: ["5"] }
