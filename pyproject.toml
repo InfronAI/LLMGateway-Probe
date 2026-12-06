@@ -31,5 +31,5 @@ exclude = [
 include = [
   "/src/gwprobe", "/catalog", "/specs/baseline.json", "/specs/ignore.yaml", "/specs/fetch.py",
   "/tests", "/examples/config", "/examples/results",
-  "/docs", "/README.md", "/README.en.md", "/LICENSE",
+  "/docs", "/README.md", "/README.zh-CN.md", "/LICENSE",
 ]
