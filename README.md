@@ -2,11 +2,11 @@
 
 English · [中文](README.zh-CN.md)
 
-LLMGateway-Probe is a lightweight Python benchmark that runs the same black-box probes against a gateway and a direct endpoint. It supports **OpenAI Chat Completions, OpenAI Responses, Anthropic Messages and Gemini generateContent**. Each finding points back to a probe record for the protocol tested.
+LLMGateway-Probe is a lightweight Python benchmark that tests an LLM gateway against protocol rules and can compare its responses with a direct baseline. It supports **OpenAI Chat Completions, OpenAI Responses, Anthropic Messages and Gemini generateContent**. Each finding points back to a probe record for the protocol tested.
 
-![A catalog probe is rendered for one protocol. Direct and gateway observations are matched by probe ID and protocol. In the OpenAI Chat mock example, completion_tokens changes from a number to null, while total_tokens disappears.](docs/assets/architecture.svg)
+![The CLI and web console select catalog probes. The runner sends protocol-specific requests and records replies. It checks contracts, optionally compares direct baselines, and inspects forwarding with a mock upstream. In the recorded baseline comparison, completion_tokens is null and total_tokens is absent.](docs/assets/architecture.svg)
 
-A saved direct run can serve as the reference. The optional mock journal records the request received upstream. [Probe definition](catalog/probes/responses/field-presence-and-types.yaml) · [Recorded evidence](examples/results/mock-usage-fields/results.json)
+The runner can reuse a saved direct baseline. The inset shows two findings from a controlled mock run. [Probe definition](catalog/probes/responses/field-presence-and-types.yaml) · [Recorded evidence](examples/results/mock-usage-fields/results.json)
 
 ## Project background
 
