@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="690" viewBox="0 0 1040 690" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">LLMGateway-Probe 整体架构</title><desc id="desc">CLI 与 Web 控制台共用探针目录和执行引擎。引擎用四种协议适配器测量端点，再按探针与协议归集证据、匹配来源档案并生成报告。</desc>
+<style>
+    text { font-family: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #16181c }
+    .display { font: 600 32px "Gelasio", Georgia, "Songti SC", serif; fill: #002461 }
+    .head { font-size: 21px; font-weight: 680 }
+    .sub { font-size: 17px; font-weight: 620 }
+    .body { font-size: 16px; fill: #454b54 }
+    .code { font: 15px ui-monospace, Menlo, Consolas, monospace; fill: #004ab9 }
+    .white { fill: white } .pale { fill: #e6f0ff }
+    .line { fill:none; stroke:#004ab9; stroke-width:2.2; stroke-linejoin:round }
+    </style>
+    <defs><marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#004ab9" stroke-width="1.4"/></marker></defs>
+    <rect width="1040" height="690" rx="16" fill="#f6f9fd"/>
+<text x="28" y="50" class="display">LLMGateway-Probe 整体架构</text>
+<g id="inputs"><rect x="24" y="80" width="275" height="333" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="43" y="117" class="head">测量配置</text>
+<text x="43" y="156" class="sub">CLI 或 Web 控制台</text>
+<text x="43" y="181" class="body">选择探针与协议</text>
+<path d="M43 204 H280" stroke="#d8e2f0"/>
+<text x="43" y="237" class="sub">探针目录</text>
+<text x="43" y="264" class="body">YAML 探针、扩展包、预设</text>
+<text x="43" y="288" class="body">能力定义与来源档案</text>
+<path d="M43 311 H280" stroke="#d8e2f0"/>
+<text x="43" y="346" class="code">targets.yaml</text>
+<text x="43" y="374" class="body">端点地址、模型与密钥引用</text>
+</g>
+<g id="runner"><rect x="346" y="80" width="350" height="333" rx="14" fill="#002461" stroke="#002461"/>
+<text x="368" y="117" class="head white">共享执行引擎</text>
+<text x="368" y="158" class="sub white">探针 × 协议 × 目标</text>
+<text x="368" y="187" class="body pale">调度测量任务与多轮对话</text>
+<text x="368" y="213" class="body pale">搜索探针指定的参数边界</text>
+<path d="M368 234 H674" stroke="#4d86ff"/>
+<text x="368" y="269" class="sub white">协议适配器</text>
+<text x="368" y="299" class="body pale">OpenAI Chat Completions</text>
+<text x="368" y="324" class="body pale">OpenAI Responses</text>
+<text x="368" y="349" class="body pale">Anthropic Messages</text>
+<text x="368" y="374" class="body pale">Gemini generateContent</text>
+</g>
+<g id="endpoints"><rect x="746" y="80" width="270" height="333" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="765" y="117" class="head">测量端点</text>
+<text x="765" y="154" class="sub">被测网关</text>
+<text x="765" y="180" class="body">观测客户端可见的 API 行为</text>
+<path d="M765 203 H996" stroke="#d8e2f0"/>
+<text x="765" y="235" class="sub">直连端点（可选）</text>
+<text x="765" y="261" class="body">采集同模型的直连基线</text>
+<path d="M765 282 H996" stroke="#d8e2f0"/>
+<text x="765" y="315" class="sub">受控模拟上游（可选）</text>
+<text x="765" y="343" class="body">用于本地自检，或充当网关上游</text>
+<text x="765" y="368" class="body">记录网关实际转发的请求</text>
+</g>
+<path class="line" d="M300 247 H340" marker-end="url(#arrow)"/>
+<path class="line" d="M702 247 H740" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path class="line" d="M521 414 V444 H163 V474" marker-end="url(#arrow)"/>
+<g id="records"><rect x="24" y="482" width="275" height="182" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="43" y="520" class="head">运行证据</text>
+<text x="43" y="555" class="body">探针 ID、协议、目标</text>
+<text x="43" y="582" class="body">逐轮请求与响应</text>
+<text x="43" y="609" class="body">流式事件、用量与边界</text>
+<text x="43" y="636" class="body">可用时关联模拟上游日志</text>
+</g>
+<g id="assessment"><rect x="346" y="482" width="350" height="182" rx="14" fill="#e6f0ff" stroke="#8fb4ff"/>
+<text x="367" y="520" class="head">判定与来源匹配</text>
+<text x="367" y="555" class="body">检查协议约束与行为预期</text>
+<text x="367" y="582" class="body">与直连实测或已保存的基线比较</text>
+<text x="367" y="609" class="body">按观测信号匹配模型、供应商和网关</text>
+<text x="367" y="636" class="body">档案，保留候选与证据</text>
+</g>
+<g id="outputs"><rect x="746" y="482" width="270" height="182" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="765" y="520" class="head">结果与报告</text>
+<text x="765" y="555" class="code">results.json</text>
+<text x="765" y="582" class="code">report.html  /  report.md</text>
+<text x="765" y="609" class="body">离线诊断与跨次运行对比</text>
+<text x="765" y="636" class="body">按严重性或回归判定退出状态</text>
+</g>
+<path class="line" d="M300 573 H340" marker-end="url(#arrow)"/>
+<path class="line" d="M697 573 H740" marker-end="url(#arrow)"/>
+</svg>
