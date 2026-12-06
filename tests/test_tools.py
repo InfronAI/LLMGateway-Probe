@@ -202,8 +202,8 @@ class Tools(unittest.TestCase):
                     saved = post("/api/targets/demo", form, "PUT")
                     self.assertTrue(saved["targets"][0]["key_set"])
                     self.assertNotIn(secret, json.dumps(saved))
-                    self.assertNotIn(secret, server.config.read_text())
-                    self.assertIn("DEMO_API_KEY=" + secret, (root / ".env").read_text())
+                    self.assertNotIn(secret, server.config.read_text(encoding="utf-8"))
+                    self.assertIn("DEMO_API_KEY=" + secret, (root / ".env").read_text(encoding="utf-8"))
                     discovered = post("/api/probe-models", form)
                     self.assertEqual(discovered["models"], ["mock-model"])
                     self.assertEqual(discovered["detected_protocol"], "openai_chat")
@@ -225,7 +225,7 @@ class Tools(unittest.TestCase):
                         "/api/jobs", {**inline_req, "revision": preview["revision"]}
                     )["id"]
                     server.jobs[inline_job].result(timeout=12)
-                    result = (server.out / inline_job / "results.json").read_text()
+                    result = (server.out / inline_job / "results.json").read_text(encoding="utf-8")
                     self.assertNotIn("temporary-test-value", result)
                     self.assertEqual(json.loads(result)["targets"], ["inline"])
                     self.assertFalse(post("/api/targets/demo", {}, "DELETE")["targets"])

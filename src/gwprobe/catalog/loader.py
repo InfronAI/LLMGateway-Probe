@@ -174,7 +174,11 @@ class Catalog:
                     "timing",
                 }:
                     raise ValueError(f"{f}: unknown cost or oracle")
-                p["file"] = os.path.relpath(f)
+                try:
+                    p["file"] = os.path.relpath(f)
+                except ValueError:
+                    # Windows cannot express a relative path across drive letters.
+                    p["file"] = str(f.resolve())
                 if pack:
                     p["pack"] = pack
                 self.probes[p["id"]] = p
