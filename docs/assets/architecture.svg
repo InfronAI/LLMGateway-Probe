@@ -1,78 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="690" viewBox="0 0 1040 690" role="img" aria-labelledby="title desc" xml:lang="en">
-<title id="title">LLMGateway-Probe architecture</title><desc id="desc">The CLI and web console select probes from a shared catalog. A runner uses four protocol adapters to measure endpoints. Per-probe evidence feeds compatibility checks, profile matching and reports.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="402" viewBox="0 0 1000 402" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">LLMGateway-Probe architecture</title><desc id="desc">The CLI and web console run catalog probes against a gateway, optionally comparing with a direct or saved baseline. Recorded exchanges feed assessment and reports.</desc>
 <style>
     text { font-family: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #16181c }
-    .display { font: 600 32px "Gelasio", Georgia, "Songti SC", serif; fill: #002461 }
-    .head { font-size: 21px; font-weight: 680 }
-    .sub { font-size: 17px; font-weight: 620 }
-    .body { font-size: 16px; fill: #454b54 }
-    .code { font: 15px ui-monospace, Menlo, Consolas, monospace; fill: #004ab9 }
-    .white { fill: white } .pale { fill: #e6f0ff }
-    .line { fill:none; stroke:#004ab9; stroke-width:2.2; stroke-linejoin:round }
+    .name { font-size: 22px; font-weight: 650 }
+    .detail { font-size: 17px; fill: #454b54 }
+    .white { fill: #fff } .light { fill: #e6f0ff }
+    .edge { fill: none; stroke: #004ab9; stroke-width: 2.4; stroke-linejoin: round }
     </style>
-    <defs><marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#004ab9" stroke-width="1.4"/></marker></defs>
-    <rect width="1040" height="690" rx="16" fill="#f6f9fd"/>
-<text x="28" y="50" class="display">LLMGateway-Probe architecture</text>
-<g id="inputs"><rect x="24" y="80" width="275" height="333" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="43" y="117" class="head">Run configuration</text>
-<text x="43" y="156" class="sub">CLI or web console</text>
-<text x="43" y="181" class="body">Select probes and protocols</text>
-<path d="M43 204 H280" stroke="#d8e2f0"/>
-<text x="43" y="237" class="sub">Probe catalog</text>
-<text x="43" y="264" class="body">YAML probes, packs, presets</text>
-<text x="43" y="288" class="body">Capabilities and profiles</text>
-<path d="M43 311 H280" stroke="#d8e2f0"/>
-<text x="43" y="346" class="code">targets.yaml</text>
-<text x="43" y="374" class="body">URLs, models, key references</text>
+    <defs><marker id="tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#004ab9" stroke-width="1.4"/></marker></defs>
+    <rect width="1000" height="402" rx="16" fill="#f6f9fd"/>
+<g id="entry"><rect x="24" y="31" width="220" height="68" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="42" y="73" class="name">CLI / Web console</text>
 </g>
-<g id="runner"><rect x="346" y="80" width="350" height="333" rx="14" fill="#002461" stroke="#002461"/>
-<text x="368" y="117" class="head white">Shared execution engine</text>
-<text x="368" y="158" class="sub white">Probe × protocol × target</text>
-<text x="368" y="187" class="body pale">Schedule runs and multi-turn exchanges</text>
-<text x="368" y="213" class="body pale">Search configured parameter limits</text>
-<path d="M368 234 H674" stroke="#4d86ff"/>
-<text x="368" y="269" class="sub white">Protocol adapters</text>
-<text x="368" y="299" class="body pale">OpenAI Chat Completions</text>
-<text x="368" y="324" class="body pale">OpenAI Responses</text>
-<text x="368" y="349" class="body pale">Anthropic Messages</text>
-<text x="368" y="374" class="body pale">Gemini generateContent</text>
+<g id="catalog"><rect x="24" y="146" width="220" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="42" y="180" class="name">Probe catalog</text>
+<text x="42" y="206" class="detail">YAML · packs · presets</text>
 </g>
-<g id="endpoints"><rect x="746" y="80" width="270" height="333" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="765" y="117" class="head">Endpoints</text>
-<text x="765" y="154" class="sub">Gateway under test</text>
-<text x="765" y="180" class="body">Measures the client-facing API</text>
-<path d="M765 203 H996" stroke="#d8e2f0"/>
-<text x="765" y="235" class="sub">Direct endpoint · optional</text>
-<text x="765" y="261" class="body">Same-model reference run</text>
-<path d="M765 282 H996" stroke="#d8e2f0"/>
-<text x="765" y="315" class="sub">Controlled mock · optional</text>
-<text x="765" y="343" class="body">Local self-check or an upstream</text>
-<text x="765" y="368" class="body">that logs forwarded requests</text>
+<g id="runner"><rect x="304" y="31" width="342" height="197" rx="14" fill="#002461" stroke="#002461"/>
+<text x="322" y="75" class="name white">Probe runner</text>
+<text x="322" y="116" class="detail light">Protocol adapters</text>
+<text x="322" y="152" class="detail white">OpenAI Chat · OpenAI Responses</text>
+<text x="322" y="185" class="detail white">Anthropic Messages</text>
+<text x="322" y="210" class="detail white">Gemini generateContent</text>
 </g>
-<path class="line" d="M300 247 H340" marker-end="url(#arrow)"/>
-<path class="line" d="M702 247 H740" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
-<path class="line" d="M521 414 V444 H163 V474" marker-end="url(#arrow)"/>
-<g id="records"><rect x="24" y="482" width="275" height="182" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="43" y="520" class="head">Run evidence</text>
-<text x="43" y="555" class="body">Probe ID, protocol, target</text>
-<text x="43" y="582" class="body">Request and response turns</text>
-<text x="43" y="609" class="body">Stream events, usage, limits</text>
-<text x="43" y="636" class="body">Mock journal when available</text>
+<g id="gateway"><rect x="706" y="31" width="270" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="724" y="66" class="name">Gateway under test</text>
+<text x="724" y="92" class="detail">Live or mock upstream</text>
 </g>
-<g id="assessment"><rect x="346" y="482" width="350" height="182" rx="14" fill="#e6f0ff" stroke="#8fb4ff"/>
-<text x="367" y="520" class="head">Assessment &amp; attribution</text>
-<text x="367" y="555" class="body">Check protocol and behavior contracts</text>
-<text x="367" y="582" class="body">Compare with a live or saved baseline</text>
-<text x="367" y="609" class="body">Match model, provider and gateway</text>
-<text x="367" y="636" class="body">profiles against observed signals</text>
+<g id="baseline"><rect x="706" y="146" width="270" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="724" y="181" class="name">Optional baseline</text>
+<text x="724" y="207" class="detail">Direct endpoint or snapshot</text>
 </g>
-<g id="outputs"><rect x="746" y="482" width="270" height="182" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="765" y="520" class="head">Results &amp; reports</text>
-<text x="765" y="555" class="code">results.json</text>
-<text x="765" y="582" class="code">report.html  /  report.md</text>
-<text x="765" y="609" class="body">Offline diagnosis and run diffs</text>
-<text x="765" y="636" class="body">Severity or regression gates</text>
+<path class="edge" d="M244 65 H262 Q272 65 272 75 V119 Q272 129 282 129 H298" marker-end="url(#tip)"/>
+<path class="edge" d="M244 187 H262 Q272 187 272 177 V139 Q272 129 282 129"/>
+<path class="edge" d="M646 129 H666 Q676 129 676 119 V82 Q676 72 686 72 H700" marker-end="url(#tip)"/>
+<path class="edge" d="M676 129 V177 Q676 187 686 187 H700" stroke-dasharray="6 5" marker-end="url(#tip)"/>
+<path class="edge" d="M475 228 V259 H135 V290" marker-end="url(#tip)"/>
+<g id="evidence"><rect x="24" y="296" width="220" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="42" y="331" class="name">Run evidence</text>
+<text x="42" y="357" class="detail">Requests · responses</text>
 </g>
-<path class="line" d="M300 573 H340" marker-end="url(#arrow)"/>
-<path class="line" d="M697 573 H740" marker-end="url(#arrow)"/>
+<g id="analysis"><rect x="304" y="296" width="342" height="82" rx="14" fill="#e6f0ff" stroke="#8fb4ff"/>
+<text x="322" y="331" class="name">Assessment</text>
+<text x="322" y="357" class="detail">Compatibility · limits · attribution</text>
+</g>
+<g id="reports"><rect x="706" y="296" width="270" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
+<text x="724" y="331" class="name">Results &amp; reports</text>
+<text x="724" y="357" class="detail">JSON · HTML · Markdown</text>
+</g>
+<path class="edge" d="M244 337 H298" marker-end="url(#tip)"/>
+<path class="edge" d="M646 337 H700" marker-end="url(#tip)"/>
 </svg>
