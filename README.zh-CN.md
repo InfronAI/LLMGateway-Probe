@@ -4,7 +4,9 @@
 
 LLMGateway-Probe 是一个轻量的 Python 黑盒 benchmark，用同一组探针测量网关和直连端点。支持 **OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini generateContent**。每项结论都可回到相应协议的探针记录。
 
-![CLI 与 Web 控制台共用探针目录和执行引擎。引擎用四种协议适配器测量端点，再按探针与协议归集证据、匹配来源档案并生成报告。](docs/assets/architecture.zh-CN.svg)
+![将目录中的探针渲染为指定协议的请求，按探针 ID 和协议配对直连与网关观测。在 OpenAI Chat 的模拟样例中，completion_tokens 从数值变为 null，total_tokens 字段缺失。](docs/assets/architecture.zh-CN.svg)
+
+直连基线可复用已保存的测量记录。接入受控模拟上游时，还可通过日志核对网关实际转发的请求。 [探针定义](catalog/probes/responses/field-presence-and-types.yaml) · [测量记录](examples/results/mock-usage-fields/results.json)
 
 ## 项目背景
 

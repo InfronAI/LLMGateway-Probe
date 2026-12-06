@@ -1,53 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="402" viewBox="0 0 1000 402" role="img" aria-labelledby="title desc" xml:lang="en">
-<title id="title">LLMGateway-Probe architecture</title><desc id="desc">The CLI and web console run catalog probes against a gateway, optionally comparing with a direct or saved baseline. Recorded exchanges feed assessment and reports.</desc>
-<style>
-    text { font-family: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #16181c }
-    .name { font-size: 22px; font-weight: 650 }
-    .detail { font-size: 17px; fill: #454b54 }
-    .white { fill: #fff } .light { fill: #e6f0ff }
-    .edge { fill: none; stroke: #004ab9; stroke-width: 2.4; stroke-linejoin: round }
-    </style>
-    <defs><marker id="tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#004ab9" stroke-width="1.4"/></marker></defs>
-    <rect width="1000" height="402" rx="16" fill="#f6f9fd"/>
-<g id="entry"><rect x="24" y="31" width="220" height="68" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="42" y="73" class="name">CLI / Web console</text>
-</g>
-<g id="catalog"><rect x="24" y="146" width="220" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="42" y="180" class="name">Probe catalog</text>
-<text x="42" y="206" class="detail">YAML · packs · presets</text>
-</g>
-<g id="runner"><rect x="304" y="31" width="342" height="197" rx="14" fill="#002461" stroke="#002461"/>
-<text x="322" y="75" class="name white">Probe runner</text>
-<text x="322" y="116" class="detail light">Protocol adapters</text>
-<text x="322" y="152" class="detail white">OpenAI Chat · OpenAI Responses</text>
-<text x="322" y="185" class="detail white">Anthropic Messages</text>
-<text x="322" y="210" class="detail white">Gemini generateContent</text>
-</g>
-<g id="gateway"><rect x="706" y="31" width="270" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="724" y="66" class="name">Gateway under test</text>
-<text x="724" y="92" class="detail">Live or mock upstream</text>
-</g>
-<g id="baseline"><rect x="706" y="146" width="270" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="724" y="181" class="name">Optional baseline</text>
-<text x="724" y="207" class="detail">Direct endpoint or snapshot</text>
-</g>
-<path class="edge" d="M244 65 H262 Q272 65 272 75 V119 Q272 129 282 129 H298" marker-end="url(#tip)"/>
-<path class="edge" d="M244 187 H262 Q272 187 272 177 V139 Q272 129 282 129"/>
-<path class="edge" d="M646 129 H666 Q676 129 676 119 V82 Q676 72 686 72 H700" marker-end="url(#tip)"/>
-<path class="edge" d="M676 129 V177 Q676 187 686 187 H700" stroke-dasharray="6 5" marker-end="url(#tip)"/>
-<path class="edge" d="M475 228 V259 H135 V290" marker-end="url(#tip)"/>
-<g id="evidence"><rect x="24" y="296" width="220" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="42" y="331" class="name">Run evidence</text>
-<text x="42" y="357" class="detail">Requests · responses</text>
-</g>
-<g id="analysis"><rect x="304" y="296" width="342" height="82" rx="14" fill="#e6f0ff" stroke="#8fb4ff"/>
-<text x="322" y="331" class="name">Assessment</text>
-<text x="322" y="357" class="detail">Compatibility · limits · attribution</text>
-</g>
-<g id="reports"><rect x="706" y="296" width="270" height="82" rx="14" fill="#fff" stroke="#bcc7d6"/>
-<text x="724" y="331" class="name">Results &amp; reports</text>
-<text x="724" y="357" class="detail">JSON · HTML · Markdown</text>
-</g>
-<path class="edge" d="M244 337 H298" marker-end="url(#tip)"/>
-<path class="edge" d="M646 337 H700" marker-end="url(#tip)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="466" viewBox="0 0 900 466" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">How LLMGateway-Probe measures a gateway</title>
+  <desc id="desc">A catalog probe is rendered for one protocol. Direct and gateway observations are matched by probe ID and protocol. In the OpenAI Chat mock example, completion_tokens changes from a number to null, while total_tokens disappears.</desc>
+  <style>
+    text { font-family: "General Sans", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #16181c }
+    .heading { font: 600 25px "Gelasio", Georgia, "Songti SC", serif; fill: #002461 }
+    .panel { font-size: 19px; font-weight: 700; fill: #004ab9 }
+    .node { font-size: 21px; font-weight: 600 }
+    .note { font-size: 17px; fill: #454b54 }
+    .column { font-size: 17px; font-weight: 600 }
+    .mono { font: 17px ui-monospace, Menlo, Consolas, monospace }
+    .absent { font-size: 17px; font-style: italic; fill: #454b54 }
+    .ink { fill: #004ab9 }
+    .wire { fill: none; stroke: #454b54; stroke-width: 2; stroke-linejoin: round }
+    .branch { fill: none; stroke: #004ab9; stroke-width: 2.4; stroke-linejoin: round }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#454b54" stroke-width="1.4"/></marker>
+    <marker id="blue-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#004ab9" stroke-width="1.4"/></marker>
+    <g id="direct"><circle r="6.5" fill="white" stroke="#454b54" stroke-width="2.2"/></g>
+    <g id="gateway"><rect x="-6.5" y="-6.5" width="13" height="13" fill="#004ab9"/></g>
+  </defs>
+  <rect width="900" height="466" fill="white"/>
+  <g id="measurement">
+    <text x="24" y="42" class="panel">A</text>
+    <text x="58" y="42" class="heading">Paired measurement</text>
+    <path d="M28 90 H200 L218 108 V181 H28 Z" fill="#f6f9fd" stroke="#bcc7d6" stroke-width="1.5"/><path d="M200 90 V108 H218" fill="none" stroke="#bcc7d6" stroke-width="1.5"/>
+    <text x="44" y="130" class="node">Probe runner</text>
+    <text x="44" y="158" class="note">Probe + protocol</text>
+    <path class="wire" d="M218 136 H255 V92 H304" marker-end="url(#arrow)"/>
+    <path class="branch" d="M255 136 V180 H304" marker-end="url(#blue-arrow)"/>
+    <use href="#direct" x="325" y="92"/>
+    <use href="#gateway" x="325" y="180"/>
+    <text x="345" y="99" class="node">Direct endpoint</text>
+    <text x="345" y="187" class="node ink">Gateway</text>
+    <path class="wire" d="M511 92 H555 V136 H581"/>
+    <path class="branch" d="M511 180 H555 V136"/>
+    <path class="wire" d="M581 136 H617" marker-end="url(#arrow)"/>
+    <path d="M629 92 V179 M629 92 H641 M629 179 H641" fill="none" stroke="#004ab9" stroke-width="3"/>
+    <text x="650" y="129" class="node">Paired observations</text>
+    <text x="650" y="158" class="note">Probe ID × protocol</text>
+    <path d="M325 192 V219 H346" fill="none" stroke="#454b54" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="354" y="225" class="note">Mock upstream only · forwarded request journal</text>
+  </g>
+  <g id="recorded-example" transform="translate(0 36)"><path d="M24 214 H876" stroke="#bcc7d6"/>
+    <text x="24" y="255" class="panel">B</text>
+    <text x="58" y="255" class="heading">Field comparison</text>
+    <text x="475" y="254" class="note">A5-response-fields · OpenAI Chat · mock</text>
+    <path d="M24 275 H876 V313 H24 Z" fill="#f1f5fb"/>
+    <text x="38" y="300" class="column">Response field</text>
+    <use href="#direct" x="333" y="294"/>
+    <text x="350" y="300" class="column">Direct</text>
+    <use href="#gateway" x="482" y="294"/>
+    <text x="499" y="300" class="column ink">Gateway</text>
+    <text x="666" y="300" class="column">Finding</text>
+    <text x="38" y="347" class="mono">usage.completion_tokens</text>
+    <text x="350" y="347" class="mono">number</text>
+    <text x="499" y="347" class="mono ink">null</text>
+    <text x="666" y="347" class="column">Type changed</text>
+    <text x="38" y="394" class="mono">usage.total_tokens</text>
+    <text x="350" y="394" class="mono">number</text>
+    <text x="499" y="394" class="absent">absent</text>
+    <text x="666" y="394" class="column">Field missing</text>
+    <path d="M24 365 H876 M24 413 H876" fill="none" stroke="#d8e2f0"/>
+  </g>
 </svg>
